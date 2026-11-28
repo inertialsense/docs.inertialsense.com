@@ -303,6 +303,7 @@ Keys for NMEA sentences inside [`RMC_STORED`](#rmc_stored) port entries: `0x3F00
 | `0x3F11` | `NMEA_INTEL` |
 | `0x3F12` | `NMEA_POWGPS` |
 | `0x3F13` | `NMEA_POWTLV` |
+| `0x3F14` | `NMEA_PGNSSP` |
 
 ## Reserved for later releases
 
