@@ -254,9 +254,20 @@ lists the domains:
 { CAPABILITIES: [CONFIG_GNSS] }        // one domain's fields
 ```
 
-An IMX-6 answers `CAPABILITIES: [32767, 32765, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 32764]`:
-`ROUTE_FILTER`, `RMC_STORED`, `CONFIG_SYSTEM` … `CONFIG_CAN`, `STATE` and `CAPABILITIES`. A GPX lists
-`CONFIG_SYSTEM`, `CONFIG_PORTS` and `CONFIG_GNSS`, with fewer fields in each than an IMX.
+The reply's `CAPABILITIES` value is a map with one entry per domain, keyed by the domain, whose value is the array of
+field keys served. The nested `CAPABILITIES` entry is the list of domains:
+
+```
+{ CAPABILITIES: {
+    CAPABILITIES:  [ROUTE_FILTER, RMC_STORED, CONFIG_SYSTEM, …, CONFIG_CAN, STATE, CAPABILITIES],
+    CONFIG_SYSTEM: [navPeriodMs, imuOdr, …],
+    …
+} }
+```
+
+On an IMX-6 the domain list is `[32767, 32765, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 32764]`: `ROUTE_FILTER`,
+`RMC_STORED`, `CONFIG_SYSTEM` … `CONFIG_CAN`, `STATE` and `CAPABILITIES`. A GPX lists `CONFIG_SYSTEM`, `CONFIG_PORTS`
+and `CONFIG_GNSS`, with fewer fields in each than an IMX.
 
 ## Large replies
 
