@@ -256,14 +256,9 @@ The value is an array of up to 16 groups. A group is a map of options that apply
 
 | Key | Name | Type | Default | Description |
 |---|---|---|---|---|
+| `0x8000` (32768) | `RMC_SAVE_PORTS` | array of uint8, up to 6 |  |  |
 | `0x8001` (32769) | `RMC_PRESET` | uint8 ([rmc_preset](#rmc_preset)) | `NONE` | A write option: sets the ports' subscriptions to the preset's, applied before the DID entries. Never stored, never reported. |
 | `0x8002` (32770) | `NMEA_SPEED_FILTER` | uint8 ([nmea_speed_filter](#nmea_speed_filter)) | `DEFAULT` | NMEA speed filtering. |
-
-**DID-level options** (written at the DID level, beside the ports)
-
-| Key | Name | Type | Default | Description |
-|---|---|---|---|---|
-| `0x8000` (32768) | `RMC_SAVE_PORTS` | array of uint8, up to 6 |  | Copies these ports' current runtime subscriptions to the stored table, before the port entries are applied. |
 
 ## ROUTE_FILTER
 
