@@ -250,13 +250,13 @@ Read-only. The reply holds one entry per domain the device serves, keyed by the 
 
 Key `0x7FFD` (32765). Served by IMX-5, IMX-6; read, write; stored in flash. A CBOR-only domain.
 
-Field key *n* is port *n* (0 to 5). Each port is a map of per-port options and one entry per subscribed DID, keyed by the DID (or an [NMEA pseudo-DID](#nmea-pseudo-dids)), whose value is `{SUB_RATE_MULTI: m}`, a multiple of the DID's source period. A multiple of 0 removes the DID. `SUB_RATE_PERIOD` and `MSG_FIELDS` are rejected with `BAD_VALUE` until subscriptions in ms are supported.
+The value is an array of up to 16 groups. A group is a map of options that apply to every DID in it (`SUB_PORTS`, the rate, `SUB_RATE_UNIT`, `SUB_DELIVERY`) and one entry per subscribed DID, keyed by the DID (or an [NMEA pseudo-DID](#nmea-pseudo-dids)). A DID's value is `[]` (the whole DID), a list of field keys, or a map of the options above that overrides the group's. A rate of 0 removes the DID. The rate is `SUB_RATE_PERIOD` (a period) or `SUB_RATE_MULTI` (every n-th source update); a device accepts the kinds it can convert to its own scheduling and rejects others with `BAD_VALUE`. A later group overrides an earlier one for the same port and DID.
 
-**Per-port options**
+**Group options**
 
 | Key | Name | Type | Default | Description |
 |---|---|---|---|---|
-| `0x8001` (32769) | `RMC_PRESET` | uint8 ([rmc_preset](#rmc_preset)) | `NONE` | Replaces the port's DIDs with the preset's, applied before the DID entries. Not reported on read. |
+| `0x8001` (32769) | `RMC_PRESET` | uint8 ([rmc_preset](#rmc_preset)) | `NONE` | A write option: sets the ports' subscriptions to the preset's, applied before the DID entries. Never stored, never reported. |
 | `0x8002` (32770) | `NMEA_SPEED_FILTER` | uint8 ([nmea_speed_filter](#nmea_speed_filter)) | `DEFAULT` | NMEA speed filtering. |
 
 **DID-level options** (written at the DID level, beside the ports)
@@ -280,7 +280,7 @@ Field key *n* is rule *n* (0 to 7), checked in order; the first rule that matche
 
 ## NMEA pseudo-DIDs
 
-Keys for NMEA sentences inside [`RMC_STORED`](#rmc_stored) port entries: `0x3F00` + the NMEA message ID. The stream itself is sent as ASCII NMEA.
+Keys for NMEA sentences inside the groups of [`RMC_STORED`](#rmc_stored): `0x3F00` + the NMEA message ID. The stream itself is sent as ASCII NMEA.
 
 | Key | Name |
 |---|---|
@@ -330,12 +330,17 @@ Keys at the root of a message (the envelope), beside the domain keys. `MSG_STATU
 | `0xC00A` (49162) | `MSG_FIELDS` | key_paths |  | Fields selected; absent = every field. |
 | `0xC00C` (49164) | `MSG_OPTION_NO_TIME` | bool | `false` | Leave the time keys out of the reply. |
 
-**Subscription options** (in `RMC_STORED` entries)
+**Subscription options** (in the groups of `RMC_STORED`)
 
 | Key | Name | Type | Default | Description |
 |---|---|---|---|---|
-| `0x9300` (37632) | `SUB_RATE_PERIOD` | uint32 |  | Period in ms (not yet supported). |
-| `0x9301` (37633) | `SUB_RATE_MULTI` | uint32 |  | Multiple of the DID's source period. |
+| `0x9300` (37632) | `SUB_RATE_PERIOD` | uint32 |  | Period between messages; ms unless SUB_RATE_UNIT says otherwise. |
+| `0x9301` (37633) | `SUB_RATE_MULTI` | uint32 |  | Every n-th source update. |
+| `0x9302` (37634) | `SUB_PORTS` | array of uint8, up to 16 |  | Ports the group applies to, by port_id name. |
+| `0x9304` (37636) | `SUB_RATE_UNIT` | uint8 ([sub_rate_unit](#sub_rate_unit)) | `MS` | Unit of SUB_RATE_PERIOD. |
+| `0x9305` (37637) | `SUB_DELIVERY` | uint8 ([sub_delivery](#sub_delivery)) | `ISB` | How the message is sent: as the binary DID (ISB) or as a CBOR message. |
+| `0x9306` (37638) | `SUB_OFFSET` | uint16 | `0` | Delivery ISB: byte offset of the part of the DID to send. |
+| `0x9307` (37639) | `SUB_SIZE` | uint16 |  | Delivery ISB: bytes to send from SUB_OFFSET. |
 
 ## Values of enumerated keys
 
@@ -400,6 +405,20 @@ Keys at the root of a message (the envelope), beside the domain keys. `MSG_STATU
 | `DEFAULT` | 0 |
 | `ENABLE` | 1 |
 | `DISABLE` | 2 |
+
+### sub_rate_unit
+
+| Name | Value |
+|---|---|
+| `MS` | 0 |
+| `US` | 1 |
+
+### sub_delivery
+
+| Name | Value |
+|---|---|
+| `ISB` | 0 |
+| `CBOR` | 1 |
 
 ### route_action
 
