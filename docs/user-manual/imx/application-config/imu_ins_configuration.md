@@ -139,7 +139,7 @@ Select a model that is at least as dynamic as the worst-case motion of your plat
 | Aircraft, UAV, general | 8 (Airborne 4g), or 6 or 7 for gentler flight | Difference in EKF behavior between 6, 7 and 8: |
 | Handheld, wearable, pedestrian | 0, 3 or 9 | Low accelerations and horizontal velocity |
 | Indoors or poor GNSS visibility | 10 (Indoor) | GNSS coverage limited |
-| Platform on a stabilized gimbal or other low-motion mount | 2 (Stationary) | Effect of the model on heading drift when static, with and without magnetometer fusion: |
+| Platform on a stabilized gimbal or other low-motion mount | Select for the sensor's actual motion | Use 2 (Stationary) only when the sensor has no translation or rotation; stabilization alone does not satisfy the [Zero Motion Command](zero_motion_command.md) requirement. |
 
 ### Setting the Model
 
