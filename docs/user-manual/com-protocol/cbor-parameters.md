@@ -260,6 +260,7 @@ The value is an array of up to 16 groups. A group is a map of options that apply
 | `0x8000` (32768) | `RMC_SAVE_PORTS` | array of uint8, up to 6 |  |  |
 | `0x8001` (32769) | `RMC_PRESET` | uint8 ([rmc_preset](#rmc_preset)) | `NONE` | A write option: sets the ports' subscriptions to the preset's, applied before the DID entries. Never stored, never reported. |
 | `0x8002` (32770) | `NMEA_SPEED_FILTER` | uint8 ([nmea_speed_filter](#nmea_speed_filter)) | `DEFAULT` | NMEA speed filtering. |
+| `0x8003` (32771) | `RMC_PRESET_MODE` | uint8 ([rmc_preset_mode](#rmc_preset_mode)) | `REPLACE` | With `RMC_PRESET`: `REPLACE` sets the ports' subscriptions to the preset's; `ADD` keeps the ports' existing subscriptions and their rates and adds the preset's. Rejected without `RMC_PRESET`. |
 
 ## RMC
 
@@ -274,6 +275,7 @@ The value is an array of up to 16 groups. A group is a map of options that apply
 | `0x8000` (32768) | `RMC_SAVE_PORTS` | array of uint8, up to 6 |  |  |
 | `0x8001` (32769) | `RMC_PRESET` | uint8 ([rmc_preset](#rmc_preset)) | `NONE` | A write option: sets the ports' subscriptions to the preset's, applied before the DID entries. Never stored, never reported. |
 | `0x8002` (32770) | `NMEA_SPEED_FILTER` | uint8 ([nmea_speed_filter](#nmea_speed_filter)) | `DEFAULT` | NMEA speed filtering. |
+| `0x8003` (32771) | `RMC_PRESET_MODE` | uint8 ([rmc_preset_mode](#rmc_preset_mode)) | `REPLACE` | With `RMC_PRESET`: `REPLACE` sets the ports' subscriptions to the preset's; `ADD` keeps the ports' existing subscriptions and their rates and adds the preset's. Rejected without `RMC_PRESET`. |
 
 ## ROUTE_FILTER
 
