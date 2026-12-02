@@ -343,6 +343,7 @@ Keys at the root of a message (the envelope), beside the domain keys. `MSG_STATU
 | `0x9300` (37632) | `SUB_RATE_PERIOD` | uint32 |  | Period between messages; ms unless SUB_RATE_UNIT says otherwise. |
 | `0x9301` (37633) | `SUB_RATE_MULTI` | uint32 |  | Every n-th source update. |
 | `0x9302` (37634) | `SUB_PORTS` | array of uint8, up to 16 |  | Ports the group applies to, by port_id name. |
+| `0x9303` (37635) | `SUB_OPTION_PERSIST` | bool | `false` |  |
 | `0x9304` (37636) | `SUB_RATE_UNIT` | uint8 ([sub_rate_unit](#sub_rate_unit)) | `MS` | Unit of SUB_RATE_PERIOD. |
 | `0x9305` (37637) | `SUB_DELIVERY` | uint8 ([sub_delivery](#sub_delivery)) | `ISB` | How the message is sent: as the binary DID (ISB) or as a CBOR message. |
 | `0x9306` (37638) | `SUB_OFFSET` | uint16 | `0` | Delivery ISB: byte offset of the part of the DID to send. |
