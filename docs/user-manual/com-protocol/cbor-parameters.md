@@ -21,7 +21,8 @@ A domain is a keyed map: the unit a `DID_CBOR` message reads or writes. A binary
 | [`CONFIG_CAN`](#config_can) | `0x010A` (266) | IMX-5, IMX-6 | read, write | yes | `DID_CAN_CONFIG` |
 | [`STATE`](#state) | `0x010B` (267) | IMX-5, IMX-6 | read, write | yes | `DID_FLASH_CONFIG` |
 | [`CAPABILITIES`](#capabilities) | `0x7FFC` (32764) | IMX-5, IMX-6, GPX-1 | read | no | none (CBOR only) |
-| [`RMC_STORED`](#rmc_stored) | `0x7FFD` (32765) | IMX-5, IMX-6 | read, write | yes | none (CBOR only) |
+| [`RMC_STORED`](#rmc_stored) | `0x7FFD` (32765) | IMX-5, IMX-6, GPX-1 | read, write | yes | none (CBOR only) |
+| [`RMC`](#rmc) | `0x7FFE` (32766) | IMX-5, IMX-6, GPX-1 | read, write | no | none (CBOR only) |
 | [`ROUTE_FILTER`](#route_filter) | `0x7FFF` (32767) | IMX-5, IMX-6 | read | no | none (CBOR only) |
 
 A device lists the domains and fields it serves in [`CAPABILITIES`](#capabilities). A GPX connected through an IMX is reached by addressing it (see [Addressing](cbor.md#addressing)).
@@ -248,7 +249,21 @@ Read-only. The reply holds one entry per domain the device serves, keyed by the 
 
 ## RMC_STORED
 
-Key `0x7FFD` (32765). Served by IMX-5, IMX-6; read, write; stored in flash. A CBOR-only domain.
+Key `0x7FFD` (32765). Served by IMX-5, IMX-6, GPX-1; read, write; stored in flash. A CBOR-only domain.
+
+The value is an array of up to 16 groups. A group is a map of options that apply to every DID in it (`SUB_PORTS`, the rate, `SUB_RATE_UNIT`, `SUB_DELIVERY`) and one entry per subscribed DID, keyed by the DID (or an [NMEA pseudo-DID](#nmea-pseudo-dids)). A DID's value is `[]` (the whole DID), a list of field keys, or a map of the options above that overrides the group's. A rate of 0 removes the DID. The rate is `SUB_RATE_PERIOD` (a period) or `SUB_RATE_MULTI` (every n-th source update); a device accepts the kinds it can convert to its own scheduling and rejects others with `BAD_VALUE`. A later group overrides an earlier one for the same port and DID.
+
+**Group options**
+
+| Key | Name | Type | Default | Description |
+|---|---|---|---|---|
+| `0x8000` (32768) | `RMC_SAVE_PORTS` | array of uint8, up to 6 |  |  |
+| `0x8001` (32769) | `RMC_PRESET` | uint8 ([rmc_preset](#rmc_preset)) | `NONE` | A write option: sets the ports' subscriptions to the preset's, applied before the DID entries. Never stored, never reported. |
+| `0x8002` (32770) | `NMEA_SPEED_FILTER` | uint8 ([nmea_speed_filter](#nmea_speed_filter)) | `DEFAULT` | NMEA speed filtering. |
+
+## RMC
+
+Key `0x7FFE` (32766). Served by IMX-5, IMX-6, GPX-1; read, write. A CBOR-only domain.
 
 The value is an array of up to 16 groups. A group is a map of options that apply to every DID in it (`SUB_PORTS`, the rate, `SUB_RATE_UNIT`, `SUB_DELIVERY`) and one entry per subscribed DID, keyed by the DID (or an [NMEA pseudo-DID](#nmea-pseudo-dids)). A DID's value is `[]` (the whole DID), a list of field keys, or a map of the options above that overrides the group's. A rate of 0 removes the DID. The rate is `SUB_RATE_PERIOD` (a period) or `SUB_RATE_MULTI` (every n-th source update); a device accepts the kinds it can convert to its own scheduling and rejects others with `BAD_VALUE`. A later group overrides an earlier one for the same port and DID.
 
@@ -299,12 +314,6 @@ Keys for NMEA sentences inside the groups of [`RMC_STORED`](#rmc_stored): `0x3F0
 | `0x3F12` | `NMEA_POWGPS` |
 | `0x3F13` | `NMEA_POWTLV` |
 | `0x3F14` | `NMEA_PGNSSP` |
-
-## Reserved for later releases
-
-| Domain | Key |
-|---|---|
-| `RMC` | `0x7FFE` (32766) |
 
 ## Message keys
 
@@ -392,6 +401,8 @@ Keys at the root of a message (the envelope), beside the domain keys. `MSG_STATU
 | `ALLAN_VARIANCE_IMUS` | 9 |
 | `GNSS` | 10 |
 | `GPX_PPD` | 11 |
+| `GPX_IMX` | 12 |
+| `GPX_IMX_RTK_DBG` | 13 |
 
 ### nmea_speed_filter
 
