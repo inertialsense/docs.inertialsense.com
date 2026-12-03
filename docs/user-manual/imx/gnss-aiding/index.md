@@ -113,7 +113,7 @@ The `DID_FLASH_CONFIG.dynamicModel` setting allows the user to adjust how the EK
 | Satellites received | `hdwStatus` (see [IMX System Status](../../reference/IMX_system_status.md)) | `HDW_STATUS_GNSS_SATELLITE_RX_VALID` (0x10) set |
 | Position and fix | `status` in [DID_GNSS1_POS](../../com-protocol/DID-descriptions.md#did_gnss1_pos), `DID_GNSS2_POS` | A 3D, DGPS, SBAS or RTK fix type (`GNSS_STATUS_FIX_*`) and `GNSS_STATUS_FLAGS_FIX_OK` set |
 | Signal quality | [DID_GNSS1_SAT](../../com-protocol/DID-descriptions.md#did_gnss1_sat), [DID_GNSS1_SIG](../../com-protocol/DID-descriptions.md#did_gnss1_sig), EvalTool GNSS tab | Per-signal C/N0; `SAT_SIG_STATUS_USED_IN_SOLUTION` set for signals in use |
-| PPS | `hdwStatus`, `DID_GNSS1_TIMEPULSE` | `HDW_STATUS_ERR_NO_GNSS_PPS` (0x00040000) clear; `GNSS_STATUS_FLAGS_GNSS_PPS_TIMESYNC` set |
+| PPS | `hdwStatus`, [DID_GNSS1_TIMESYNC](../../com-protocol/DID-descriptions.md#did_gnss1_timesync) | `HDW_STATUS_ERR_NO_GNSS_PPS` (0x00040000) clear; `HDW_STATUS_GNSS_PPS_TIMESYNC` (0x00080000) set |
 | RTK compassing | `status` in `DID_GNSS1_POS` and `DID_GNSS2_POS`; heading in [DID_GNSS2_RTK_CMP_REL](../../com-protocol/DID-descriptions.md#did_gnss2_rtk_cmp_rel) | `GNSS_STATUS_FLAGS_GNSS2_RTK_COMPASS_VALID` set |
 
 Mean C/N0 should ideally be above 38 to 40 dBHz (see [IMX Firmware Troubleshooting](../../troubleshooting/gnss.md#satellite-cno-strength-rfi-and-emi)).
