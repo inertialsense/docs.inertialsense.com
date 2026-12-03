@@ -182,6 +182,36 @@ cltool -c <port> -cbor-set "{RMC_STORED: [{SUB_PORTS: [USB], RMC_SAVE_PORTS: [US
 A connection made by cltool stops the streams a port runs, so a stream written with `RMC` is not visible to a separate
 `-cbor-get` that connects afterwards.
 
+## Subscribing: SUBSCRIBE
+
+`SUBSCRIBE` starts a data stream on one message. Its body is a group, as in `RMC`: its options at the message level, and one
+key for each DID:
+
+```
+{ MSG_TYPE: SUBSCRIBE, MSG_REQ_ID: 8, MSG_ACK_TYPE: ACK_DETAILED, SUB_RATE_PERIOD: 200,
+  GNSS1_POS: [timeOfWeekMs, week, lla],
+  INS_2:     { SUB_RATE_MULTI: 1 } }
+```
+
+- **Ports.** `SUB_PORTS` names the ports; without it the stream is for the port the message arrived on.
+- **Rate.** A DID's own rate overrides the message's, and both rate keys at one level are invalid. `SUB_RATE_PERIOD` is in ms;
+  a device converts it to the nearest multiple of the clock that drives the DID (the navigation output or update period, or the
+  GNSS epoch) and reports the multiple and the period it applied. A DID with no known clock takes `SUB_RATE_MULTI` only. A rate of
+  0 cancels the DID; a message with no DIDs and a rate of 0 cancels every stream of its ports. A rate with no DIDs is invalid.
+- **Part of a DID.** `SUB_OFFSET` and `SUB_SIZE` send a byte range as the binary DID. A list of field keys, as above, or
+  `MSG_FIELDS`, sends those fields as a CBOR message with the device's `MSG_SRC_DEV_ID` and no `MSG_REQ_ID`, for the DIDs
+  that have a [field list](cbor-parameters.md) in the registry (`INS_2` and `GNSS1_POS`, `GNSS2_POS`, `GNSS1_RCVR_POS`). A
+  device holds a few of these at a time (eight); a message that does not fit is invalid.
+- **DIDs with no RMC bit.** A device that supports them streams them by `SUB_RATE_PERIOD` in ms, optionally with a byte range.
+- **Persistence.** `SUB_OPTION_PERSIST: true` also stores the subscription in `RMC_STORED`, so that the port starts with it. A
+  subscription for a byte range or for fields is not stored.
+- **Acknowledgement.** `ACK_NONE` sends nothing; the default replies with the envelope, or with `MSG_STATUS` and `MSG_ERR_KEYS`
+  under each DID that has an invalid value; `ACK_DETAILED` adds the resulting `RMC` entries (and `RMC_STORED` entries when
+  persisted). The reply is `REPLY|SUBSCRIBE`. All of the message is applied or none of it.
+- **Through an IMX.** A `SUBSCRIBE` addressed to the GPX is forwarded with the arrival port in `MSG_ROUTE`. The GPX keeps it
+  as its own stream, at its own rate, for fields of a DID it can send as CBOR; its messages are sent to the IMX with the route,
+  and the IMX sends them out of the port that subscribed. Hosts on different ports of one IMX each get their own stream.
+
 ## Outcomes
 
 Each domain in a message succeeds or fails on its own, and the reply reports it inside that domain. A domain that
@@ -193,7 +223,7 @@ does not serve is left out of its reply.
 | `OK` | 0 | Not sent: a domain without a status succeeded |
 | `BAD_REQUEST` | 1 | The message, or the domain's part of it, is not well formed |
 | `BAD_VALUE` | 2 | A value is invalid. With `MSG_ERR_KEYS`, those fields have the wrong type or are out of range; without, the device rejected the combination of values. Nothing in the domain is applied |
-| `UNSUPPORTED` | 3 | The device serves the domain but not this operation (for example `SUBSCRIBE`) |
+| `UNSUPPORTED` | 3 | The device does not handle the message type, or the domain does not take the operation |
 | `RESP_TOO_LARGE` | 4 | The value did not fit the reply; [ask for it separately](#large-replies) |
 | `FORWARD_DENIED` | 5 | The forwarding device refused to pass the domain on (see [Addressing](#addressing)) |
 | `READ_ONLY` | 6 | The domain cannot be written by the sender |
