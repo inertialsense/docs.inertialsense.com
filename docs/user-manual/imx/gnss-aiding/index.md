@@ -108,7 +108,7 @@ The `DID_FLASH_CONFIG.dynamicModel` setting allows the user to adjust how the EK
 
 | Check | Where | Expected |
 | ----- | ----- | -------- |
-| Receiver identified | [DID_GNSS1_VERSION](../../com-protocol/DID-descriptions.md#did_gnss1_version), `DID_GNSS2_VERSION` | Receiver and firmware strings populated |
+| Receiver identified (when available) | [DID_GNSS1_VERSION](../../com-protocol/DID-descriptions.md#did_gnss1_version), `DID_GNSS2_VERSION` | Receiver and firmware strings populated for configured sources that provide version messages; not required for generic NMEA or ISB aiding |
 | No initialization fault | [DID_SYS_PARAMS](../../com-protocol/DID-descriptions.md#did_sys_params)`.genFaultCode` | `GFC_GNSS1_INIT` (0x00000800) and `GFC_GNSS2_INIT` (0x00001000) clear |
 | Satellites received | `hdwStatus` (see [IMX System Status](../../reference/IMX_system_status.md)) | `HDW_STATUS_GNSS_SATELLITE_RX_VALID` (0x10) set |
 | Position and fix | `status` in [DID_GNSS1_POS](../../com-protocol/DID-descriptions.md#did_gnss1_pos), `DID_GNSS2_POS` | A 3D, DGPS, SBAS or RTK fix type (`GNSS_STATUS_FIX_*`) and `GNSS_STATUS_FLAGS_FIX_OK` set |
