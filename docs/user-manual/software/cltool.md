@@ -358,7 +358,7 @@ CONFIG_SYSTEM:
 
 `-imxFlashCfg` and `-gpxFlashCfg` read and write the binary DIDs, `DID_FLASH_CONFIG` and `DID_GPX_FLASH_CFG`; their usage is unchanged. `-gpxFlashCfg` changes the configuration of a GPX connected through an IMX through the IMX, which applies it to its own copy of the GPX's configuration and then sends it on to the GPX.
 
-Some GPX settings are set by the IMX's own flash configuration: `startupGnssDtMs`, `gnss1AntOffset`, `gnss2AntOffset`, `refLla`, `gnssSatSigConst`, `dynamicModel`, `gnssTimeSyncPeriodMs`, `gnssTimeUserDelay`, `gnssMinimumElevation`, `RTKCfgBits`, `gnssCn0Minimum` and `gnssCn0DynMinOffset`. For a GPX behind an IMX, change these on the IMX, with `-imxFlashCfg` or its domains. A write of the GPX's configuration, through `-gpxFlashCfg` or a GPX domain, keeps the IMX's values for them and applies the other fields.
+Some GPX settings are set by the IMX's own flash configuration: `startupGnssDtMs`, `gnss1AntOffset`, `gnss2AntOffset`, `refLla`, `gnssSatSigConst`, `dynamicModel`, `gnssTimeSyncPeriodMs`, `gnssTimeUserDelay`, `gnssMinimumElevation`, `RTKCfgBits`, `gnssCn0Minimum` and `gnssRtkCn0DynMinOffset`. For a GPX behind an IMX, change these on the IMX, with `-imxFlashCfg` or its domains. A write of the GPX's configuration, through `-gpxFlashCfg` or a GPX domain, keeps the IMX's values for them and applies the other fields.
 
 ## Logging with CLTool
 

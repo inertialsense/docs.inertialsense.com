@@ -621,8 +621,8 @@ GPX device information
 | wheelConfig | wheel_config_t | Wheel encoder: euler angles describing the rotation from imu to left wheel, plus track width/radius and config bits (see eWheelCfgBits) |
 | magInterferenceThreshold | float | Magnetometer interference sensitivity threshold. Typical range is 2-10 (3 default) and 1000 to disable mag interference detection. |
 | magCalibrationQualityThreshold | float | Magnetometer calibration quality sensitivity threshold. Typical range is 10-20 (10 default) and 1000 to disable mag calibration quality check, forcing it to be always good. |
-| gnssCn0Minimum | uint8_t | (dBHz) GNSS CN0 absolute minimum threshold for signals.  Used to filter signals in RTK solution. |
-| gnssCn0DynMinOffset | uint8_t | (dBHz) GNSS CN0 dynamic minimum threshold offset below max CN0 across all satellites. Used to filter signals used in RTK solution. To disable, set gnssCn0DynMinOffset to zero and increase gnssCn0Minimum. |
+| gnssCn0Minimum | uint8_t | (dBHz) GNSS CN0 absolute minimum threshold for signals used in the RTK solution and in each GNSS receiver's own position solution (u-blox, Septentrio mosaic, GPX/CXD5610; not NovAtel). Raising it lowers satsUsed and raises cnoMean. 0 leaves the receivers' own limits (5 or less for GPX/CXD5610). |
+| gnssRtkCn0DynMinOffset | uint8_t | (dBHz) GNSS CN0 dynamic minimum threshold offset below max CN0 across all satellites. Used to filter signals used in the RTK solution only; it is not applied to the GNSS receivers. To disable, set gnssRtkCn0DynMinOffset to zero and increase gnssCn0Minimum. |
 | imuRejectThreshGyroLow | uint8_t | IMU gyro fault rejection threshold low |
 | imuRejectThreshGyroHigh | uint8_t | IMU gyro fault rejection threshold high |
 | imuShockDetectLatencyMs | uint8_t | (ms) IMU shock detection latency.  Time used for EKF rewind to prevent shock from influencing EKF estimates. |
@@ -908,8 +908,8 @@ GNSS raw data for rover (observation, ephemeris, etc.) - requires little endian 
 | wheelConfig | wheel_config_t | Wheel encoder: euler angles describing the rotation from imu to left wheel, plus track width/radius and config bits (see eWheelCfgBits) |
 | magInterferenceThreshold | float | Magnetometer interference sensitivity threshold. Typical range is 2-10 (3 default) and 1000 to disable mag interference detection. |
 | magCalibrationQualityThreshold | float | Magnetometer calibration quality sensitivity threshold. Typical range is 10-20 (10 default) and 1000 to disable mag calibration quality check, forcing it to be always good. |
-| gnssCn0Minimum | uint8_t | (dBHz) GNSS CN0 absolute minimum threshold for signals.  Used to filter signals in RTK solution. |
-| gnssCn0DynMinOffset | uint8_t | (dBHz) GNSS CN0 dynamic minimum threshold offset below max CN0 across all satellites. Used to filter signals used in RTK solution. To disable, set gnssCn0DynMinOffset to zero and increase gnssCn0Minimum. |
+| gnssCn0Minimum | uint8_t | (dBHz) GNSS CN0 absolute minimum threshold for signals used in the RTK solution and in each CXD5610 receiver's own position solution (OPC 0x3A, 0-50 dBHz). Raising it lowers satsUsed and raises cnoMean. Signals below it are still tracked and still output in RTCM. A value of 5 or less leaves the receivers' own limits. |
+| gnssRtkCn0DynMinOffset | uint8_t | (dBHz) GNSS CN0 dynamic minimum threshold offset below max CN0 across all satellites. Used to filter signals used in the RTK solution only; it is not applied to the GNSS receivers. To disable, set gnssRtkCn0DynMinOffset to zero and increase gnssCn0Minimum. |
 | imuRejectThreshGyroLow | uint8_t | IMU gyro fault rejection threshold low |
 | imuRejectThreshGyroHigh | uint8_t | IMU gyro fault rejection threshold high |
 | imuShockDetectLatencyMs | uint8_t | (ms) IMU shock detection latency.  Time used for EKF rewind to prevent shock from influencing EKF estimates. |
