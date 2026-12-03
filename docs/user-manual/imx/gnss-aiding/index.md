@@ -94,7 +94,7 @@ Assigning a pin to a GNSS PPS source and to a strobe input at the same time is n
 | Dynamic model | `dynamicModel` | Applies to the INS and the receiver engines. Receiver mode for each value: [TO CONFIRM]. |
 | Constellations and bands | `gnssSatSigConst` (`eGnssSatSigConst`; GPX-1 band bits in `eGpxGnssSatSigConst`) | Recommended four-constellation value: `0x13FF` (GPS/QZSS, Galileo, GLONASS, BeiDou, SBAS). |
 | Minimum elevation | `gnssMinimumElevation` (rad) | Satellites below this elevation are not used. |
-| Minimum C/N0 | `gnssCn0Minimum`, `gnssCn0DynMinOffset` (dBHz) | Defaults 30 and 20. The SDK describes them as filters for signals used in the RTK solution. Effect on the non-RTK solution: [TO CONFIRM]. |
+| Minimum C/N0 | `gnssCn0Minimum`, `gnssRtkCn0DynMinOffset` (dBHz) | Defaults 30 and 20. `gnssCn0Minimum` filters signals used in the RTK solution and in each receiver's own position solution (u-blox, Septentrio mosaic, GPX/CXD5610; not NovAtel). `gnssRtkCn0DynMinOffset` applies to the RTK solution only. |
 
 ### GNSS Antenna Offset
 
