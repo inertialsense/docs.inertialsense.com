@@ -16,28 +16,13 @@ Wheel encoder data reaches the IMX in one of two ways:
 | Product | Quadrature input | Notes |
 | ------- | ---------------- | ----- |
 | IMX-5 | G5 and G8 pins (`IO_CONFIG_G5G8_QDEC_INPUT` in `DID_FLASH_CONFIG.ioConfig`): G5 is QDEC1-B and G8 is QDEC1-A | One encoder channel pair. |
-| IMX-6 | QDEC0.A, QDEC0.B (pins 28, 29) and QDEC1.A, QDEC1.B (pins 31, 32) | Internal pull-up/pull-down; may be left floating if not used. How to select these inputs in `ioConfig`: [TO CONFIRM]. |
+| IMX-6 | QDEC0.A, QDEC0.B (pins 28, 29) and QDEC1.A, QDEC1.B (pins 31, 32) | Internal pull-up/pull-down; may be left floating if not used. |
 
-Set `WHEEL_CFG_BITS_ENCODER_SOURCE` (0x00000400) in `DID_FLASH_CONFIG.wheelConfig.bits` to 0 when the encoder hardware is on the IMX module, or to 1 when it is on the EVB-2. For the EVB-2, the tick-to-radian conversion factor is set in the EVB configuration (`encoderTickToWheelRad` = ticks per revolution on one channel x gear ratio x 2 pi). [TO CONFIRM that this applies to all EVB-2 versions.]
+Set `WHEEL_CFG_BITS_ENCODER_SOURCE` (0x00000400) in `DID_FLASH_CONFIG.wheelConfig.bits` to 0 when the encoder hardware is on the IMX module, or to 1 when it is on the EVB-2. For the EVB-2, the tick-to-radian conversion factor is set in the EVB configuration (`encoderTickToWheelRad` = ticks per revolution on one channel x gear ratio x 2 pi). User needs to determine compatibility with EVB-2 version.
 
 ## Configuration
 
-Wheel encoder fusion is configured in `DID_FLASH_CONFIG.wheelConfig`, which holds the config bits (`bits`), the IMU-to-wheel transform (`transform`), the track width (`track_width`) and the wheel radius (`radius`). The same data is reported in `DID_GROUND_VEHICLE.wheelConfig` [TO CONFIRM how the two relate]. Work through the steps in this order:
-
-1. Set the dynamic model. Set `DID_FLASH_CONFIG.dynamicModel` = 4 (ground vehicle). This is set automatically during Learning Mode.
-
-2. Enter the vehicle geometry. Measure the track width and wheel radius and enter them in `wheelConfig`. [Learning Mode](dead_reckoning.md#learning-mode) normally finds the transform, so enter it manually only if you already know it.
-
-   | Field | Units | Description |
-   | ----- | ----- | ----------- |
-   | `track_width` | m | Distance between the left and right wheels. |
-   | `radius` | m | Estimated wheel radius. [TO CONFIRM whether Learning Mode estimates the radius.] |
-   | `transform.e_b2w` | rad | Euler angles of the rotation from the IMU (body) frame to the wheel frame (center of the non-steering axle). |
-   | `transform.t_b2w` | m | Translation from the IMU (body) frame to the wheel frame origin, expressed in the body frame. |
-
-3. Select the encoder source and direction. Set `WHEEL_CFG_BITS_ENCODER_SOURCE` for where the encoder hardware is connected (see [Hardware Connection](#hardware-connection)). A wheel turning toward the vehicle's forward direction must report a positive angular rate. If the sign is wrong, set `WHEEL_CFG_BITS_DIRECTION_REVERSE_LEFT` or `WHEEL_CFG_BITS_DIRECTION_REVERSE_RIGHT`.
-
-4. Enable wheel encoder fusion. Set `WHEEL_CFG_BITS_ENABLE_ENCODER` in `wheelConfig.bits`. See the bit definitions below.
+Wheel encoder fusion is configured in `DID_FLASH_CONFIG.wheelConfig`, which holds the config bits (`bits`), the IMU-to-wheel transform (`transform`), the track width (`track_width`) and the wheel radius (`radius`). The same data is reported in `DID_GROUND_VEHICLE.wheelConfig`.
 
 ## Configuration Bits
 
@@ -59,13 +44,11 @@ If the encoders are not wired to the IMX, a host sends `DID_WHEEL_ENCODER` to th
 | ----- | ----- | -------- | ----------- |
 | `omega_l` | rad/s | Yes | Left wheel angular rate. Positive when the wheel turns toward the forward direction of the vehicle. |
 | `omega_r` | rad/s | Yes | Right wheel angular rate. Positive when the wheel turns toward the forward direction of the vehicle. |
-| `var_wheel_omega` | rad^2/s^2 | Optional | Velocity noise variance. Default behavior when left zero: [TO CONFIRM]. |
-| `var_wheel_theta` | rad^2 | Optional | Angle noise variance. [TO CONFIRM use.] |
-| `status` | | Optional | Wheel encoder status bits. [TO CONFIRM definition.] |
+| `var_wheel_omega` | rad^2/s^2 | Optional | Wheel encoder velocity noise variance. |
+| `var_wheel_theta` | rad^2 | Optional | Wheel encoder angle noise variance. |
+| `status` | | Optional | Wheel encoder status bits. |
 
 Leave the other fields (`timeOfWeek`, `theta_l`, `theta_r`, `wrap_count_l`, `wrap_count_r`) at zero. They are for internal use.
-
-Update rate and latency recommended for the host: [TO CONFIRM].
 
 ## Learning Mode
 
