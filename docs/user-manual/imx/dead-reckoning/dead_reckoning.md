@@ -59,51 +59,13 @@ From the EvalTool INS tab:
 
 2. Disable learning and save kinematic calibration to flash memory by setting `DID_GROUND_VEHICLE.mode` to 5.
 
-### Wheel Encoder Input (Optional)
 
-Wheel encoder input is optional for dead reckoning operation. The implementation of wheel encoder input will improve dead reckoning performance. Encoders constrain drift along the axis of travel. A quadrature wheel encoder can be connected directly to the IMX-5's G5/G8 I/O pins (`IO_CONFIG_G5G8_QDEC_INPUT` in `DID_FLASH_CONFIG.ioConfig`). Alternatively, an external system can generate `DID_WHEEL_ENCODER` messages that are then streamed into an IMX-5 port.
+   ### Wheel Encoder Input (Optional)
 
-DID_WHEEL_ENCODER struct is defined below. Only omega_l and omega_r are required to be populated. All other value can be left as zero. Once populated, the full struct is streamed to the IMX-5 using the [Set Data](../../com-protocol/isb.md#setting-data) method from the SDK.
+   Wheel encoder input is optional for dead reckoning operation and improves performance by constraining drift along the axis of travel. See [Wheel Encoders](wheel_encoder.md) for connection, configuration and verification.
 
-```
-/** (DID_WHEEL_ENCODER) Message to communicate wheel encoder measurements to GPS-INS */
-typedef struct PACKED
-{
-    /** (Do not use, internal development only) Time of measurement in current GPS week */
-    double timeOfWeek;
-
-    /** Status */
-    uint32_t status;
-
-    /** (Do not use, internal development only) Left wheel angle (rad) */
-    float theta_l;
-
-    /** (Do not use, internal development only) Right wheel angle (rad) */
-    float theta_r;
-    
-    /** Left wheel angular rate (rad/s). Positive when wheel is turning toward the forward direction of the vehicle. Use WHEEL_CFG_BITS_DIRECTION_REVERSE_LEFT in DID_FLASH_CONFIG::wheelConfig to reverse this. */
-    float omega_l;
-
-    /** Right wheel angular rate (rad/s). Positive when wheel is turning toward the forward direction of the vehicle. Use WHEEL_CFG_BITS_DIRECTION_REVERSE_RIGHT in DID_FLASH_CONFIG::wheelConfig to reverse this. */
-    float omega_r;
-
-    /** (Do not use, internal development only) Left wheel revolution count */
-    uint32_t wrap_count_l;
-
-    /** (Do not use, internal development only) Right wheel revolution count */
-    uint32_t wrap_count_r;
-
-    /** (rad^2/s^2) Wheel encoder velocity noise variance */
-    float var_wheel_omega;
-
-    /** (rad^2) Wheel encoder angle noise variance */
-    float var_wheel_theta;
-
-} wheel_encoder_t;
-```
-
-## Examples
-
+   xx Examples
+   
 [Dead reckoning examples can be found here.](dead_reckoning_examples.md)
 
 <a href="https://inertialsense.com/"><center>
