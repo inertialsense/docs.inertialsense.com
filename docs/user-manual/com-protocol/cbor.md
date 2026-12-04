@@ -44,8 +44,8 @@ wire each is its number. What a key means depends on its range:
 | `0x0000`–`0x7FFF` | domains | fields of the domain |
 
 - **Domains** start at `0x0100`. A binary DID's number is not a domain: its fields are keys of the domains they map to.
-  Inside `RMC_STORED`, which lists the data streams a port starts with, a key is a binary DID (`DID_INS_2`), because
-  that is what it subscribes to.
+  Inside `RMC` and `RMC_STORED`, which list the data streams a port runs and starts with, a key is a binary DID
+  (`DID_INS_2`), because that is what it subscribes to.
 - **Field keys belong to the map they sit in.** Key 0 is `navPeriodMs` at the top of `CONFIG_SYSTEM`, and `type` inside
   its `platform` map.
 - **Message keys come first** in a message, before the domains, so a device that forwards a message can route it
@@ -101,8 +101,8 @@ reply    a5                      map, 5 entries
 `a1 19 01 02 81 00` (`{ CONFIG_SYSTEM: [navPeriodMs] }`). Add `MSG_REQ_ID` to match the reply to it.
 
 A key path (an array of keys) selects one entry of a nested map: `CONFIG_PORTS: [[1, 2, 0]]` reads `Port`'s `SER2`
-entry's `baudRate`, and `RMC_STORED: [[3, 13]]` reads port 3's `GNSS1_POS` (13) entry. In names, the same paths are
-`{ CONFIG_PORTS: { Port: { SER2: { baudRate } } } }` and `{ RMC_STORED: { 3: { DID_GNSS1_POS } } }`.
+entry's `baudRate`. In names, the same path is `{ CONFIG_PORTS: { Port: { SER2: { baudRate } } } }`. In `RMC` and
+`RMC_STORED` a path names a port and then a DID: `RMC_STORED: [[3, 13]]` reads the `GNSS1_POS` (13) stream of port 3.
 
 ## Writing: DATA
 
@@ -139,6 +139,79 @@ reply    a5  19 c0 00 18 81   19 c0 01 1b 0d 80 00 00 38 31 18 38   19 c0 03 02
                                      SER2: { baudRate: 921600 } } }
 ```
 
+## Data streams: RMC and RMC_STORED
+
+`RMC` holds the data streams each port runs now, and `RMC_STORED` the streams each port starts with after a reset. Both
+are an array of groups, and they take the same keys. `DID_RMC` and `DID_GPX_RMC` change the same state, so a stream
+enabled with one is read with the other.
+
+A group is a map with the options that apply to every stream in it, and one entry for each stream, keyed by the DID
+(or an [NMEA pseudo-DID](cbor-parameters.md#nmea-pseudo-dids)):
+
+```
+{ RMC: [ { SUB_PORTS: [USB, SER0], SUB_RATE_MULTI: 4, DID_PIMU: [], DID_INS_2: [] },
+         { SUB_PORTS: [USB],       SUB_RATE_MULTI: 1, DID_GNSS1_POS: [] } ] }
+```
+
+- **Ports** are named (`SER0` ... `USB`) in `SUB_PORTS`. A group of a write to `RMC` that names no port applies to the port
+  the message arrived on. A group of `RMC_STORED` names its ports.
+- **The rate** is `SUB_RATE_MULTI`, every n-th update of the data source, or `SUB_RATE_PERIOD`, a period in ms, for the
+  streams of a device that schedules them that way. A stream's own rate overrides its group's, and a rate of 0 removes the
+  stream. A device refuses the kind of rate it does not use with `BAD_VALUE`.
+- **A write is applied on top of** the streams the port has. Where a later group names the same port and DID, it overrides the earlier one.
+- **`RMC_PRESET`** applies a preset (`IMX_PPD`, `INS`, `GPX_IMX` and the others of [`rmc_preset`](cbor-parameters.md#rmc_preset)) to
+  the group's ports, before the streams of the group are applied. **`RMC_PRESET_MODE`** decides how: `REPLACE` (the default)
+  makes the preset the port's streams and stops the port's other periodic output, as a `DID_RMC` preset does. `ADD` adds the
+  preset to the port's streams, which keep their rates, as `RMC_OPTIONS_PRESERVE_CTRL` does.
+- **`RMC_SAVE_PORTS`** in a group of a write to `RMC_STORED` copies the running streams of the listed ports to the stored table
+  first, so that the streams of a configuration set up with `RMC`, a preset included, are what the port starts with.
+  A preset is stored as the streams it stands for, at the rates it had when it was saved.
+
+For example, to run a saved configuration next to a PPD preset on the connected port:
+
+```
+cltool -c <port> -cbor-set "{RMC: [{RMC_PRESET: IMX_PPD, RMC_PRESET_MODE: ADD}]}"
+```
+
+and to start the port with the streams it runs now:
+
+```
+cltool -c <port> -cbor-set "{RMC_STORED: [{SUB_PORTS: [USB], RMC_SAVE_PORTS: [USB]}]}"
+```
+
+A connection made by cltool stops the streams a port runs, so a stream written with `RMC` is not visible to a separate
+`-cbor-get` that connects afterwards.
+
+## Subscribing: SUBSCRIBE
+
+`SUBSCRIBE` starts a data stream on one message. Its body is a group, as in `RMC`: its options at the message level, and one
+key for each DID:
+
+```
+{ MSG_TYPE: SUBSCRIBE, MSG_REQ_ID: 8, MSG_ACK_TYPE: ACK_DETAILED, SUB_RATE_PERIOD: 200,
+  GNSS1_POS: [timeOfWeekMs, week, lla],
+  INS_2:     { SUB_RATE_MULTI: 1 } }
+```
+
+- **Ports.** `SUB_PORTS` names the ports; without it the stream is for the port the message arrived on.
+- **Rate.** A DID's own rate overrides the message's, and both rate keys at one level are invalid. `SUB_RATE_PERIOD` is in ms;
+  a device converts it to the nearest multiple of the clock that drives the DID (the navigation output or update period, or the
+  GNSS epoch) and reports the multiple and the period it applied. A DID with no known clock takes `SUB_RATE_MULTI` only. A rate of
+  0 cancels the DID; a message with no DIDs and a rate of 0 cancels every stream of its ports. A rate with no DIDs is invalid.
+- **Part of a DID.** `SUB_OFFSET` and `SUB_SIZE` send a byte range as the binary DID. A list of field keys, as above, or
+  `MSG_FIELDS`, sends those fields as a CBOR message with the device's `MSG_SRC_DEV_ID` and no `MSG_REQ_ID`, for the DIDs
+  that have a [field list](cbor-parameters.md) in the registry (`INS_2` and `GNSS1_POS`, `GNSS2_POS`, `GNSS1_RCVR_POS`). A
+  device holds a few of these at a time (eight); a message that does not fit is invalid.
+- **DIDs with no RMC bit.** A device that supports them streams them by `SUB_RATE_PERIOD` in ms, optionally with a byte range.
+- **Persistence.** `SUB_OPTION_PERSIST: true` also stores the subscription in `RMC_STORED`, so that the port starts with it. A
+  subscription for a byte range or for fields is not stored.
+- **Acknowledgement.** `ACK_NONE` sends nothing; the default replies with the envelope, or with `MSG_STATUS` and `MSG_ERR_KEYS`
+  under each DID that has an invalid value; `ACK_DETAILED` adds the resulting `RMC` entries (and `RMC_STORED` entries when
+  persisted). The reply is `REPLY|SUBSCRIBE`. All of the message is applied or none of it.
+- **Through an IMX.** A `SUBSCRIBE` addressed to the GPX is forwarded with the arrival port in `MSG_ROUTE`. The GPX keeps it
+  as its own stream, at its own rate, for fields of a DID it can send as CBOR; its messages are sent to the IMX with the route,
+  and the IMX sends them out of the port that subscribed. Hosts on different ports of one IMX each get their own stream.
+
 ## Outcomes
 
 Each domain in a message succeeds or fails on its own, and the reply reports it inside that domain. A domain that
@@ -150,7 +223,7 @@ does not serve is left out of its reply.
 | `OK` | 0 | Not sent: a domain without a status succeeded |
 | `BAD_REQUEST` | 1 | The message, or the domain's part of it, is not well formed |
 | `BAD_VALUE` | 2 | A value is invalid. With `MSG_ERR_KEYS`, those fields have the wrong type or are out of range; without, the device rejected the combination of values. Nothing in the domain is applied |
-| `UNSUPPORTED` | 3 | The device serves the domain but not this operation (for example `SUBSCRIBE`) |
+| `UNSUPPORTED` | 3 | The device does not handle the message type, or the domain does not take the operation |
 | `RESP_TOO_LARGE` | 4 | The value did not fit the reply; [ask for it separately](#large-replies) |
 | `FORWARD_DENIED` | 5 | The forwarding device refused to pass the domain on (see [Addressing](#addressing)) |
 | `READ_ONLY` | 6 | The domain cannot be written by the sender |
