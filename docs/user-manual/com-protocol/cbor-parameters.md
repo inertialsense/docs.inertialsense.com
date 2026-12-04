@@ -392,6 +392,7 @@ Keys at the root of a message (the envelope), beside the domain keys. `MSG_STATU
 | `ALLAN_VARIANCE_IMUS` | 9 |
 | `GNSS` | 10 |
 | `GPX_PPD` | 11 |
+| `IMX_LOW_BANDWIDTH` | 12 |
 
 ### nmea_speed_filter
 
