@@ -406,6 +406,7 @@ Keys at the root of a message (the envelope), beside the domain keys. `MSG_STATU
 | `GPX_PPD` | 11 |
 | `GPX_IMX` | 12 |
 | `GPX_IMX_RTK_DBG` | 13 |
+| `IMX_LOW_BANDWIDTH` | 14 |
 
 ### nmea_speed_filter
 
