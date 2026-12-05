@@ -94,7 +94,7 @@ The EvalTool shows "GNSS Jamming Detected" and "GNSS Spoof Detected" when either
 The GPX-1 onboard RTK engine uses the receivers' raw code and carrier-phase measurements, not the receivers' position solutions. The receiver does not report which satellites it excluded as spoofed, so the RTK engine cannot drop exactly those satellites. Instead, it relies on its own checks:
 
 - Code and carrier residual checks reject satellites whose measurements are inconsistent with the rest of the solution.
-- C/N0 thresholds (`gnssCn0Minimum` and `gnssCn0DynMinOffset` in `DID_GPX_FLASH_CFG`) remove weak signals, which also removes many satellites degraded by interference.
+- C/N0 thresholds (`gnssCn0Minimum` and `gnssRtkCn0DynMinOffset` in `DID_GPX_FLASH_CFG`) remove weak signals, which also removes many satellites degraded by interference.
 
 Spoofing that affects only some satellites is usually caught by the residual checks. Coordinated spoofing of most of the satellites in view is not. When `status2` reports spoofing, treat RTK position and RTK heading as suspect, even if the RTK fix status still looks good.
 

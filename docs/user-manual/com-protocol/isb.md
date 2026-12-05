@@ -96,6 +96,29 @@ The following is an example of how to use the RMC.  The `rmc.options` field cont
 
 **Write all 8 bytes of `rmc.bits`** (or the whole `rmc_t`).  A partial write is merged with the device's single, shared copy of `DID_RMC`, which holds whatever was last read, written, or cleared by a stop-broadcasts command, so the unwritten half of `bits` is not predictable.  This applies with or without `RMC_OPTIONS_PRESERVE_CTRL`, which would OR the unwritten half into the port's bits.
 
+##### RMC options
+
+`rmc.options` selects the ports a write applies to and how it is applied.  `DID_GPX_RMC` takes the same values as `GRMC_OPTIONS_...`.
+
+| Option | Value | Meaning |
+| --- | --- | --- |
+| `RMC_OPTIONS_PORT_CURRENT` | 0x00 | Apply to the port the message arrived on. |
+| `RMC_OPTIONS_PORT_SER0`, `_SER1` (also SPI), `_SER2`, `_USB` | 0x01, 0x02, 0x04, 0x08 | Apply to the selected ports.  `RMC_OPTIONS_PORT_ALL` (0xFF) selects every port. |
+| `RMC_OPTIONS_PRESERVE_CTRL` | 0x100 | Add the write's messages to the port's, and turn nothing off. |
+| `RMC_OPTIONS_PERSISTENT` | 0x200 | Stage the port's configuration as the startup configuration (see *Persistent Messages*). |
+| `RMC_OPTIONS_NMEA_SPEED_FILTER_...` | 0xC00 | NMEA speed filter: 1 enables it, 2 disables it (bits 10-11). |
+
+For each selected port, a write is applied as follows:
+
+- **Enable bits, without `RMC_OPTIONS_PRESERVE_CTRL`:** the port streams the messages in `rmc.bits` and no other binary message, each at the rate of its data source (a period multiple of 1).  The port's NMEA output and its options are not changed.
+- **A preset, without `RMC_OPTIONS_PRESERVE_CTRL`:** `rmc.bits` holds `RMC_BITS_PRESET` (the `RMC_PRESET_...` values do).  The port streams the preset's messages at the preset's rates, and its other periodic output stops: messages enabled with the [*Get Data Command*](#get-data-command) and NMEA messages.
+- **`RMC_OPTIONS_PRESERVE_CTRL`:** the write's messages are added to what the port streams.  A message the port already streams keeps its rate, and a new message starts at the rate of its data source, or at the preset's rate for a preset.  NMEA output and Get Data streams are not changed.  This keeps a saved configuration running next to a preset, for example a customer's saved messages and a PPD preset that support asks them to enable.
+
+!!! note
+    Earlier firmware applied the default rate to every message of the port when a write carried `RMC_OPTIONS_PRESERVE_CTRL`, so a message that was already streaming returned to the default rate.
+
+The messages a port streams are also read and written with the [`RMC`](cbor.md#data-streams-rmc-and-rmc_stored) CBOR domain.  The startup configuration is the `RMC_STORED` domain.  A `DID_RMC` write changes the same state.
+
 The update rate of the EKF is set by DID_FLASH_CONFIG.startupNavDtMs (reboot is required to apply the change).  Independently, the DID_INS_x broadcast period multiple can be used to set the output data rate down to 1ms.
 
 #### Persistent Messages
@@ -312,6 +335,8 @@ The hexadecimal string to stop all broadcasts on the current port is:
 ```
 
 ## RMC Presets
+
+A preset replaces the messages the port streams.  To add a preset to them, set `RMC_OPTIONS_PRESERVE_CTRL` (see [RMC options](#rmc-options)).
 
 ### RMC Preset Stream PPD
 
