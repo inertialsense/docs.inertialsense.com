@@ -46,6 +46,20 @@ int len = is_comm_get_data_to_buf(buf, sizeof(buf), comm, DID_INS_1, 0, 0, 10);
 if (len > 0) portWrite(0, buf, len);
 ```
 
+Several data sets can be requested with one packet by passing a list of requests to `is_comm_get_data_list_to_buf()` or `is_comm_get_data_list()`.
+
+```c++
+// Ask for INS and GNSS position, each at its source rate, in one packet.
+p_data_get_t gets[2] = {};
+gets[0].id = DID_INS_2;
+gets[0].period = 1;
+gets[1].id = DID_GNSS1_POS;
+gets[1].period = 1;
+uint8_t buf[200];
+int len = is_comm_get_data_list_to_buf(buf, sizeof(buf), comm, gets, 2);
+if (len > 0) portWrite(0, buf, len);
+```
+
 #### Data Source Update Rates
 
 | DID                                                    | Default Update Rate (Period)                                 |
@@ -298,7 +312,17 @@ Packet types `PKT_TYPE_STOP_BROADCASTS_ALL_PORTS`, `PKT_TYPE_STOP_DID_BROADCAST`
 
 ![](images/isb_structure_get_data.svg)
 
-The ***Get Data*** packet of type `PKT_TYPE_GET_DATA` is used to query specific data according to data set ID, size, offset, and streaming period multiple.  The payload size is 8.  Setting the payload period to zero will result in a single response and a continuous stream of data for a non-zero period.
+The ***Get Data*** packet of type `PKT_TYPE_GET_DATA` is used to query specific data according to data set ID, size, offset, and streaming period multiple.  Setting the payload period to zero will result in a single response and a continuous stream of data for a non-zero period.
+
+The payload is one request (`p_data_get_t`) or a list of requests back to back, and the receiver tells them apart by the payload size:
+
+| Payload size | Contents |
+| --- | --- |
+| 8 | One request without the `flags` field, as sent by older software |
+| 10 | One request (`id`, `size`, `offset`, `period`, `flags`, each a uint16) |
+| 10 × N, N ≥ 2 | A list of N requests, handled in order |
+
+Any other payload size is rejected.  A list may hold up to `GET_DATA_MAX_REQUESTS` requests.  Firmware that predates request lists acts on the first request in a list and ignores the rest.
 
 ## Stop Broadcasts Packets
 
