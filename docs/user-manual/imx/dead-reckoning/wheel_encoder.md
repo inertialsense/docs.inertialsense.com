@@ -18,7 +18,7 @@ Wheel encoder data reaches the IMX in one of two ways:
 | IMX-5 | G5 and G8 pins (`IO_CONFIG_G5G8_QDEC_INPUT` in `DID_FLASH_CONFIG.ioConfig`): G5 is QDEC1-B and G8 is QDEC1-A | One encoder channel pair. |
 | IMX-6 | QDEC0.A, QDEC0.B (pins 28, 29) and QDEC1.A, QDEC1.B (pins 31, 32) | Internal pull-up/pull-down; may be left floating if not used. |
 
-Set `WHEEL_CFG_BITS_ENCODER_SOURCE` (0x00000400) in `DID_FLASH_CONFIG.wheelConfig.bits` to 0 when the encoder hardware is on the IMX module, or to 1 when it is on the EVB-2. For the EVB-2, the tick-to-radian conversion factor is set in the EVB configuration (`encoderTickToWheelRad` = ticks per revolution on one channel x gear ratio x 2 pi). User needs to determine compatibility with EVB-2 version.
+Set `WHEEL_CFG_BITS_ENCODER_SOURCE` (0x00000400) in `DID_FLASH_CONFIG.wheelConfig.bits` to 0 when the encoder hardware is on the IMX module, or to 1 when it is on the EVB-2. For the EVB-2, set `encoderTickToWheelRad` in the EVB configuration to `2*pi / N` rad/tick, where `N` is the number of counted encoder ticks per wheel revolution, including gearing and quadrature counting. User needs to determine compatibility with EVB-2 version.
 
 ## Configuration
 
