@@ -64,7 +64,7 @@ From the EvalTool INS tab:
 
    Wheel encoder input is optional for dead reckoning operation and improves performance by constraining drift along the axis of travel. See [Wheel Encoders](wheel_encoder.md) for connection, configuration and verification.
 
-   xx Examples
+## Examples
    
 [Dead reckoning examples can be found here.](dead_reckoning_examples.md)
 
