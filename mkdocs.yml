@@ -139,6 +139,7 @@ nav:
     - Dead Reckoning:
       - Overview: user-manual/imx/dead-reckoning/dead_reckoning.md
       - Examples: user-manual/imx/dead-reckoning/dead_reckoning_examples.md
+      - Wheel Encoders: user-manual/imx/dead-reckoning/wheel_encoder.md
     - IMU Shock Rejection: user-manual/imx/shock-rejection/imu_shock_rejection.md
     - IMX-5 Bootloader: user-manual/reference/bootloader.md
     - Troubleshooting: 
