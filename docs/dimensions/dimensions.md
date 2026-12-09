@@ -2,7 +2,7 @@
 
 <!-- ## IMX Series -->
 
-### IMX-6 (Module)
+### IMX-6 & IMX-7 (Module)
 
 [Download PDF](https://docs.inertialsense.com/dimensions/IS-IMX-6.0_Dimensions_and_Pinout_IMX-6.pdf)
 
