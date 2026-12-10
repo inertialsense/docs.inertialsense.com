@@ -2,7 +2,7 @@
 
 ## IMX-6 (IMU, AHRS, GNSS-INS)
 
-[Download](https://docs.inertialsense.com/datasheets/IMX-6_IMU_AHRS_GNSS-INS_Datasheet.pdf)
+[Download Datasheet](https://docs.inertialsense.com/datasheets/IMX-6_IMU_AHRS_GNSS-INS_Datasheet.pdf)
 
 <object data="https://docs.inertialsense.com/datasheets/IMX-6_IMU_AHRS_GNSS-INS_Datasheet.pdf" type="application/pdf" width="700px" height="905px" >
     <embed src="https://docs.inertialsense.com/datasheets/IMX-6_IMU_AHRS_GNSS-INS_Datasheet.pdf" type="application/pdf" />
@@ -10,7 +10,7 @@
 
 ## IMX-7 (IMU, AHRS, GNSS-INS) - PRELIMINARY
 
-[Download](https://docs.inertialsense.com/datasheets/IMX-7_IMU_AHRS_GNSS-INS_Datasheet.pdf)
+[Download Datasheet](https://docs.inertialsense.com/datasheets/IMX-7_IMU_AHRS_GNSS-INS_Datasheet.pdf)
 
 <object data="https://docs.inertialsense.com/datasheets/IMX-7_IMU_AHRS_GNSS-INS_Datasheet.pdf" type="application/pdf" width="700px" height="905px" >
     <embed src="https://docs.inertialsense.com/datasheets/IMX-7_IMU_AHRS_GNSS-INS_Datasheet.pdf" type="application/pdf" />
@@ -18,7 +18,7 @@
 
 ## IMX Comparison
 
-[Download](https://docs.inertialsense.com/datasheets/IMX_Module_Comparison.pdf)
+[Download Comparison](https://docs.inertialsense.com/datasheets/IMX_Module_Comparison.pdf)
 
 <object data="https://docs.inertialsense.com/datasheets/IMX_Module_Comparison.pdf" type="application/pdf" width="700px" height="905px" >
     <embed src="https://docs.inertialsense.com/datasheets/IMX_Module_Comparison.pdf" type="application/pdf" />
@@ -26,7 +26,7 @@
 
 ## RUG-4 GNSS Variant Comparison
 
-[Download](https://docs.inertialsense.com/datasheets/RUG-4_GNSS_Receiver_Comparison.pdf)
+[Download Comparison](https://docs.inertialsense.com/datasheets/RUG-4_GNSS_Receiver_Comparison.pdf)
 
 <object data="https://docs.inertialsense.com/datasheets/RUG-4_GNSS_Receiver_Comparison.pdf" type="application/pdf" width="700px" height="905px" >
     <embed src="https://docs.inertialsense.com/datasheets/RUG-4_GNSS_Receiver_Comparison.pdf" type="application/pdf" />
@@ -34,7 +34,7 @@
 
 ## GPX-1 (Multi-Band L1/L5 Dual GNSS Receiver)
 
-[Download](http://docs.inertialsense.com/datasheets/GPX-1_GNSS_Datasheet.pdf)
+[Download Datasheet](http://docs.inertialsense.com/datasheets/GPX-1_GNSS_Datasheet.pdf)
 
 <object data="https://docs.inertialsense.com/datasheets/GPX-1_GNSS_Datasheet.pdf" type="application/pdf" width="700px" height="905px" >
     <embed src="https://docs.inertialsense.com/datasheets/GPX-1_GNSS_Datasheet.pdf" type="application/pdf" />
