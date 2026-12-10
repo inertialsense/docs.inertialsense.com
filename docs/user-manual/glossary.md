@@ -4,7 +4,7 @@ This glossary defines terminology used in inertial navigation, GNSS positioning,
 
 ---
 
-# Navigation Systems
+## Navigation Systems
 
 ### IMU (Inertial Measurement Unit)
 
@@ -84,7 +84,7 @@ The process of combining measurements from multiple sensors to estimate system s
 
 ---
 
-# Navigation State Variables
+## Navigation State Variables
 
 ### Position
 
@@ -140,7 +140,7 @@ Representations include:
 
 ---
 
-# Coordinate Frames
+## Coordinate Frames
 
 ### Body Frame
 
@@ -180,7 +180,7 @@ Z → Down
 
 ### ECEF Frame
 
-Earth-Centered Earth-Fixed coordinate system.
+Earth-centered, earth-fixed coordinate system.
 
 Origin:
 
@@ -211,7 +211,7 @@ LLA is often used as an alternative to ECEF coordinates depending on the applica
 
 ### ECI Frame
 
-Earth-Centered Inertial coordinate frame that does not rotate with Earth.
+Earth-centered inertial coordinate frame, which does not rotate with Earth.
 
 Used primarily in orbital mechanics.
 
@@ -229,7 +229,7 @@ Coordinate frame aligned with the vehicle body.
 
 ---
 
-# Attitude Representations
+## Attitude Representations
 
 ### Euler Angles
 
@@ -276,7 +276,7 @@ Transforms body frame vectors into navigation frame.
 
 ---
 
-# Strapdown Navigation Equations
+## Strapdown Navigation Equations
 
 ### Attitude Propagation
 
@@ -322,7 +322,7 @@ ṗ = v
 
 ---
 
-# IMU Measurement Terms
+## IMU Measurement Terms
 
 ### Angular Rate
 
@@ -339,7 +339,7 @@ rad/s
 
 ### Specific Force
 
-Acceleration measured by accelerometers excluding gravity.
+The non-gravitational acceleration measured by accelerometers: true acceleration minus gravitational acceleration. A stationary, level accelerometer measures a specific force of 1 g upward.
 
 ---
 
@@ -351,7 +351,7 @@ True acceleration of the body.
 
 ### Magnetic Field
 
-Earth magnetic field measured by magnetometers for heading estimation.
+Earth's magnetic field, measured by magnetometers for heading estimation.
 
 ---
 
@@ -361,7 +361,7 @@ Atmospheric pressure measurement used for altitude estimation.
 
 ---
 
-# Sensor Error Models
+## Sensor Error Models
 
 ### Bias
 
@@ -433,7 +433,7 @@ Sensor response to motion on another axis.
 
 ---
 
-# Allan Variance Terms
+## Allan Variance Terms
 
 ### Allan Variance
 
@@ -473,7 +473,7 @@ Noise introduced by digital resolution limits.
 
 ---
 
-# GNSS Terminology
+## GNSS Terminology
 
 ### Pseudorange
 
@@ -483,7 +483,7 @@ Measured distance between receiver and satellite based on signal travel time.
 
 ### Carrier Phase
 
-High precision measurement of GNSS signal phase.
+High-precision measurement of the GNSS signal carrier phase.
 
 Used for centimeter-level positioning.
 
@@ -538,7 +538,7 @@ Types include:
 
 ---
 
-# GNSS Measurement Models
+## GNSS Measurement Models
 
 ### Pseudorange Equation
 
@@ -570,7 +570,7 @@ where:
 
 ---
 
-# Kalman Filtering
+## Kalman Filtering
 
 ### Kalman Filter
 
@@ -630,7 +630,7 @@ Ability to estimate a state variable from available measurements.
 
 ---
 
-# INS/GNSS Integration
+## INS/GNSS Integration
 
 ### Loosely Coupled Integration
 
@@ -668,7 +668,7 @@ Alignment of timestamps between sensors.
 
 ---
 
-# Navigation Performance Metrics
+## Navigation Performance Metrics
 
 ### CEP (Circular Error Probable)
 
@@ -688,7 +688,7 @@ Rate at which inertial navigation error grows without external aiding.
 
 ---
 
-# Inertial Sense Protocol
+## Inertial Sense Protocol
 
 ### DID (Data Identifier)
 
@@ -728,7 +728,7 @@ $GPGGA
 
 ---
 
-# Software Tools
+## Software Tools
 
 ### SDK
 
@@ -748,7 +748,7 @@ Command-line tool used to communicate with devices.
 
 ---
 
-# Hardware Products
+## Hardware Products
 
 ### IMX
 
@@ -769,11 +769,11 @@ Multi-band GNSS receiver used with IMX modules.
 
 ### Rugged Systems
 
-Industrialized versions of Inertial Sense modules.
+Ruggedized, enclosed versions of Inertial Sense modules.
 
 ---
 
-# Common Abbreviations
+## Common Abbreviations
 
 | Acronym | Meaning                               |
 | ------- | ------------------------------------- |
