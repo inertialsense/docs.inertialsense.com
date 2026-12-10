@@ -6,7 +6,7 @@
 
 [Download PDF](https://docs.inertialsense.com/dimensions/IS-IMX-6.x_Dimensions_and_Pinout_IMX-6.pdf)
 
-<object data="https://docs.inertialsense.com/dimensions/IS-IMX-6.x_Dimensions_and_Pinout_IMX-6.pdf" type="application/pdf" width="700px" height="575px" >
+<object data="https://docs.inertialsense.com/dimensions/IS-IMX-6.x_Dimensions_and_Pinout_IMX-6.pdf" type="application/pdf" width="700px" height="585px" >
     <embed src="https://docs.inertialsense.com/dimensions/IS-IMX-6.x_Dimensions_and_Pinout_IMX-6.pdf" type="application/pdf" />
 </object>
 
@@ -14,7 +14,7 @@
 
 [Download PDF](https://docs.inertialsense.com/dimensions/IS-IMX-5.0_Dimensions_and_Pinout_IMX-5.pdf)
 
-<object data="https://docs.inertialsense.com/dimensions/IS-IMX-5.0_Dimensions_and_Pinout_IMX-5.pdf" type="application/pdf" width="700px" height="575px" >
+<object data="https://docs.inertialsense.com/dimensions/IS-IMX-5.0_Dimensions_and_Pinout_IMX-5.pdf" type="application/pdf" width="700px" height="585px" >
     <embed src="https://docs.inertialsense.com/dimensions/IS-IMX-5.0_Dimensions_and_Pinout_IMX-5.pdf" type="application/pdf" />
 </object>
 
@@ -22,7 +22,7 @@
 
 [Download PDF](https://docs.inertialsense.com/dimensions/IS-GPX-1.0_Dimensions_and_Pinout_GPX-1.pdf)
 
-<object data="https://docs.inertialsense.com/dimensions/IS-GPX-1.0_Dimensions_and_Pinout_GPX-1.pdf" type="application/pdf" width="700px" height="575px" >
+<object data="https://docs.inertialsense.com/dimensions/IS-GPX-1.0_Dimensions_and_Pinout_GPX-1.pdf" type="application/pdf" width="700px" height="585px" >
     <embed src="https://docs.inertialsense.com/dimensions/IS-GPX-1.0_Dimensions_and_Pinout_GPX-1.pdf" type="application/pdf" />
 </object>
 
@@ -30,7 +30,7 @@
 
 [Download PDF](https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G0_Dimensions_RUG-4-IMX-6.pdf)
 
-<object data="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G0_Dimensions_RUG-4-IMX-6.pdf" type="application/pdf" width="700px" height="575px" >
+<object data="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G0_Dimensions_RUG-4-IMX-6.pdf" type="application/pdf" width="700px" height="585px" >
     <embed src="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G0_Dimensions_RUG-4-IMX-6.pdf" type="application/pdf" />
 </object>
 
@@ -39,7 +39,7 @@
 Includes: RUG-4-GPX, RUG-4-X20, RUG-4-G5P3, RUG-4-G5P8
 [Download PDF](https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G2_Dimensions_RUG-4-IMX-6-Dual.pdf)
 
-<object data="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G2_Dimensions_RUG-4-IMX-6-Dual.pdf" type="application/pdf" width="700px" height="575px" >
+<object data="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G2_Dimensions_RUG-4-IMX-6-Dual.pdf" type="application/pdf" width="700px" height="585px" >
     <embed src="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G2_Dimensions_RUG-4-IMX-6-Dual.pdf" type="application/pdf" />
 </object>
 
