@@ -2,19 +2,19 @@
 
 ## Overview
 
-The IMU Shock Detection feature enables the system to identify and mitigate mechanical shock events that adversely affect Inertial Measurement Unit (IMU) measurements. Because impulse shocks can saturate sensors and exceed their effective bandwidth---producing invalid data that would otherwise corrupt Attitude and Heading Reference System (AHRS) and Inertial Navigation System (INS) estimates---the system employs specialized algorithms to detect, isolate, and reject shock-induced disturbances.  When a shock is detected, the Extended Kalman Filter (EKF) is rewound to remove corrupted measurements and maintain navigation solution integrity.
+IMU shock detection identifies and mitigates mechanical shock events that corrupt inertial measurement unit (IMU) measurements. Impulse shocks can saturate the sensors and exceed their bandwidth, producing invalid data that would corrupt the AHRS and INS estimates. The system detects, isolates, and rejects these shock-induced disturbances. When a shock is detected, the extended Kalman filter (EKF) is rewound to remove the corrupted measurements.
 
 ------------------------------------------------------------------------
 
 ## Without Shock Rejection
 
-In the absence of a shock rejection mechanism on platforms such as the IMX-5, the attitude solution (comprising roll, pitch, and heading) can exhibit significant degradation, manifesting as attitude offset deviations of up to **+10 degrees** from the true value.  This degradation underscores the critical need for a robust mitigation strategy.
+Without shock rejection, on platforms such as the IMX-5, the attitude solution (roll, pitch, and heading) can deviate from the true value by up to **10 degrees** after a shock.
 
-![](images/20250408_105033_gyro.png)
+![Gyro data during shock, without shock rejection](images/20250408_105033_gyro.png)
 
-![](images/20250408_105033_accel.png)
+![Accelerometer data during shock, without shock rejection](images/20250408_105033_accel.png)
 
-![](images/20250408_105033_attitude.png)
+![Attitude during shock, without shock rejection](images/20250408_105033_attitude.png)
 
 ------------------------------------------------------------------------
 
@@ -22,33 +22,32 @@ In the absence of a shock rejection mechanism on platforms such as the IMX-5, th
 
 ### Shock Rejection Enabled
 
-When the shock rejection feature is active, a substantial impulse can be observed on the IMU accelerometer's X-axis. The true peak magnitude of this shock is often unidentifiable due to the large impulse force exceeding the sensor's bandwidth limitations.
+In the following example, with shock rejection enabled, a large impulse appears on the IMU accelerometer X axis. The true peak magnitude of the shock cannot be measured because the impulse exceeds the sensor bandwidth.
 
-![](images/20250613_102443_accel.png)
+![Accelerometer data during shock, with shock rejection](images/20250613_102443_accel.png)
 
-![](images/20250613_102443_gyro.png)
+![Gyro data during shock, with shock rejection](images/20250613_102443_gyro.png)
 
-During the event, the IMU status flags provide crucial diagnostic information, recording both sensor saturation and successful shock detection.  Critically, because the shock event is accurately identified and mitigated, the attitude estimate (roll, pitch, and yaw) remains largely impervious to the shock input, preserving the accuracy and reliability of the navigation solution.
+During the event, the IMU status flags record both sensor saturation and shock detection.
 
-![](images/20250613_102443_imu_status.png)
+![IMU status flags during shock](images/20250613_102443_imu_status.png)
 
-Because the shock is properly identified, the attitude estimate (roll, pitch, yaw) is relatively unaffected by the shock input.
+Because the shock is identified, the attitude estimate (roll, pitch, yaw) is largely unaffected by it.
 
-![](images/20250613_102443_attitude.png)
+![Attitude during shock, with shock rejection](images/20250613_102443_attitude.png)
 
 ------------------------------------------------------------------------
 
 ## How to Enable Shock Rejection
 
-The shock rejection feature is configured through specific bit settings within the Software Development Kit (SDK) and must be applied to the **DID_FLASH_CONFIG.imuShockOptions** register:
+Shock rejection is enabled with the following bits in `DID_FLASH_CONFIG.imuShockOptions`, as defined in the SDK:
 
-**IMU_SHOCK_OPTIONS_ENABLE (0x01):** Activates the IMU shock rejection functionality.
-
-**IMU_SHOCK_OPTIONS_FAST_RECOVERY (0x02):** This option is particularly beneficial when impulse shocks occur concurrent with platform rotation. It minimizes the post-shock integration error and substantially reduces the time required for attitude convergence. However, it is important to note that this setting can marginally increase the attitude error induced directly by the shock event itself. Therefore, its use is generally discouraged for applications where the platform is stationary and not undergoing rotation during shock occurrences.
+- **`IMU_SHOCK_OPTIONS_ENABLE` (0x01):** Enables IMU shock rejection.
+- **`IMU_SHOCK_OPTIONS_FAST_RECOVERY` (0x02):** Useful when impulse shocks occur while the platform is rotating. It reduces post-shock integration error and the time for attitude to converge, but can slightly increase the attitude error caused directly by the shock. It is not recommended for platforms that are stationary and not rotating when shocks occur.
 
 ## Configuration
 
-The shock rejection can be tuned if needed using the following parameters. 
+Shock rejection can be tuned with the following parameters.
 
 | **Parameter**                      | **Type** | **Units** | **Purpose**                                          | **Typical Range** | **Notes / Impact**                                           |
 | ---------------------------------- | -------- | --------- | ---------------------------------------------------- | ----------------- | ------------------------------------------------------------ |
@@ -82,7 +81,7 @@ config.imuShockDeltaGyroLowThreshold = 4;      // 4 deg/s to confirm end
 
 - Increase `imuShockDetectLatencyMs` to provide better protection
 - Lower acceleration/gyroscope thresholds to catch subtle shocks
-- Longer latch time to ensure full stabilization
+- Increase the latch time to ensure full stabilization
 
 ### For Rugged Environments (e.g., off-road vehicles)
 
@@ -93,7 +92,7 @@ config.imuShockDeltaGyroLowThreshold = 4;      // 4 deg/s to confirm end
 ### For Minimal Interference
 
 - Increase thresholds to only catch significant shocks
-- Shorter latch times for faster recovery
+- Decrease the latch time for faster recovery
 - Reduce `imuShockDetectLatencyMs` if rewind latency is unacceptable
 
 ------------------------------------------------------------------------
