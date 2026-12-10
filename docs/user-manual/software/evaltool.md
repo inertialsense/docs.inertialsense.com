@@ -144,7 +144,7 @@ This area enables streaming of DIDs.
    | Log Format             | Description                                                  |
    | ---------------------- | ------------------------------------------------------------ |
    | Raw packet (.raw)      | Binary file containing the data received over the serial ports, byte for byte. All packets remain in their native form. Used for logging Inertial Sense binary (ISB), NMEA, RTCM3, u-blox UBX binary, SPARTN, and any other packet format. ***Recommended for logging all data formats and for post-processing.*** |
-   | Serial binary (.dat)   | Binary file containing Inertial Sense binary (ISB) DID data sets in "chunk" groups, in the order they appear on the serial port. ***Recommended for post-processing.*** |
+   | Serial binary (.dat)   | Binary file containing Inertial Sense binary (ISB) DID data sets in "chunk" groups, in the order they appear on the serial port. Default file format. ***Recommended for post-processing.*** |
    | Comma separated (.csv) | Plain text file of tabular data, with fields separated by commas and each record on a new line. Easy to import into programs that handle tabular data, such as databases and spreadsheets. |
 
 4. **Summary window**: the log folder path, the elapsed logging time, the total log size, and the DIDs being recorded with their dt (time between measurements).
