@@ -4,9 +4,9 @@
 
 An Inertial Measurement Unit (IMU) is industry qualified as "Tactical Grade" when the In Run Bias Stability (IRBS) of the gyroscopes is between 0.5 deg/hour and 5 deg/hour.  The IRBS represents the IMU stability during benign conditions (i.e. ideal integration time, stable temperature, and no inertial motion).
 
-IEEE-STD-952-1997 defines IRBS as the minima on the Allan Variance curve. The following plots identify the Allan Variance representation of four IMX-5 tactical grade IMUs (serial numbers 60071, 60079, 60112, and 60114).
+IEEE-STD-952-1997 defines IRBS as the minima on the Allan Variance curve. The following plots identify the Allan Variance representation of multiple IMX tactical grade IMUs.
 
-![RUG-3-IMX-5 Gyro Allan Variance](images/rug-3-imx-5-allan-variance-gyro.png)
+![RUG-3-IMX-5 Gyro Allan Variance](imx/performance/images/imx6_gyro_adev.png)
 
 ## What is Inertial Navigation?
 
