@@ -43,7 +43,7 @@ The gyroscope Allan Deviation plot is used to characterize both short-term angul
 * **Bias Instability** represents the minimum achievable bias uncertainty resulting primarily from flicker (1/f) noise.
 * Positive-slope regions identify lower-frequency stochastic processes such as rate random walk and rate ramp.
 
-The IMX-6 gyroscope exhibits an Angle Random Walk of **0.10 °/√hr** and a Bias Instability of **0.95 °/hr**, providing excellent short-term stability while maintaining exceptionally low long-term drift.
+The IMX-6 gyroscope exhibits an Angle Random Walk of **0.10 °/√hr** and a Bias Instability of **0.9 °/hr**, providing excellent short-term stability while maintaining exceptionally low long-term drift.
 
 ![IMX-6 Gyroscope Allan Deviation](images/imx6_gyro_adev.png)
 
