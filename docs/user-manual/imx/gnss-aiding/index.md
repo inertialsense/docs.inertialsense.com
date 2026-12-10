@@ -115,7 +115,7 @@ The `DID_FLASH_CONFIG.dynamicModel` setting adjusts how the EKF and the GNSS rec
 | PPS | `hdwStatus`, [DID_GNSS1_TIMESYNC](../../com-protocol/DID-descriptions.md#did_gnss1_timesync) | `HDW_STATUS_ERR_NO_GNSS_PPS` (0x00040000) clear; `HDW_STATUS_GNSS_PPS_TIMESYNC` (0x00080000) set |
 | RTK compassing | `status` in `DID_GNSS1_POS` and `DID_GNSS2_POS`; heading in [DID_GNSS2_RTK_CMP_REL](../../com-protocol/DID-descriptions.md#did_gnss2_rtk_cmp_rel) | `GNSS_STATUS_FLAGS_GNSS2_RTK_COMPASS_VALID` set |
 
-Mean C/N0 should ideally be above 38 to 40 dBHz (see [IMX Firmware Troubleshooting](../../troubleshooting/gnss.md#satellite-cno-strength-rfi-and-emi)).
+Mean C/N0 should ideally be above 38 to 40 dBHz (see [GNSS Troubleshooting](../../troubleshooting/gnss.md#satellite-cno-strength-rfi-and-emi)).
 
 ## Troubleshooting
 
