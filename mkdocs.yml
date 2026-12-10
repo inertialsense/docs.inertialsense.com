@@ -83,8 +83,8 @@ markdown_extensions:
       # linenums: True
 nav:
   - Overview: index.md
-  - Data Sheets: datasheets/datasheets.md
-  - Dimensions and Pinouts: dimensions/dimensions.md
+  - Datasheets: datasheets/datasheets.md
+  - Mechanical Drawings: mechanical/mechanical_drawings.md
   - Getting Started: 
     - Overview: getting-started/Overview.md
     - IMX-5: getting-started/IMX-5.md
