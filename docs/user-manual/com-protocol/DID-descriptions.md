@@ -908,7 +908,7 @@ GNSS raw data for rover (observation, ephemeris, etc.) - requires little endian 
 | wheelConfig | wheel_config_t | Wheel encoder: euler angles describing the rotation from imu to left wheel, plus track width/radius and config bits (see eWheelCfgBits) |
 | magInterferenceThreshold | float | Magnetometer interference sensitivity threshold. Typical range is 2-10 (3 default) and 1000 to disable mag interference detection. |
 | magCalibrationQualityThreshold | float | Magnetometer calibration quality sensitivity threshold. Typical range is 10-20 (10 default) and 1000 to disable mag calibration quality check, forcing it to be always good. |
-| gnssCn0Minimum | uint8_t | (dBHz) GNSS CN0 absolute minimum threshold for signals used in the RTK solution and in each CXD5610 receiver's own position solution (OPC 0x3A, 0-50 dBHz). Raising it lowers satsUsed and raises cnoMean. Signals below it are still tracked and still output in RTCM. A value of 5 or less leaves the receivers' own limits. |
+| gnssCn0Minimum | uint8_t | (dBHz) GNSS CN0 absolute minimum threshold for signals used in the RTK solution and in each GNSS receiver's own position solution (u-blox, Septentrio mosaic, GPX/CXD5610; not NovAtel). Raising it lowers satsUsed and raises cnoMean. 0 leaves the receivers' own limits (5 or less for GPX/CXD5610). |
 | gnssRtkCn0DynMinOffset | uint8_t | (dBHz) GNSS CN0 dynamic minimum threshold offset below max CN0 across all satellites. Used to filter signals used in the RTK solution only; it is not applied to the GNSS receivers. To disable, set gnssRtkCn0DynMinOffset to zero and increase gnssCn0Minimum. |
 | imuRejectThreshGyroLow | uint8_t | IMU gyro fault rejection threshold low |
 | imuRejectThreshGyroHigh | uint8_t | IMU gyro fault rejection threshold high |
@@ -1312,6 +1312,25 @@ sizes the task[] array and is not itself a task ID.
 | sig | gnss_sig_sv_t[160] | Per-signal tracking information list |
 
 
+#### DID_GNSS1_STATUS
+
+`gnss_status_t`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| timeOfWeekMs | uint32_t | GPS time of week (since Sunday morning) of this report, in milliseconds. Local system time in ms when the receiver's time is not valid (see GNSS_RCVR_STATUS_TIME_FAULT). |
+| status | uint32_t | Receiver status bitflags (see eGnssRcvrStatus): [0x00000007] lifecycle phase, [0x00006000] antenna state, remaining bits are single-bit flags |
+| initStep | uint8_t | Init stage as a step id (gnss::GnssStep, one vocabulary for every receiver model): the step being run while the receiver is CONFIGURING; the step that |
+| faultReason | uint8_t | Opaque diagnostic code for why the step in initStep failed. Its values are defined by Inertial Sense firmware, are meaningful only to Inertial Sense, and may change between |
+| initCount | uint8_t | Number of times init has had to start over since boot (e.g. after a fault, receiver reset, or reconfigure). 0 = the first init pass, never restarted; any non-zero value |
+| rxErrorCount | uint16_t | Count of frames from the receiver that failed checksum or parsing since boot (wraps). Use the change between reports to see a rate. |
+| satsTracked | uint8_t | Number of satellites currently tracked: satellites in DID_GNSSn_SAT with a non-zero carrier to noise ratio and a known elevation, i.e. elev > -90 degrees (a receiver |
+| satsUsed | uint8_t | Number of satellites used in the position solution (same as gnss_pos_t.satsUsed, repeated so this message stands alone) |
+| cnoUsed | uint8_t | Mean carrier to noise ratio of the satellites used in the position solution, in dBHz rounded to the nearest whole dBHz. 0 if satsUsed is 0. |
+| rcvrInfo | char[32] | The receiver's model, firmware version and build hash as one NUL-terminated string, "<model> - fw<version> (<hash>)", for example |
+| band | gnss_status_band_t[7][4] | OPTIONAL TAIL: the message may be sent without this array (the message is then 48 bytes). Tracked satellite count and mean carrier to noise ratio |
+
+
 #### DID_GNSS1_TIMESYNC
 
 GNSS1 PPS time synchronization. 
@@ -1346,6 +1365,27 @@ GNSS 2 signal information.
 | sig | gnss_sig_sv_t[160] | Per-signal tracking information list |
 
 
+#### DID_GNSS2_STATUS
+
+GNSS 2 receiver status and diagnostics. See DID_GNSS1_STATUS. 
+
+`gnss_status_t`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| timeOfWeekMs | uint32_t | GPS time of week (since Sunday morning) of this report, in milliseconds. Local system time in ms when the receiver's time is not valid (see GNSS_RCVR_STATUS_TIME_FAULT). |
+| status | uint32_t | Receiver status bitflags (see eGnssRcvrStatus): [0x00000007] lifecycle phase, [0x00006000] antenna state, remaining bits are single-bit flags |
+| initStep | uint8_t | Init stage as a step id (gnss::GnssStep, one vocabulary for every receiver model): the step being run while the receiver is CONFIGURING; the step that |
+| faultReason | uint8_t | Opaque diagnostic code for why the step in initStep failed. Its values are defined by Inertial Sense firmware, are meaningful only to Inertial Sense, and may change between |
+| initCount | uint8_t | Number of times init has had to start over since boot (e.g. after a fault, receiver reset, or reconfigure). 0 = the first init pass, never restarted; any non-zero value |
+| rxErrorCount | uint16_t | Count of frames from the receiver that failed checksum or parsing since boot (wraps). Use the change between reports to see a rate. |
+| satsTracked | uint8_t | Number of satellites currently tracked: satellites in DID_GNSSn_SAT with a non-zero carrier to noise ratio and a known elevation, i.e. elev > -90 degrees (a receiver |
+| satsUsed | uint8_t | Number of satellites used in the position solution (same as gnss_pos_t.satsUsed, repeated so this message stands alone) |
+| cnoUsed | uint8_t | Mean carrier to noise ratio of the satellites used in the position solution, in dBHz rounded to the nearest whole dBHz. 0 if satsUsed is 0. |
+| rcvrInfo | char[32] | The receiver's model, firmware version and build hash as one NUL-terminated string, "<model> - fw<version> (<hash>)", for example |
+| band | gnss_status_band_t[7][4] | OPTIONAL TAIL: the message may be sent without this array (the message is then 48 bytes). Tracked satellite count and mean carrier to noise ratio |
+
+
 #### DID_GNSS2_TIMESYNC
 
 GNSS2 PPS time synchronization. 
@@ -1365,6 +1405,35 @@ GNSS2 PPS time synchronization.
 | plsCount | uint8_t | Counter of GNSS PPS via GPIO, not interrupt |
 | lastSyncTimeMs | uint32_t | Local timestamp of last valid PPS sync, in milliseconds |
 | sinceLastSyncTimeMs | uint32_t | Time since last valid PPS sync, in milliseconds |
+
+
+#### DID_GNSSn_VERSION
+
+`dev_info_t`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| reserved | uint8_t | Reserved bits |
+| buildFlags | uint8_t | Build flags: 0x1=debug mode, 0x2=dirty (see eBuildFlags) |
+| hardwareType | uint8_t | Hardware Type: 1=uINS, 2=EVB, 3=IMX, 4=GPX (see eIsHardwareType) |
+| hdwRunState | uint8_t | Device Run State: Bootloader, App, etc (see eHdwRunStates) |
+| serialNumber | uint32_t | Serial number |
+| hardwareVer | uint8_t[3] | Hardware version: [0]=major, [1]=minor, [2]=pcb/a revision |
+| hardwareVariant | uint8_t | Hardware variant; an arbitrary number independent of version that identifies some variation of the hardware; most commonly, IMU population type on IMX-6 (see eImx6ImuPopulationType) |
+| firmwareVer | uint8_t[4] | Firmware (software) version |
+| buildNumber | uint32_t | Build number |
+| protocolVer | uint8_t[4] | Communications protocol version |
+| repoRevision | uint32_t | Repository revision number |
+| manufacturer | char[24] | Manufacturer name |
+| buildType | uint8_t | Build type (0=production, 'c'=release candidate, 'b'=beta, 'a'=alpha, 'd'=developer, 's'=snapshot, '^'=dirty) |
+| buildYear | uint8_t | Build date year - 2000 |
+| buildMonth | uint8_t | Build date month |
+| buildDay | uint8_t | Build date day |
+| buildHour | uint8_t | Build time hour |
+| buildMinute | uint8_t | Build time minute |
+| buildSecond | uint8_t | Build time second |
+| buildMillisecond | uint8_t | Build time millisecond |
+| addInfo | char[24] | Additional info |
 
 
 #### DID_GPX_BIT
@@ -1744,8 +1813,8 @@ System runtime profiler
 | referenceImu | imui_t | Reference/truth IMU sample used during calibration |
 | referenceMag | float[3] | (uT) Reference/truth magnetometer sample used during calibration |
 | sampleCount | uint32_t | Number of samples collected for the current calibration state |
-| calState | uint32_t | Current calibration state/step |
-| status | uint32_t | Calibration status flags |
+| calState | uint32_t | Current calibration state/step (see eScompCalState) |
+| status | uint32_t | Calibration status flags (see eScompStatus) |
 | alignAccel | float[3] | (m/s^2) Accelerometer reading used for alignment/leveling during calibration |
 
 
@@ -2220,6 +2289,9 @@ System status and configuration is made available through various enumeration an
 | GPX_STATUS_UPDATE_CONFIRMED | 0x00000100 | Update confirmed |
 | GPX_STATUS_GENERAL_FAULT_MASK | 0xFFDF0000 | Mask covering all general fault bits (RTK/GNSS/RTOS/DMA faults and the fatal sub-field)        // GPX_STATUS_FAULT_RTOS_TASK_PERIOD_OVERRUN excluded to prevent RTOS task period overrun false positives. WHJ |
 | GPX_STATUS_FAULT_RTK_QUEUE_LIMITED | 0x00010000 | RTK buffer filled causing data loss |
+| GPX_STATUS_FAULT_FLASH_WRITE | 0x00020000 | Saving the configuration to flash failed (encode, program or read-back); the save is retried |
+| GPX_STATUS_FAULT_FLASH_CHECKSUM | 0x00040000 | A stored configuration slot failed its CRC at boot |
+| GPX_STATUS_FAULT_FLASH_INVALID | 0x00080000 | Stored configuration values were invalid at boot and were replaced by their defaults |
 | GPX_STATUS_FAULT_GNSS_RCVR_TIME | 0x00100000 | GNSS receiver time fault |
 | GPX_STATUS_FAULT_RTOS_TASK_PERIOD_OVERRUN | 0x00200000 | RTOS task period overrun |
 | GPX_STATUS_FAULT_DMA | 0x00800000 | DMA fault detected |
