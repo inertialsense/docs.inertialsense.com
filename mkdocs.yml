@@ -46,7 +46,7 @@ plugins:
     #     verbose: true
 
 # Customization
-extra_css: [custom_theme/extra.css]
+extra_css: [extra.css]
 extra_javascript:
   - https://js.hs-scripts.com/3481185.js  # Hubspot embedded chat
   - https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-AMS-MML_HTMLorMML
@@ -87,7 +87,7 @@ nav:
   - Mechanical Drawings: mechanical/mechanical_drawings.md
   - Getting Started: 
     - Overview: getting-started/Overview.md
-    - IMX-5: getting-started/IMX-5.md
+    - IMX-6: getting-started/IMX-6.md
     - GPX-1: getting-started/GPX-1.md
   - Hardware Integration:
     #- Overview: user-manual/hardware/overview.md

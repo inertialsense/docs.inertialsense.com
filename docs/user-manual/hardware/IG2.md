@@ -85,10 +85,10 @@ The IG-2 module and IG-2 header H1 have the same pinout assignment for pins 1-14
 
 The default forward direction is indicated in the PCB footprint figure and on the silkscreen as the X axis. The forward direction is reconfigurable in software as necessary.
 
-[Download PDF](https://docs.inertialsense.com/dimensions/IS-IG-2.0_Dimensions_and_Pinout.pdf)
+[Download PDF](https://docs.inertialsense.com/mechanical/IS-IG-2.0_Dimensions_and_Pinout.pdf)
 
-<object data="https://docs.inertialsense.com/dimensions/IS-IG-2.0_Dimensions_and_Pinout.pdf" type="application/pdf" width="700px" height="600px" >
-    <embed src="https://docs.inertialsense.com/dimensions/IS-IG-2.0_Dimensions_and_Pinout.pdf" type="application/pdf" />
+<object data="https://docs.inertialsense.com/mechanical/IS-IG-2.0_Dimensions_and_Pinout.pdf" type="application/pdf" width="700px" height="600px" >
+    <embed src="https://docs.inertialsense.com/mechanical/IS-IG-2.0_Dimensions_and_Pinout.pdf" type="application/pdf" />
 </object>
 
 ## Soldering

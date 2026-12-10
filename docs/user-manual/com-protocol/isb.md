@@ -94,7 +94,7 @@ The update rate of the EKF is set by DID_FLASH_CONFIG.startupNavDtMs (reboot is 
 The *persistent messages* option saves the current data stream configuration to flash memory for use following reboot,  eliminating the need to re-enable messages following a reset or power cycle.  
 
 - **To save persistent messages** - (to flash memory), bitwise OR `RMC_OPTIONS_PERSISTENT (0x200)` with the RMC option field or set `DID_SYS_CMD.command = 1` and `DID_SYS_CMD.invCommand = 0xFFFFFFFE`.   See the [save persistent messages example](../software/SDK/CommunicationsBinary.md#step-7-save-persistent-messages) in the Binary Communications example project.
-- **To disable persistent messages** - a [stop all broadcasts packet](../software/SDK/CommunicationsBinary.md#step-4-stop-any-message-broadcasting) followed by a *save persistent messages* command.   
+- **To disable persistent messages** - a [stop all broadcasts packet](../software/SDK/CommunicationsBinary.md#step-3-stop-any-message-broadcasting) followed by a *save persistent messages* command.   
 
 [NMEA persistent messages](nmea.md#persistent-messages) are also available. 
 

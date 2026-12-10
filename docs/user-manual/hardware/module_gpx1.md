@@ -118,8 +118,8 @@ The feed direction to the pick and place pick-up is shown by the orientation of 
 
 The dimensions of the tapes for the GPX-1 are shown in the drawing below:
 
-<object data="https://docs.inertialsense.com/dimensions/Tape_and_Reel_GPX.pdf" type="application/pdf" width="700px" height="600px" >
-    <embed src="https://docs.inertialsense.com/dimensions/Tape_and_Reel_GPX.pdf" type="application/pdf" />
+<object data="https://docs.inertialsense.com/mechanical/Tape_and_Reel_GPX.pdf" type="application/pdf" width="700px" height="600px" >
+    <embed src="https://docs.inertialsense.com/mechanical/Tape_and_Reel_GPX.pdf" type="application/pdf" />
 </object>
 
 <!-- ### Reels
@@ -131,10 +131,10 @@ The GPS-1 modules are delivered in quantities of 100 pieces on a reel. -->
 
 A single ceramic 100nF decoupling capacitor should be placed between and in close proximity to the module pins 31 and 32 (GND and Vcc). It is recommended that this capacitor be on the same side of the PCB as the GPX and that there not be any vias between the capacitor and the Vcc and GND pins.
 
-[Download PDF](https://docs.inertialsense.com/dimensions/IS-GPX-1.0_Dimensions_and_Pinout_GPX-1.pdf)
+[Download PDF](https://docs.inertialsense.com/mechanical/IS-GPX-1.0_Dimensions_and_Pinout_GPX-1.pdf)
 
-<object data="https://docs.inertialsense.com/dimensions/IS-GPX-1.0_Dimensions_and_Pinout_GPX-1.pdf" type="application/pdf" width="700px" height="1150px" >
-    <embed src="https://docs.inertialsense.com/dimensions/IS-GPX-1.0_Dimensions_and_Pinout_GPX-1.pdf" type="application/pdf" />
+<object data="https://docs.inertialsense.com/mechanical/IS-GPX-1.0_Dimensions_and_Pinout_GPX-1.pdf" type="application/pdf" width="700px" height="1150px" >
+    <embed src="https://docs.inertialsense.com/mechanical/IS-GPX-1.0_Dimensions_and_Pinout_GPX-1.pdf" type="application/pdf" />
 </object>
 
 
