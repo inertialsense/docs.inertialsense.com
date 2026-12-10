@@ -270,6 +270,30 @@ For example:
 cltool -c /dev/ttyACM0 -ufpkg IS-firmware_2.0.3_2024-03-18_213925.fpkg
 ```
 
+#### Update policy
+
+By default, a firmware package only installs an image that is newer than the firmware already running on the device (the `if-newer` policy).  An image that is older than, or the same version as, the one on the device is skipped.  A skipped image is not an error: the update completes successfully and the device is left unchanged.  The log shows why, for example `Ignoring Update. New firmware fw3.2.0-snap.88 is older than device fw3.2.1-snap.95.`
+
+Use `-fw-set-policy` to change this:
+
+| Policy | Behavior |
+| ------ | -------- |
+| `if-newer` | (Default) Install an image only if its version is newer than the device's current version. |
+| `force` | Install the image regardless of the version on the device.  Use this to reinstall the same firmware or to downgrade. |
+| `skip` | Do not install the image. |
+
+Without `:PATTERN`, the policy applies to every target in the package.  With `:PATTERN`, it applies only to the update steps or targets whose name contains the pattern (case-insensitive), and the option can be repeated.
+
+```bash
+# Reinstall or downgrade every target in the package
+cltool -c /dev/ttyACM0 -ufpkg IS-firmware.fpkg -fw-set-policy force
+
+# Force only the IMX target and leave the other targets on the default policy
+cltool -c /dev/ttyACM0 -ufpkg IS-firmware.fpkg -fw-set-policy force:imx
+```
+
+After an image is installed, the updater waits for the device to restart and checks that it reports the version that was installed.  If the device reports a different version, or does not respond, the update fails with the message `Update failed: ... reports firmware ..., but firmware ... was uploaded.` and cltool exits with an error.
+
 ### Updating Using a Single Firmware File (Legacy Mode)
 
 The following options update device firmware using the legacy method, which works only with the IMX-5 and earlier products (IMX-3, EVB-2, etc.).
