@@ -10,6 +10,14 @@
 
 [IMX-6.0 Datasheet](https://docs.inertialsense.com/datasheets/IMX-6.0_IMU_AHRS_GNSS-INS_Datasheet.pdf)
 
+## IMX-7 (IMU, AHRS, GNSS-INS) - PRELIMINARY
+
+[Download Datasheet](https://docs.inertialsense.com/datasheets/IMX-7_IMU_AHRS_GNSS-INS_Datasheet.pdf)
+
+<object data="https://docs.inertialsense.com/datasheets/IMX-7_IMU_AHRS_GNSS-INS_Datasheet.pdf" type="application/pdf" width="700px" height="905px" >
+    <embed src="https://docs.inertialsense.com/datasheets/IMX-7_IMU_AHRS_GNSS-INS_Datasheet.pdf" type="application/pdf" />
+</object>
+
 ## RUG-4 GNSS Variant Comparison
 
 [Download Comparison Table](https://docs.inertialsense.com/datasheets/RUG-4_GNSS_Receiver_Comparison.pdf)
