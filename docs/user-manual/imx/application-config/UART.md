@@ -1,12 +1,12 @@
 # UART Interface
 
-The IMX has different UART TTL serial ports.  These serial ports can be converted from TTL to RS232 or RS422 using a level converter, such as found on the Rugged-3, EVB-1, and EVB-2 carrier boards. 
+The IMX has several UART TTL serial ports. They can be converted from TTL to RS232 or RS422 with a level converter, such as those on the Rugged-3, EVB-1, and EVB-2 carrier boards.
 
 ## Actual UART Baud Rates
 
-The serial ports use different peripherals so the actual baud rates of the ports differ. 
+The serial ports use different peripherals, so their actual baud rates differ.
 
-Due to UART limitations, the ***actual baud rate*** that the hardware is capable of generating differs from the target or desired baud rate.  This difference is more pronounced at higher baud rates (>921600 bps).  The following table outlines these differences.      
+Because of UART limitations, the **actual baud rate** the hardware generates differs from the target baud rate. The difference is larger at higher baud rates (>921600 bps). The following table lists these differences.
 
 | Target Baud Rate (bps) | IMX-5 <br/>Actual Baud Rate (bps) | IMX-3 <br/>Actual Baud Rate (bps) |
 | ---------------------- | --------------------------------- | ---------------------------------- |
@@ -25,15 +25,16 @@ Due to UART limitations, the ***actual baud rate*** that the hardware is capable
 
 ### IMX-5 UART Baud Rate Equation
 
-The actual baud rate that the IMX-5 hardware is capable of generating is described in the following equation. 
+The actual baud rate the IMX-5 hardware generates is given by the following equations.
 
-Baud rates <= 5 Mbps: 
+Baud rates <= 5 Mbps:
 
 ```
 Divisor = floor( (80e6 + ((Target Baud Rate)/2)) / (Target Baud Rate) )
 Actual Baud Rate = floor( 80e6 / Divisor )
 ```
-Baud rates > 5 Mbps: 
+
+Baud rates > 5 Mbps:
 
 ```
 Divisor = floor( (160e6 + ((Target Baud Rate)/2)) / (Target Baud Rate) )
@@ -42,7 +43,7 @@ Actual Baud Rate = floor( 160e6 / Divisor )
 
 ### IMX-3 UART Baud Rate Equation
 
-The actual baud rate that the IMX-5 hardware is capable of generating is described in the following equations.
+The actual baud rate the IMX-3 hardware generates is given by the following equation.
 
 ```
 Divisor = floor( (18750000 + ((Target Baud Rate)/2)) / (Target Baud Rate) )
