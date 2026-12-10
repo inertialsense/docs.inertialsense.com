@@ -2,7 +2,7 @@
 
 <!-- ## IMX Series -->
 
-### IMX-6 (Module)
+### IMX-6 & IMX-7 (Module)
 
 [Download PDF](https://docs.inertialsense.com/dimensions/IS-IMX-6.0_Dimensions_and_Pinout_IMX-6.pdf)
 
@@ -24,6 +24,23 @@
 
 <object data="https://docs.inertialsense.com/dimensions/IS-GPX-1.0_Dimensions_and_Pinout_GPX-1.pdf" type="application/pdf" width="700px" height="1150px" >
     <embed src="https://docs.inertialsense.com/dimensions/IS-GPX-1.0_Dimensions_and_Pinout_GPX-1.pdf" type="application/pdf" />
+</object>
+
+### RUG-4-IMX-6
+
+[Download PDF](https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G0_Dimensions_RUG-4-IMX-6.pdf)
+
+<object data="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G0_Dimensions_RUG-4-IMX-6.pdf" type="application/pdf" width="700px" height="1150px" >
+    <embed src="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G0_Dimensions_RUG-4-IMX-6.pdf" type="application/pdf" />
+</object>
+
+### RUG-4-IMX-6-Dual
+
+Includes: RUG-4-GPX, RUG-4-X20, RUG-4-G5P3, RUG-4-G5P8
+[Download PDF](https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G2_Dimensions_RUG-4-IMX-6-Dual.pdf)
+
+<object data="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G2_Dimensions_RUG-4-IMX-6-Dual.pdf" type="application/pdf" width="700px" height="1150px" >
+    <embed src="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G2_Dimensions_RUG-4-IMX-6-Dual.pdf" type="application/pdf" />
 </object>
 
 ### RUG-3-IMX-5
