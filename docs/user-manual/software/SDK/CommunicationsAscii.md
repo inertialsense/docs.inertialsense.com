@@ -1,8 +1,6 @@
 # ASCII Communications Example Project
 
-This [ISAsciiExample](https://github.com/inertialsense/inertial-sense-sdk/tree/main/ExampleProjects/Ascii) project demonstrates ASCII communications with the<br>
-<a href="https://inertialsense.com/products">Inertial Sense Products</a> (IMX) using the Inertial Sense SDK. See the<br>
-[ASCII protocol](../../com-protocol/nmea.md) section for details on the ASCII packet structures.
+This [ISAsciiExample](https://github.com/inertialsense/inertial-sense-sdk/tree/main/ExampleProjects/Ascii) project demonstrates ASCII communication with Inertial Sense products (IMX) using the Inertial Sense SDK. See the [ASCII protocol](../../com-protocol/nmea.md) section for details on the ASCII packet structures.
 
 ## Files
 
@@ -26,7 +24,7 @@ This [ISAsciiExample](https://github.com/inertialsense/inertial-sense-sdk/tree/m
 
 ### Step 1: Add Includes
 
-```C++
+```c++
 // Change these include paths to the correct paths for the project
 #include "../../src/serialPortPlatform.h"
 #include "../../src/ISComm.h"
@@ -34,7 +32,7 @@ This [ISAsciiExample](https://github.com/inertialsense/inertial-sense-sdk/tree/m
 
 ### Step 2: Initialize and open serial port
 
-```C++
+```c++
 	serial_port_t serialPort;
 
 	// Initialize the serial port (Windows, MAC or Linux) - if using an embedded system like Arduino,
@@ -62,7 +60,7 @@ if (!portWriteAscii(&serialPort, "STPB", 4))
 ```
 ### Step 4: Enable message broadcasting
 
-```C++
+```c++
    	// ASCII protocol is based on NMEA protocol https://en.wikipedia.org/wiki/NMEA_0183
 	// turn on the INS message at a period of 100 milliseconds (10 hz)
 	// portWriteAscii takes care of the leading $ character, checksum and ending \r\n newline
@@ -81,7 +79,7 @@ if (!portWriteAscii(&serialPort, "STPB", 4))
     // NMEA_MSG_ID_GNGSA     = 9,
     // NMEA_MSG_ID_GNRMC     = 10,
     // NMEA_MSG_ID_GNZDA     = 11,
-    // NMEA_MSG_ID_PASHR     = 12, 
+    // NMEA_MSG_ID_PASHR     = 12,
     // NMEA_MSG_ID_PSTRB     = 13,
     // NMEA_MSG_ID_INFO      = 14,
     // NMEA_MSG_ID_GNGSV     = 15,
@@ -109,7 +107,7 @@ if (!portWriteAscii(&serialPort, "STPB", 4))
 
 ### Step 5: Save persistent messages
 
-(OPTIONAL) This remembers the current communications and automatically streams data following reboot.
+(Optional) Save the current message streams so they start automatically after a reboot.
 
 ```c++
 if (!portWriteAscii(&serialPort, "PERS", 4))
@@ -119,7 +117,7 @@ if (!portWriteAscii(&serialPort, "PERS", 4))
 ```
 ### Step 6: Handle received data
 
-```C++
+```c++
 	unsigned char* asciiData;
 	unsigned char asciiLine[512];
 
@@ -135,53 +133,52 @@ if (!portWriteAscii(&serialPort, "PERS", 4))
 
 ## Compile & Run (Linux/Mac)
 
-1. Create build directory
-   ``` bash
+1. Create the build directory:
+   ```bash
    cd InertialSenseSDK/ExampleProjects/Ascii
    mkdir build
    ```
-2. Run cmake from within build directory
-   ``` bash
+2. Run CMake from the build directory:
+   ```bash
    cd build
    cmake ..
    ```
-3. Compile using make
-   ``` bash
+3. Compile using make:
+   ```bash
    make
    ```
-4. If necessary, add current user to the "dialout" group in order to read and write to the USB serial communication ports:
+4. If necessary, add the current user to the `dialout` and `plugdev` groups to read and write the USB serial ports, then reboot the computer:
    ```bash
    sudo usermod -a -G dialout $USER
    sudo usermod -a -G plugdev $USER
-   (reboot computer)
    ```
-5. Run executable
-   ``` bash
+5. Run the executable:
+   ```bash
    ./ISAsciiExample /dev/ttyUSB0
    ```
 ## Compile & Run (Windows Powershell)
-*Note - Install CMake for Windows natively, or install the CMake for Windows extension for Visual Studio
-
-1. Create build directory
-   ``` bash
+!!! note
+    Install CMake for Windows natively, or install the CMake extension for Visual Studio.
+1. Create the build directory:
+   ```bash
    cd InertialSenseSDK/ExampleProjects/Ascii
    mkdir build
    ```
-2. Run cmake from within build directory
-   ``` bash
+2. Run CMake from the build directory:
+   ```bash
    cd build
    cmake ..
    ```
-3. Compile using make
-   ``` bash
+3. Compile:
+   ```bash
    cmake --build .
    ```
 
-4. Run executable
-   ``` bash
+4. Run the executable:
+   ```bash
    C:\InertialSenseSDK\ExampleProjects\Ascii\build\Release\ISAsciiExample.exe COM3
    ```
 
 ## Summary
 
-This section has covered the basic functionality you need to set up and communicate with <a href="https://inertialsense.com">Inertial Sense</a> products.  If this doesn't cover everything you need, feel free to reach out to us on the <a href="https://github.com/inertialsense/InertialSenseSDK">Inertial Sense SDK</a> GitHub repository, and we will be happy to help.
+This section covered the basic functionality needed to set up and communicate with Inertial Sense products. For further help, contact us through the [Inertial Sense SDK](https://github.com/inertialsense/InertialSenseSDK) GitHub repository.
