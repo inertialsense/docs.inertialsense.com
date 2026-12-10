@@ -118,4 +118,4 @@ The EVB 1.x uses the FTDI FT232R USB to UART IC to provide a serial port connect
 
 ## Using with Inertial Sense Software
 
-Please return to the [getting started](../../getting-started/Overview.md) page to get started programming, updating firmware, viewing data, and logging. 
+Return to the [Getting Started](../../getting-started/Overview.md) page for programming, firmware updates, viewing data, and logging. 
