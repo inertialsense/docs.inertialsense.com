@@ -10,7 +10,7 @@
 
 <center>
 
-![Module pinout](images/imx5_pinout.svg)
+![IMX-6 module pinout](images/imx6_pinout.png)
 
 </center>
 
@@ -101,10 +101,10 @@ The GPS-1 modules are delivered in quantities of 100 pieces on a reel. -->
 
 Place a single 100 nF ceramic decoupling capacitor close to IMX pins 21 and 22 (GND and Vcc). The capacitor should be on the same side of the PCB as the IMX, with no vias between the capacitor and the Vcc and GND pins. The default forward direction (X axis) is indicated in the PCB footprint figure and on the IMX shield. The forward direction can be reconfigured in software.
 
-[Download PDF](https://docs.inertialsense.com/mechanical/IS-IMX-5.0_Dimensions_and_Pinout_IMX-5.pdf)
+[Download PDF](https://docs.inertialsense.com/mechanical/IS-IMX-6.x_Dimensions_and_Pinout_IMX-6.pdf)
 
-<object data="https://docs.inertialsense.com/mechanical/IS-IMX-5.0_Dimensions_and_Pinout_IMX-5.pdf" type="application/pdf" width="700px" height="1150px" >
-    <embed src="https://docs.inertialsense.com/mechanical/IS-IMX-5.0_Dimensions_and_Pinout_IMX-5.pdf" type="application/pdf" />
+<object data="https://docs.inertialsense.com/mechanical/IS-IMX-6.x_Dimensions_and_Pinout_IMX-6.pdf" type="application/pdf" width="700px" height="560px" >
+    <embed src="https://docs.inertialsense.com/mechanical/IS-IMX-6.x_Dimensions_and_Pinout_IMX-6.pdf" type="application/pdf" />
 </object>
 
 ## Design Files

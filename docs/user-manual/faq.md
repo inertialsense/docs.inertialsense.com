@@ -50,7 +50,7 @@ Inertial Sense also provides the EvalTool, a data logging and analysis applicati
 
 ## How long can the IMX dead reckoning estimate position without GPS?
 
-The IMX integrates IMU data to dead reckon (estimate position and velocity) between GPS updates and through brief GPS outages. This filters out GPS noise and provides cleaner, faster updates than GPS alone. The IMX is not designed for extended navigation without GPS aiding: dead reckoning is disabled after 7 seconds of GPS outage to constrain position and velocity drift. The position drift during dead reckoning depends on several factors, including system runtime, the motion experienced, and IMU bias stability.
+The IMX integrates IMU data to dead reckon (estimate position and velocity) between GPS updates and through brief GPS outages. This filters out GPS noise and provides cleaner, faster updates than GPS alone. The IMX is not designed for extended navigation without GPS aiding. When no position, velocity, or wheel/kinematic aiding is available for `DID_FLASH_CONFIG.deadReckoningTimeout` seconds (default 30 s; 0 disables the timeout), the INS switches from NAV to AHRS mode to constrain position and velocity drift. The position drift during dead reckoning depends on several factors, including system runtime, the motion experienced, and IMU bias stability.
 
 ## Can the IMX estimate position without GPS?
 
@@ -72,7 +72,7 @@ The IMX can dead reckon only for short periods and in general requires GPS for p
 
 Typical L1 GPS receivers lose fix above 4 g of acceleration because the Doppler variation becomes too large, and the receiver may become unstable or be unable to get or keep a fix. Acceleration also affects the stability of the GPS crystal oscillator.
 
-On the IMX, the GPS receiver regains fix within seconds after acceleration drops below 4 g. The IMX tracks velocity and position using inertial navigation for up to 5 seconds of GPS outage, so it can track position through a launch as long as the outage is shorter than 5 seconds.
+On the IMX, the GPS receiver regains fix within seconds after acceleration drops below 4 g. The IMX tracks velocity and position using inertial navigation through a GPS outage for up to `DID_FLASH_CONFIG.deadReckoningTimeout` seconds (default 30 s), so it can track position through a launch shorter than that. Position and velocity drift grow with the length of the outage.
 
 ## Customer Support
 

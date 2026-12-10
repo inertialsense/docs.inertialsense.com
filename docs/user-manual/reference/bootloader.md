@@ -20,4 +20,4 @@ The bootloader occasionally needs to be updated for new functionality. The bootl
 
 ## Known Issues
 
-- **UART 50 s disable** (version v5g and earlier): all UARTs are disabled if no handshake sequence is received within 50 seconds of the bootloader start. The USB port is not closed when no handshake is received.
+- **UART 50 s disable** (version v6g and earlier, fixed in v6h): all UARTs are disabled if no handshake sequence is received within 50 seconds of the bootloader start. The USB port is not closed when no handshake is received. Update the bootloader to v6h or later.

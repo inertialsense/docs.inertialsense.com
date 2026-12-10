@@ -90,7 +90,7 @@ Assigning a pin to a GNSS PPS source and to a strobe input at the same time is n
 | Setting | Field | Notes |
 | ------- | ----- | ----- |
 | Antenna offset | `gnss1AntOffset[3]`, `gnss2AntOffset[3]` (m) | Sensor Frame origin to antenna. Required when the antenna is 40 cm or more from the IMX. |
-| Dynamic model | `dynamicModel` | Applies to the INS and the receiver engines. See [INS-GNSS Dynamic Model](../application-config/imu_ins_configuration.md#ins-gnss-dynamic-model). |
+| Dynamic model | `dynamicModel` | Applies to the INS and the receiver engines. Reset after changing it so the receivers apply it. See [INS-GNSS Dynamic Model](../application-config/imu_ins_configuration.md#ins-gnss-dynamic-model). |
 | Constellations and bands | `gnssSatSigConst` (`eGnssSatSigConst`; GPX-1 band bits in `eGpxGnssSatSigConst`) | Recommended four-constellation value: `0x13FF` (GPS/QZSS, Galileo, GLONASS, BeiDou, SBAS). |
 | Minimum elevation | `gnssMinimumElevation` (rad) | Satellites below this elevation are not used. |
 | Minimum C/N0 | `gnssCn0Minimum`, `gnssRtkCn0DynMinOffset` (dBHz) | Defaults 30 and 20. `gnssCn0Minimum` filters signals used in the RTK solution and in each receiver's own position solution (u-blox, Septentrio mosaic, GPX/CXD5610; not NovAtel). `gnssRtkCn0DynMinOffset` applies to the RTK solution only. |

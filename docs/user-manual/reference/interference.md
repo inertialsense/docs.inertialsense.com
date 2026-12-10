@@ -35,7 +35,7 @@ Contact [support@inertialsense.com](mailto:support@inertialsense.com) if you nee
 Magnetic interference can degrade IMX magnetometer performance when the IMX is surrounded by steel or other ferrous material, or is near motors, motor drivers, or other electronics that cause EMI. The interference is visible in the magnetometer output, the magnetometer status, and the INS heading. To test for it, keep all components fixed in place, and observe the following while powering and actuating each interference source:
 
 - **Magnetometer output** should remain constant (EvalTool Sensors tab).
-- **Magnetometer status** should remain good and not indicate interference (EvalTool INS tab, "Mag used": green = good, yellow = interference).
+- **Magnetometer status** should remain good and not indicate interference (EvalTool INS tab, "Mag used": green = fused, yellow = fused with interference or bad calibration).
 - **INS heading** (yaw) should not drift or change (EvalTool INS tab, "Yaw").
 
 If any of these is affected during the test, the system may produce incorrect magnetometer and heading values.

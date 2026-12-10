@@ -408,6 +408,13 @@ Keys at the root of a message (the envelope), beside the domain keys. `MSG_STATU
 | `GPX_IMX_RTK_DBG` | 13 |
 | `IMX_LOW_BANDWIDTH` | 14 |
 
+### rmc_preset_mode
+
+| Name | Value |
+|---|---|
+| `REPLACE` | 0 |
+| `ADD` | 1 |
+
 ### nmea_speed_filter
 
 | Name | Value |

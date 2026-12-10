@@ -10,6 +10,9 @@ For assistance, or to provide feedback on this guide, email [support@inertialsen
 !!! important
     If this step is necessary, please notify support@inertialsense.com so that we can track the cause of the failure and provide any necessary support.
 
+!!! note
+    With IMX-5 bootloader v6h and later, pin 17 only puts the IMX into ROM bootloader mode. It does not erase flash memory, so the calibration is preserved.
+
 #### IMX Chip Erase Pad
 
 On the IMX-5, CHIP ERASE is triggered when +3.3 V (available on pin 22) is applied to the chip erase (CE) pin 17 during startup from a power cycle or reset.

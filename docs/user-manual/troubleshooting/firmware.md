@@ -13,7 +13,7 @@ Check the following:
 - The input supply is at 3.3 V and clean, without noise.
 - The serial connection is grounded (no floating grounds).
 - The serial wires between the IMX module and the next active device (buffer, converter, or processor) are no longer than 1 meter when updating firmware.
-- Reset or power cycle the IMX and run the firmware update within 30 seconds of the reset. Older IMX-5 bootloader versions disable all UARTs if no handshake is received within 50 seconds of startup (see [Known Issues](../reference/bootloader.md#known-issues)). Resetting the IMX re-enables the UARTs for 50 seconds.
+- Reset or power cycle the IMX and run the firmware update within 30 seconds of the reset. IMX-5 bootloader versions v6g and earlier disable all UARTs if no handshake is received within 50 seconds of startup (see [Known Issues](../reference/bootloader.md#known-issues)). Resetting the IMX re-enables the UARTs for 50 seconds.
 
 ## Bootloader Update Fails the First Time
 

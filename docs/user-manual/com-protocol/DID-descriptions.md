@@ -162,7 +162,7 @@ IMU data averaged from DID_IMUS_RAW.  Use this IMU data for output data rates fa
 
 | Field | Type | Description |
 |-------|------|-------------|
-| state | uint32_t | Mag recalibration command/status.  COMMANDS: 1=multi-axis, 2=single-axis, 101=abort, STATUS: 200=running, 201=done (see eMagCalState) |
+| state | uint32_t | Mag recalibration command/status.  COMMANDS: 1=multi-axis, 2=single-axis, 3=multi-axis extended, 4=multi-axis manual, 5=multi-axis classic, 101=abort, 102=finish, STATUS: 200=running, 201=done, 202=mode not supported (see eMagCalState) |
 | progress | float | (%) Mag recalibration progress indicator: 0-100. Derived from DID_MAG_CAL_COVERAGE.progressPct: reaches 100 only once the calibration has been applied (state 201). |
 | declination | float | (rad) Magnetic declination estimate |
 

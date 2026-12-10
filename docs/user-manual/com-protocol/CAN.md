@@ -1,6 +1,6 @@
 # CAN Protocol
 
-The CAN interface publishes IMX output on a CAN bus. The Inertial Sense CAN implementation is based on the CAN 2.0B specification and uses the message structure and format described below. All CAN configuration is done through the `DID_CAN_CONFIG` data set.
+The CAN interface publishes IMX output on a CAN bus. The Inertial Sense CAN implementation is based on the CAN 2.0B specification and uses the message structure and format described below. Classic CAN is configured through the `DID_CAN_CONFIG` data set. The IMX-6 and GPX-1 also support CAN FD, configured through `DID_CANFD_CONFIG` (see [CAN FD](#can-fd)).
 
 ## Enable CAN
 
@@ -346,3 +346,99 @@ INS roll estimate and the roll rate from each IMU.
 | insRoll | int16_t | INS roll (rad, scaled by 10000, 4 decimal places precision) |
 | pImu1 | int16_t | IMU 1 roll rate (rad/s, scaled by 1000, 3 decimal places precision) |
 | pImu2 | int16_t | IMU 2 roll rate (rad/s, scaled by 1000, 3 decimal places precision) |
+
+## CAN FD
+
+The IMX-6 and GPX-1 support CAN FD. The IMX-5 has no CAN FD hardware and ignores the CAN FD setting.
+
+In CAN FD mode, each message (FDCID) carries the data of one DID in native `float` and `double` precision, instead of splitting it across several fixed-point 8-byte CAN 2.0 frames. Frames with a payload larger than 8 bytes use CAN FD framing with bit-rate switching (BRS). The data phase runs at 4 times the nominal baud rate, up to 2 Mbps.
+
+### Enable CAN FD
+
+Write the configuration to `DID_CANFD_CONFIG` instead of `DID_CAN_CONFIG`. Both use the same `can_config_t` structure. A write to `DID_CANFD_CONFIG` sets bit 15 of `can_setting` (`CAN_BAUDRATE_KBPS_FD_ENABLE`, `0x8000`), and a write to `DID_CAN_CONFIG` clears it. The lower bits of `can_setting` hold the nominal baud rate in kbps. If the baud rate is not valid, CAN FD falls back to 500 kbps (classic CAN falls back to 100 kbps).
+
+In CAN FD mode, the `can_period_mult` and `can_transmit_address` arrays are indexed by FDCID (`canfd_cid_t`) instead of CID. A transmit address that is 0 or greater than `0x1FFFFFFF` is replaced by the default `(0xFF << 21) + FDCID`. Messages are transmitted in ascending order of transmit address.
+
+### CAN FD Data Sets (FDCIDs)
+
+The CAN FD data sets are defined in `src/data_sets_canbus.h` of the Inertial Sense SDK. Payloads that do not match a valid CAN FD frame length are zero-padded to the next valid length (12, 16, 20, 24, 32, 48, or 64 bytes).
+
+| FDCID | Index | Source DID | Structure | Payload (bytes) |
+| ----- | ----- | ---------- | --------- | --------------- |
+| `FDCID_INS_1` | 0 | `DID_INS_1` | `is_canfd_ins1` | 64 |
+| `FDCID_INS_2` | 1 | `DID_INS_2` | `is_canfd_ins2` | 16 |
+| `FDCID_INS_3` | 2 | `DID_INS_3` | `is_canfd_ins3` | 4 |
+| `FDCID_INS_4` | 3 | `DID_INS_4` | `is_canfd_ins4` | 52 (64-byte frame) |
+| `FDCID_PIMU` | 4 | `DID_PIMU` | `is_canfd_pimu` | 32 |
+| `FDCID_IMU` | 5 | `DID_IMU` | `is_canfd_imu` | 28 (32-byte frame) |
+| `FDCID_GNSS1_POS` | 6 | `DID_GNSS1_POS` | `is_canfd_gnss_pos` | 8 |
+| `FDCID_GNSS2_POS` | 7 | `DID_GNSS2_POS` | `is_canfd_gnss_pos` | 8 |
+| `FDCID_GNSS1_RTK_POS_REL` | 8 | `DID_GNSS1_RTK_POS_REL` | `is_canfd_gnss_rtk_rel` | 16 |
+| `FDCID_GNSS2_RTK_CMP_REL` | 9 | `DID_GNSS2_RTK_CMP_REL` | `is_canfd_gnss_rtk_rel` | 16 |
+
+#### is_canfd_ins1
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| week | uint32_t | Weeks since January 6, 1980 |
+| timeOfWeek | double | Time of week (s) |
+| insStatus | uint32_t | INS status flags (`eInsStatusFlags`) |
+| hdwStatus | uint32_t | Hardware status flags (`eHdwStatusFlags`) |
+| theta[3] | float | Euler angles roll, pitch, yaw with respect to NED (rad) |
+| uvw[3] | float | Body-frame velocity U, V, W (m/s) |
+| lat | double | WGS84 latitude (deg) |
+| lon | double | WGS84 longitude (deg) |
+| alt | float | WGS84 height above ellipsoid (m) |
+
+#### is_canfd_ins2
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| qn2b[4] | float | Quaternion body rotation with respect to NED: W, X, Y, Z |
+
+#### is_canfd_ins3
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| msl | float | Height above mean sea level (m) |
+
+#### is_canfd_ins4
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| qe2b[4] | float | Quaternion body rotation with respect to ECEF: W, X, Y, Z |
+| ve[3] | float | ECEF velocity X, Y, Z (m/s) |
+| ecef[3] | double | ECEF position X, Y, Z (m) |
+
+#### is_canfd_pimu
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| theta[3] | float | Delta theta X, Y, Z in the body/IMU frame (rad) |
+| vel[3] | float | Delta velocity X, Y, Z in the body/IMU frame (m/s) |
+| dt | float | Integration period of delta theta and delta velocity (s) |
+| status | uint32_t | IMU status (`eImuStatus`) |
+
+#### is_canfd_imu
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| pqr[3] | float | Angular rate P, Q, R in the body/IMU frame (rad/s) |
+| acc[3] | float | Acceleration X, Y, Z in the body/IMU frame (m/s²) |
+| status | uint32_t | IMU status (`eImuStatus`) |
+
+#### is_canfd_gnss_pos
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| status | uint32_t | GNSS status (`eGnssStatus`): [0x000000xx] satellites used, [0x0000xx00] fix type, [0x00xx0000] status flags |
+| cnoMean | float | Mean of all non-zero satellite carrier-to-noise ratios (dBHz) |
+
+#### is_canfd_gnss_rtk_rel
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| arRatio | float | Ambiguity resolution ratio |
+| differentialAge | float | Age of the differential correction (s) |
+| distanceToBase | float | Distance to the base station (m) |
+| headingToBase | float | Angle from north to the vector to the base in the local tangent plane (rad) |

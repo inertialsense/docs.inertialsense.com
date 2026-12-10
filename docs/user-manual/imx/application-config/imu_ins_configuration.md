@@ -148,6 +148,8 @@ Set `DID_FLASH_CONFIG.dynamicModel` in the EvalTool or with the CLTool, for exam
 cltool -c COM5 -set "{DID_FLASH_CONFIG: {dynamicModel: 8}}"
 ```
 
+The INS EKF applies a new `dynamicModel` immediately. The GNSS receivers read it only when they are initialized, so reset the system after changing it. On a GPX-1, a change restarts the RTK engine and sets `HDW_STATUS_SYSTEM_RESET_REQUIRED`.
+
 ### Notes
 
 - Model 10 (Indoor) is defined in `eDynamicModel` in `data_sets.h`. Some field descriptions list only models 0 and 2 to 9.

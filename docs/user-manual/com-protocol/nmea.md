@@ -774,25 +774,28 @@ $PSTRB,d,d,d,d*xx\r\n
 Device version information. Query this message by sending `$INFO*0E\r\n`.
 
 ```
-$INFO,d,d.d.d.d,d.d.d.d,d,d.d.d.d,d,s,YYYY-MM-DD,hh:mm:ss.ms,s*xx\r\n
-      1 2       3       4 5       6 7 8          9           10
+$INFO,d,d.d.d.d,d.d.d.d,d,d.d.d.d,d,s,YYYY-MM-DD,hh:mm:ss.ss,s,d,d,c,d*xx\r\n
+      1 2       3       4 5       6 7 8          9           10 11 12 13 14
 ```
 
-| Index | Field            | Units | Description                                                  |
-| ----- | ---------------- | ----- | ------------------------------------------------------------ |
-| 1     | Serial number    |       | Manufacturer serial number                                   |
-| 2     | Hardware version |       | Hardware version                                             |
-| 3     | Firmware version |       | Firmware version                                             |
-| 4     | Build number     |       | Firmware build number                                        |
-| 5     | Protocol version |       | Communications protocol version                              |
-| 6     | Repo revision    |       | Repository revision number                                   |
-| 7     | Manufacturer     |       | Manufacturer name                                            |
-| 8     | Build date       |       | Build date: <br/>[1] = year, [2] = month, [3] = day          |
-| 9     | Build time       |       | Build time: [0] = hour, [1] = minute, <br/>[2] = second, [3] = millisecond |
-| 10    | Add Info         |       | Additional information                                       |
-| 11    | Hardware         |       | Hardware: 1=uINS, 2=EVB, 3=IMX, 4=GPX                        |
-| 12    | Reserved         |       | Reserved for internal use.                                   |
-| 13    | Build type       |       | Build type: 'a'=ALPHA, 'b'=BETA, 'c'=RELEASE CANDIDATE, 'r'=PRODUCTION RELEASE, 'd'=debug |
+| Index | Field              | Units | Description                                                  |
+| ----- | ------------------ | ----- | ------------------------------------------------------------ |
+| 1     | Serial number      |       | Manufacturer serial number                                   |
+| 2     | Hardware version   |       | Hardware version (major.minor.revision.variant)              |
+| 3     | Firmware version   |       | Firmware version (major.minor.revision.build)                |
+| 4     | Build number       |       | Firmware build number                                        |
+| 5     | Protocol version   |       | Communications protocol version                              |
+| 6     | Repo revision      |       | Repository revision number                                   |
+| 7     | Manufacturer       |       | Manufacturer name                                            |
+| 8     | Build date         |       | Build date (YYYY-MM-DD)                                      |
+| 9     | Build time         |       | Build time (hh:mm:ss.ss)                                     |
+| 10    | Additional info    |       | Additional information (may be empty)                        |
+| 11    | Hardware type      |       | 1=uINS, 2=EVB, 3=IMX, 4=GPX (see `eIsHardwareType`)          |
+| 12    | Hardware run state |       | 0=unknown, 1=bootloader, 2=application (see `eHdwRunStates`) |
+| 13    | Build type         |       | Space=production release, 'c'=release candidate, 'b'=beta, 'a'=alpha, 'd'=developer, 's'=snapshot, '^'=dirty |
+| 14    | Build flags        |       | Bitmask (see `eBuildFlags`): 0x1 = debug build, 0x2 = dirty working tree |
+
+Older firmware may omit the trailing fields. Firmware 2.6 and earlier report a hardware run state of 1 (bootloader) while the application is running.
 
 ## NMEA Examples
 
@@ -827,7 +830,7 @@ $INFO*0E
 Response:
 
 ```
-$INFO,30612,3.1.2.0,1.7.0.0,3522,1.2.74.7,6275,Inertial Sense Inc,0018-10-16,23:20:38.41,INL2*58
+$INFO,30612,6.0.0.0,3.2.0.0,3522,2.1.0.0,6275,Inertial Sense Inc,2026-10-16,23:20:38.41,,3,2,c,0*49
 ```
 
 **Stream PINS1 at the INS data source rate on serial port 0**

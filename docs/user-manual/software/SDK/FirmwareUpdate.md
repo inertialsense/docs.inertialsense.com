@@ -121,7 +121,7 @@ Rather than targeting one specific port directly, the example enumerates every c
 ```
 
 !!! note
-    The example's own usage message (`{COMx} {Baudrate} {Firmware file} {Bootloader file (optional)}`) is out of date relative to what the code actually reads: `argv[1]` is the baud rate and `argv[2]` is the firmware file path, applied to every device-type slot as shown in Step 3 above. There is no separate command-line argument to target one specific COM port — the tool auto-discovers and updates every connected, supported device.
+    The example takes two arguments: the baud rate and the firmware file path. It scans every connected serial port and updates each supported device it finds, so it takes no port argument.
 
 ## Compile & Run (Linux/Mac)
 

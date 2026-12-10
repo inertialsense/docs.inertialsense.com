@@ -52,6 +52,6 @@ RTK base messages (RTCM3) supplied to any IMX serial port are forwarded to GPS1 
 
 <center>
 
-![RTK positioning connection diagram](images/F9P_Positioning_Connection_Diagram.svg)
+![Dual GNSS RTK positioning and compassing connection diagram](images/Dual_GNSS_Compassing_Connection_Diagram.svg)
 
 </center>
