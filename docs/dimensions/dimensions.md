@@ -30,11 +30,7 @@
 
 [Download PDF](https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G0_Dimensions_RUG-4-IMX-6.pdf)
 
-<<<<<<< HEAD
-<object data="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G0_Dimensions_RUG-4-IMX-6.pdf" type="application/pdf" width="700px" height="1150px" >
-=======
 <object data="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G0_Dimensions_RUG-4-IMX-6.pdf" type="application/pdf" width="700px" height="585px" >
->>>>>>> origin/main
     <embed src="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G0_Dimensions_RUG-4-IMX-6.pdf" type="application/pdf" />
 </object>
 
