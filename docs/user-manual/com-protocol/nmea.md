@@ -24,8 +24,8 @@ The packet checksum is an 8-bit value calculated by XORing all bytes between (bu
 
 The *persistent messages* option saves the current data stream configuration to flash memory for use following reboot, eliminating the need to re-enable messages following a reset or power cycle.  
 
-- **To save the current NMEA messages as persistent messages** - send the [$PERS](#pers) command.
-- **To disable persistent messages** - send [$STPB](#stpb) followed by [$PERS](#pers).
+- **To save the current NMEA messages as persistent messages** - send the [`$PERS`](#pers) command.
+- **To disable persistent messages** - send [`$STPB`](#stpb) followed by [`$PERS`](#pers).
 
 [Binary persistent messages](isb.md#persistent-messages) are also available.
 

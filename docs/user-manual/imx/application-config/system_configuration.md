@@ -25,5 +25,5 @@ These parameters can be changed using the EvalTool or the CLTool.  The following
 `EvalTool -> Data Sets -> DATA_FLASH_CONFIG.ser1BaudRate = 460800`
 
 ```
-cltool -c COM# -flashConfig=ser0BaudRate=460800
+cltool -c COM# -imxFlashCfg=ser0BaudRate=460800
 ```
