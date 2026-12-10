@@ -1,61 +1,59 @@
 # Magnetometer
-The magnetometer is used to estimate heading when the system is in any of the following conditions:
 
-1. is in AHRS mode
-2. has no GPS fix
-3. has GPS fix and constant velocity (non-accelerating motion)
+The magnetometer is used to estimate heading when the system:
 
-To have accurate heading under these conditions, the magnetometer must be calibrated. The system allows for two types of modes for recalibration, external initiated and automatically initiated re-calibration. Regardless of the recalibration mode, a slower online background calibration runs that continuously improves the magnetometer calibration to handle local magnetic environment changes. All magnetometer calibration is stored in flash memory and available on bootup.
+1. is in AHRS mode,
+2. has no GPS fix, or
+3. has a GPS fix and constant velocity (non-accelerating motion).
+
+For accurate heading under these conditions, the magnetometer must be calibrated. Recalibration can be initiated externally or automatically. In both modes, a slower background calibration runs continuously to adapt the calibration to changes in the local magnetic environment. All magnetometer calibration is stored in flash memory and is available at bootup.
 
 ## Disable Magnetometer Updates
 
 Magnetometer fusion into the INS and AHRS filter can be disabled by setting bit `SYS_CFG_BITS_DISABLE_MAGNETOMETER_FUSION` (0x00001000) of `DID_FLASH_CONFIG.sysCfgBits`.
 
 ## Magnetometer Recalibration
-Occasionally the magnetometer will require a complete recalibration, replacing the old calibration with an entirely new calibration. This is accomplished either through external or automatic initiated recalibration. Use of the different modes is generally governed by the particular use case for the end customer and is intended to allow for the most flexibility in an integrated product design.
+
+Occasionally the magnetometer requires a complete recalibration, which replaces the old calibration with a new one. Recalibration is initiated either externally or automatically. The choice of mode depends on the use case and allows flexibility in integrated product design.
 
 ### External Recalibration
-External magnetometer recalibration allows the most flexibility in determining when an end user will need to recalibrate the system. This control over the timing of the recalibration is critical for many use cases and allows product designers to implement their desired workflows for customers. Further there are use cases where automatic recalibration is not possible because the quality of the magnetometer calibration is not observable. Such use cases would include AHRS operation, extended periods without motion or no GNSS fix. External magnetometer recalibration, as the name suggests is triggered by an external command from the application managing the IMX hardware. The IMX provides a set of status messages indicating the quality of the magnetometer calibration and leaves the timing and implementation of a recalibration up to the product designer. Specifically, `INS_STATUS_MAG_INTERFERENCE_OR_BAD_CAL_OR_NO_CAL` is an indication of the quality of the magnetometer calibration (see [system status flags](IMX_system_status.md#status-flags) for details).
 
-During the calibration process, the system should be clear of steel, iron, magnets, or other ferrous materials (i.e. steel desks, tables, building structures). The IMX should be attached to the system in which it is operating and rotated together during the calibration process. The following is the
+External recalibration lets the product designer decide when the end user recalibrates the system, and implement the workflow that suits their customers. It is also needed where automatic recalibration is not possible because the quality of the magnetometer calibration is not observable, such as in AHRS operation, during extended periods without motion, or without a GNSS fix. External recalibration is triggered by a command from the application managing the IMX. The IMX reports the quality of the magnetometer calibration in its status flags and leaves the timing of a recalibration to the product designer. `INS_STATUS_MAG_INTERFERENCE_OR_BAD_CAL_OR_NO_CAL` indicates the quality of the magnetometer calibration (see [system status flags](IMX_system_status.md#status-flags)).
 
+During calibration, keep the system clear of steel, iron, magnets, and other ferrous materials (e.g., steel desks, tables, building structures). Attach the IMX to the system it operates in, and rotate them together during calibration.
 
-**Force magnetometer recalibration procedure:**
+**Magnetometer recalibration procedure:**
 
 1. Set `DID_MAG_CAL.state` to either:
-	* `MAG_CAL_STATE_MULTI_AXIS` (1) for Multi-Axis which is more accurate and requires 360⁰
-rotation about two different axes.
-	* `MAG_CAL_STATE_SINGLE_AXIS` (2) for Single-Axis which is less accurate and requires 360⁰
-rotation about one axis.
+    * `MAG_CAL_STATE_MULTI_AXIS` (1) for multi-axis calibration, which is more accurate and requires 360° rotation about two different axes.
+    * `MAG_CAL_STATE_SINGLE_AXIS` (2) for single-axis calibration, which is less accurate and requires 360° rotation about one axis.
 2. Rotate the system accordingly.
 
+**Recalibration is complete when either:**
 
-**Recalibration completion is indicated by either:**
-
-1. `INS_STATUS_MAG_RECALIBRATING` bit of the insStatus word set to zero. The insStatus word is found
-in standard INS output messages (`DID_INS_1`, `DID_INS_2`, `DID_INS_3`, and `DID_INS_4`).
+1. The `INS_STATUS_MAG_RECALIBRATING` bit of the `insStatus` word is zero. The `insStatus` word is in the standard INS output messages (`DID_INS_1`, `DID_INS_2`, `DID_INS_3`, and `DID_INS_4`), or
 2. `DID_MAG_CAL.progress` is 100.
 
-Recalibration progress, indicated as a percentage (0-100%), can be observed in the variable
-`DID_MAG_CAL.progress`. The recalibration process can be canceled and the prior calibration restored anytime by setting `DID_MAG_CAL.state` = `MAG_CAL_STATE_ABORT` (101).
+Recalibration progress, as a percentage (0–100%), is reported in `DID_MAG_CAL.progress`. The recalibration can be canceled and the prior calibration kept at any time by setting `DID_MAG_CAL.state` to `MAG_CAL_STATE_ABORT` (101).
 
-The “Mag used” indicator in the EvalTool INS tab will be green when magnetometer data is being fused into the solution, black when not being fused into the solution, and red during recalibrating.
+The "Mag used" indicator in the EvalTool INS tab is green when magnetometer data is fused into the solution, black when it is not, and red during recalibration.
 
 Example code:
 
-```C++
+```c++
 #include "com_manager.h"
 // Set DID_MAG_CAL.state = 1 for multi-axis recalibration
-int32_t value = MAG_CAL_STATE_MULTI_AXIS;
-sendDataComManager(0, DID_MAG_CAL, &value, 4, offsetof(mag_cal_t, state));
-// Enable broadcast of DID_MAG_CAL.progress every 100ms to observe the percent complete
-sendDataComManager(0, DID_MAG_CAL, 0, sizeof(mag_cal_t), 100);
+uint32_t value = MAG_CAL_STATE_MULTI_AXIS;
+comManagerSendData(port, &value, DID_MAG_CAL, sizeof(value), offsetof(mag_cal_t, state));
+// Request DID_MAG_CAL periodically to observe the percent complete in DID_MAG_CAL.progress
+comManagerGetData(port, DID_MAG_CAL, 0, 0, 1);
 ```
 
 ### Automatic Recalibration
-Automatic magnetometer recalibration is useful for systems where user intervention to start external calibration is not convenient or practical. In this mode, the solution will determine that the system needs to be recalibrated and will attempt to do so while in normal operation. In the period while the system is recalibrating, the uncalibrated magnetometer data is used to prevent the INS heading from drifting but it does not provide heading measurements to the state estimator. This feature is enabled by setting bit `SYS_CFG_BITS_AUTO_MAG_RECAL` (0x00000004) of `DID_FLASH_CONFIG.sysCfgBits` non-volatile word.
 
-```C++
+Automatic recalibration is useful where it is not practical for the user to start a calibration. In this mode, the system determines that it needs to be recalibrated and recalibrates during normal operation. While the system recalibrates, the uncalibrated magnetometer data is used to keep the INS heading from drifting, but it does not provide heading measurements to the state estimator. Enable this feature by setting bit `SYS_CFG_BITS_AUTO_MAG_RECAL` (0x00000004) of the `DID_FLASH_CONFIG.sysCfgBits` nonvolatile word.
+
+```c++
 // Enable automatic magnetometer calibration.
 DID_FLASH_CONFIG.sysCfgBits |= SYS_CFG_BITS_AUTO_MAG_RECAL;
 // Disable automatic magnetometer calibration.
@@ -63,24 +61,18 @@ DID_FLASH_CONFIG.sysCfgBits &= ~SYS_CFG_BITS_AUTO_MAG_RECAL;
 ```
 
 ## Magnetometer Continuous Calibration
-To mitigate the need for recalibration (completely replace calibration data), continuous calibration improves the magnetometer calibration slowly over time. Continuous calibration always runs in the background.
+
+Continuous calibration improves the magnetometer calibration slowly over time, which reduces the need for recalibration. It always runs in the background.
 
 ## Magnetometer Calibration Settings
-The magnetometer calibration algorithm can produce higher quality calibrations when more data is collected across multiple axes of rotation. However, there are use cases where data collection beyond a single axis is impractical if not impossible. To address this issue there is a setting in the flash to configure the data requirement threshold for magnetometer calibration. The available settings include:
 
-* Single Axis Calibration – This setting requires a full rotation in the yaw axis (relative to earth) to
-  determine the calibration. Additional data that is collected via motion on other axes is used but not
-  required. Once a full rotation is completed the calibration is calculated and the online continuous
-  calibration is started.
-* Multi Axis Calibration – This setting requires data to be collected across at least two axes, where one is
-  the yaw axis. This calibration mode does not have any specific angular rotational requirements in any
-  given axes, but it does require that data has been collected across a sufficient angular span. There is an
-  indicator (**mag_cal_threshold_complete**) in the **`DID_SYS_PARAMS`** message that relates the total percent
-  of the required threshold that has been collected. As more data is collected this value will increment to 100% at which point the calibration will be calculated and the online continuous calibration will continue
-  to run
+The magnetometer calibration algorithm produces higher-quality calibrations when more data is collected across multiple axes of rotation. In some use cases, collecting data beyond a single axis is impractical or impossible. A flash setting configures the data requirement for magnetometer calibration:
 
-```C++
-/*! Magnetometer recalibration. 0 = multi-axis, 1 = single-axis */
+* **Single-axis calibration** requires a full rotation about the yaw axis (relative to Earth). Data collected from motion about other axes is used but not required. Once a full rotation is completed, the calibration is calculated and the online continuous calibration starts.
+* **Multi-axis calibration** requires data collected across at least two axes, one of which is the yaw axis. It has no specific rotation requirement about any axis, but data must be collected across a sufficient angular span. `DID_MAG_CAL.progress` reports the percentage of the required data collected. When it reaches 100%, the calibration is calculated and the online continuous calibration continues to run.
+
+```c++
+/*! Magnetometer recalibration mode (see eMagCalState). 1 = multi-axis, 2 = single-axis */
 SYS_CFG_BITS_MAG_RECAL_MODE_MASK = (int)0x00000700,
 SYS_CFG_BITS_MAG_RECAL_MODE_OFFSET = 8,
 ```
