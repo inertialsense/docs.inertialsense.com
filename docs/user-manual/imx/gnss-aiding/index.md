@@ -11,33 +11,32 @@ This section describes the settings and checks common to all receivers. Receiver
 | [u-blox ZED-F9P, ZED-X20](imx_gnss_ublox.md) | u-blox (1) | u-blox binary, RTCM3 | One receiver per antenna: GNSS1 and GNSS2 | Computed between the GNSS1 and GNSS2 receivers |
 | [Septentrio Mosaic-G5](imx_gnss_septentrio.md) | Septentrio (4) | Septentrio Binary Format (SBF) | One receiver, two antenna inputs (Main and Aux1) | Computed inside the receiver |
 | [Inertial Sense GPX-1](imx_gnss_gpx.md) | GPX (3) | Inertial Sense Binary (ISB) | Two receivers: GNSS1 and GNSS2 | Computed between the GNSS1 and GNSS2 receivers |
-| [NMEA receiver](imx_gnss_nmea.md) | NMEA (2) | NMEA ASCII | One receiver (GNSS1, or GNSS2 via `ioConfig2`) | [TO CONFIRM] |
+| [NMEA receiver](imx_gnss_nmea.md) | NMEA (2) | NMEA ASCII | One receiver (GNSS1, or GNSS2 via `ioConfig2`) | — |
 | [Host or other Inertial Sense device](imx_gnss_isb.md) | ISB (5) | ISB DID messages | Supplied by host | Supplied by host (`DID_GNSS2_RTK_CMP_REL`) |
 
 The number in parentheses is the value written to the GNSS type field of `ioConfig` (see the [Settings Reference](#settings-reference)).
 
-Concurrent constellations: ZED-F9 receivers and the GPX-1 support 4 concurrent constellations (see [GNSS Satellite Constellations](../../gnss/gnss_constellations.md)). Septentrio supports 4 concurrent constellations:
+ZED-F9 receivers and the GPX-1 support 4 concurrent constellations (see [GNSS Satellite Constellations](../../gnss/gnss_constellations.md)). The Septentrio receiver tracks the following signals:
 
 - GPS: L1C/A, L1C, L2C, L2PY, L5
 - GLONASS: L1CA, L2CA, L2P, L3 CDMA
 - BeiDou: B1I, B1C, B2a, B2I, B2b, B3I
 - Galileo: E1, E5a, E5b, E6
 - QZSS: L1C/A, L1 C/B, L2C, L5, L6
-- NavIC: [TO CONFIRM: signals not provided]
 
 ## Configuration Procedure
 
-1. Connect the receiver to an IMX serial port (Serial 0, 1 or 2; 3.3 V TTL UART). On Rugged products the port is set by the platform and I/O preset; see the product hardware page and [Platform Configuration](../application-config/platform_configuration.md).
-2. Set the port baud rate (`ser0BaudRate`, `ser1BaudRate` or `ser2BaudRate`) to the receiver rate. The IMX configures the Septentrio and GPX-1 automatically. A baud-rate change takes effect after a reset [TO CONFIRM].
+1. Connect the receiver to an IMX serial port (Serial 0, 1, or 2; 3.3 V TTL UART). On Rugged products the port is set by the platform and I/O preset; see the product hardware page and [Platform Configuration](../application-config/platform_configuration.md).
+2. Set the port baud rate (`ser0BaudRate`, `ser1BaudRate`, or `ser2BaudRate`) to the receiver baud rate. The IMX configures the Septentrio and GPX-1 baud rates automatically.
 3. Set the GNSS1 source and type (and GNSS2 if used) in `ioConfig` or the EvalTool GNSS Settings tab.
 4. Set the PPS (timepulse) source if the receiver PPS is wired to the IMX.
 5. Set the RTK rover mode in `RTKCfgBits` if RTK positioning or compassing is used. See [RTK Positioning](../../gnss/rtk_positioning_overview.md) and [RTK Compassing](../../gnss/rtk_compassing.md).
-6. Set the antenna offsets, dynamic model and constellations (`gnssSatSigConst`).
+6. Set the antenna offsets, dynamic model, and constellations (`gnssSatSigConst`).
 7. Save the configuration and verify the receiver (see [Verify the Receiver](#verify-the-receiver)).
 
 ## Settings Reference
 
-Change one field at a time. Writing a new value to the whole `ioConfig` also overwrites the GNSS, PPS and strobe fields. Use read-modify-write (the SDK macros `SET_IO_CFG_GNSS1_SOURCE`, `SET_IO_CFG_GNSS1_TYPE` and similar).
+Change one field at a time. Writing a new value to the whole `ioConfig` also overwrites the GNSS, PPS, and strobe fields. Use read-modify-write (the SDK macros `SET_IO_CFG_GNSS1_SOURCE`, `SET_IO_CFG_GNSS1_TYPE` and similar).
 
 ### ioConfig
 
@@ -79,7 +78,7 @@ Assigning a pin to a GNSS PPS source and to a strobe input at the same time is n
 
 ### Examples
 
-[EXAMPLE] `ioConfig` GNSS fields only (other bits unchanged):
+`ioConfig` GNSS fields only (other bits unchanged):
 
 - GNSS1 on Ser1, u-blox: `(4 << 16) | (1 << 22)` = `0x00440000`
 - GNSS1 on Ser1 and GNSS2 on Ser0, both u-blox: `0x025C0000`
@@ -91,18 +90,18 @@ Assigning a pin to a GNSS PPS source and to a strobe input at the same time is n
 | Setting | Field | Notes |
 | ------- | ----- | ----- |
 | Antenna offset | `gnss1AntOffset[3]`, `gnss2AntOffset[3]` (m) | Sensor Frame origin to antenna. Required when the antenna is 40 cm or more from the IMX. |
-| Dynamic model | `dynamicModel` | Applies to the INS and the receiver engines. Receiver mode for each value: [TO CONFIRM]. |
+| Dynamic model | `dynamicModel` | Applies to the INS and the receiver engines. Reset after changing it so the receivers apply it. See [INS-GNSS Dynamic Model](../application-config/imu_ins_configuration.md#ins-gnss-dynamic-model). |
 | Constellations and bands | `gnssSatSigConst` (`eGnssSatSigConst`; GPX-1 band bits in `eGpxGnssSatSigConst`) | Recommended four-constellation value: `0x13FF` (GPS/QZSS, Galileo, GLONASS, BeiDou, SBAS). |
 | Minimum elevation | `gnssMinimumElevation` (rad) | Satellites below this elevation are not used. |
 | Minimum C/N0 | `gnssCn0Minimum`, `gnssRtkCn0DynMinOffset` (dBHz) | Defaults 30 and 20. `gnssCn0Minimum` filters signals used in the RTK solution and in each receiver's own position solution (u-blox, Septentrio mosaic, GPX/CXD5610; not NovAtel). `gnssRtkCn0DynMinOffset` applies to the RTK solution only. |
 
 ### GNSS Antenna Offset
 
-If the setup includes a significant distance (40cm or more) between the GNSS antenna and the IMX central unit, enter a non-zero value for the GNSS antenna lever arm, `DID_FLASH_CONFIG.gnss1AntOffset` (or `DID_FLASH_CONFIG.gnss2AntOffset`) X,Y,Z offset in meters from the [Sensor Frame](../application-config/imu_ins_configuration.md#coordinate-frame-relationship) origin to the GNSS antenna.  The Sensor Frame origin and Hardware Frame origin are always at the same location but may differ in direction according to the Sensor Rotation.
+If the GNSS antenna is 40 cm or more from the IMX, enter the GNSS antenna lever arm in `DID_FLASH_CONFIG.gnss1AntOffset` (or `DID_FLASH_CONFIG.gnss2AntOffset`): the X, Y, Z offset in meters from the [sensor frame](../application-config/imu_ins_configuration.md#coordinate-frame-relationship) origin to the GNSS antenna. The sensor frame and hardware frame origins are always at the same location, but their directions may differ by the Sensor Rotation.
 
 ### INS-GNSS Dynamic Model
 
-The `DID_FLASH_CONFIG.dynamicModel` setting allows the user to adjust how the EKF and GNSS receivers behave in different dynamic environments. This parameter is applied to the GNSS receiver(s) engine as well as the INS EKF.
+The `DID_FLASH_CONFIG.dynamicModel` setting adjusts how the EKF and the GNSS receivers behave in different dynamic environments. It is applied to both the INS EKF and the GNSS receiver engines. See [INS-GNSS Dynamic Model](../application-config/imu_ins_configuration.md#ins-gnss-dynamic-model).
 
 ## Verify the Receiver
 
@@ -116,7 +115,7 @@ The `DID_FLASH_CONFIG.dynamicModel` setting allows the user to adjust how the EK
 | PPS | `hdwStatus`, [DID_GNSS1_TIMESYNC](../../com-protocol/DID-descriptions.md#did_gnss1_timesync) | `HDW_STATUS_ERR_NO_GNSS_PPS` (0x00040000) clear; `HDW_STATUS_GNSS_PPS_TIMESYNC` (0x00080000) set |
 | RTK compassing | `status` in `DID_GNSS1_POS` and `DID_GNSS2_POS`; heading in [DID_GNSS2_RTK_CMP_REL](../../com-protocol/DID-descriptions.md#did_gnss2_rtk_cmp_rel) | `GNSS_STATUS_FLAGS_GNSS2_RTK_COMPASS_VALID` set |
 
-Mean C/N0 should ideally be above 38 to 40 dBHz (see [IMX Firmware Troubleshooting](../../troubleshooting/gnss.md#satellite-cno-strength-rfi-and-emi)).
+Mean C/N0 should ideally be above 38 to 40 dBHz (see [GNSS Troubleshooting](../../troubleshooting/gnss.md#satellite-cno-strength-rfi-and-emi)).
 
 ## Troubleshooting
 

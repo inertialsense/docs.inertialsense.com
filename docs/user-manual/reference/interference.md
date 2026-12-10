@@ -1,50 +1,49 @@
 # Interference Considerations
 
-Electrical interference or noise can be coupled into the Inertial Sense module in the form of electromagnetic interference (EMI) through the air or electrically conducted through wiring.  Sources for interference include:
+Electrical interference or noise can couple into the Inertial Sense module as electromagnetic interference (EMI) through the air, or by conduction through wiring. Interference can enter at:
 
 - EMI at the GPS antenna.
 - EMI at the IMX module.
 - EMI conducted through the power supply or I/O lines.
 
-Common sources for noise and interference are digital lines, USB 3.x, noisy power supplies, etc.  
+Common sources of noise and interference are digital lines, USB 3.x, and noisy power supplies.
 
 ## Detecting Interference
 
-To detect if interference is being coupled into the Inertial Sense sensor module, it can be compared with a stock EVB demo unit to compare noise figures. This is done by using the following steps. If both steps pass, there is no noise being coupled into the module. Optionally, multiple sensor modules can be connected to the EvalTool in parallel to compare noise.
+To detect interference coupling into the Inertial Sense module, compare its noise figures with those of a stock EVB demo unit using the following steps. If both checks pass, no noise is being coupled into the module. Multiple modules can be connected to the EvalTool at the same time to compare noise.
 
-1. **Evaluate the IMU sensor** - Make sure the unit is stationary (on a table or non-moving surface) and not seeing any vibrations. Watch the standard deviation columns labeled "σ" in the Sensors tab of the EvalTool. This shows the noise level over the past 5 seconds, which means the device needs to be completely stable for 5 seconds to be accurate. Compare this figure between the integrated sensor module and EVB demo unit.
-2. **Evaluate GPS sensitivity** – In clear view of the sky, monitor the satellite signal strength through the `DID_GNSS1_POS.cnoMean` field in the EvalTool "Data Sets" tab or in the EvalTool "GPS" tab. See that the CNO values are roughly the same between the integrated sensor module and the EVB demo unit.
+1. **Evaluate the IMU.** Make sure the unit is stationary (on a table or other non-moving surface) and free of vibration. Watch the standard deviation columns labeled "σ" in the EvalTool Sensors tab. They show the noise level over the past 5 seconds, so the device must be completely still for 5 seconds for an accurate reading. Compare this figure between the integrated module and the EVB demo unit.
+2. **Evaluate GPS sensitivity.** With a clear view of the sky, monitor the satellite signal strength in the `DID_GNSS1_POS.cnoMean` field in the EvalTool Data Sets tab, or in the EvalTool GPS tab. Check that the CNO values of the integrated module and the EVB demo unit are about the same.
 
 ## Interference Mitigation
 
-The best solution is to stop the EMI (emitted) or conducted noise at its source.  If it is not possible to completely eliminate the source, the following methods should be considered depending on the cause of interference:
+The best solution is to stop the emitted or conducted noise at its source. If the source cannot be eliminated, consider the following methods, depending on the cause of the interference:
 
-- **GPS antenna location** - Position the GPS antenna at the top of the vehicle, clear of obstructions and away from noise sources such as motors, processors, USB cables, digital devices, etc. USB 3.x typically generates quite a bit of EMI and interferes with the GPS.  Added shielding and/or signal [inline USB filters](https://www.amazon.com/AudioQuest-Jitterbug-USB-Filter/dp/B00YTA78FW/ref=sr_1_5?ie=UTF8&qid=1525737258&sr=8-5&keywords=usb+filter) can be added USB 3.x to reduce EMI and mitigate GPS interference. Symptoms of GPS interference are poor GPS CNO signal strength, long times to lock, slip out of lock, etc.
-- **GPS antenna ground plane** - Adding a 2"-3" diameter metallic ground plane below the GPS antenna will improve CNO noise ratio and improve sensitivity. This can help in noisy environments. You can use any scrap metal or PCB to test the concept by simply placing it below the GPS antenna (no electrical grounding required). The ground plane can have holes to reduce the weight and aerodynamic effects.
+- **GPS antenna location**: place the GPS antenna at the top of the vehicle, clear of obstructions and away from noise sources such as motors, processors, USB cables, and digital devices. USB 3.x generates significant EMI that interferes with GPS. Shielding and [inline USB filters](https://www.amazon.com/AudioQuest-Jitterbug-USB-Filter/dp/B00YTA78FW) on USB 3.x reduce EMI and mitigate GPS interference. Symptoms of GPS interference include low CNO, long times to lock, and loss of lock.
+- **GPS antenna ground plane**: a 2–3 in (50–75 mm) diameter metal ground plane below the GPS antenna improves the CNO and sensitivity, which helps in noisy environments. To test the concept, place any scrap metal or PCB below the GPS antenna (no electrical grounding is required). The ground plane can have holes to reduce weight and aerodynamic effects.
 
-![](../images/gps_antenna_ground_plane2.jpg)
+    ![GPS antenna ground plane](../images/gps_antenna_ground_plane2.jpg)
 
-- **Shielding around the Inertial Sense module** - This can further prevent EMI from being absorbed by potentially GPS sensitive circuitry on the module.
-- **Digital signals** - Making sure best practices for electrical current return paths for both common mode and differential mode signals can be key for this.  Customers have seen GPS interference caused by USB 3.x and have resolved the issues using shielding and [inline USB filters](https://www.amazon.com/AudioQuest-Jitterbug-USB-Filter/dp/B00YTA78FW/ref=sr_1_5?ie=UTF8&qid=1525737258&sr=8-5&keywords=usb+filter).
-- **Power supply filtering** - This may be necessary on systems with significant digital noise.  LC filters or similar filters can be added inline between the power supply and the IMX supply input (Vcc).  Common switching mode/buck voltage regulators should be fine for use with the IMX module and not require additional filtering.  
+- **Shielding around the Inertial Sense module**: shielding further prevents EMI from reaching GPS-sensitive circuitry on the module.
+- **Digital signals**: follow best practices for current return paths for both common-mode and differential-mode signals. Customers have resolved GPS interference caused by USB 3.x using shielding and inline USB filters.
+- **Power supply filtering**: may be necessary on systems with significant digital noise. LC or similar filters can be added inline between the power supply and the IMX supply input (Vcc). Common switching (buck) voltage regulators are suitable for the IMX module without additional filtering.
 
-Please contact us at [support@inertialsense.com](mailto:support@inertialsense.com) if further support is needed.
+Contact [support@inertialsense.com](mailto:support@inertialsense.com) if you need further support.
 
 ## Magnetic Interference
 
-Magnetic interference may impact IMX magnetometer performance if surrounded by steel or ferrous material or near motors, motor drivers, or other electronics that cause EMI.  This interference can be observed in the magnetometer output, magnetometer status, and INS heading.  Make sure all components are fixed in location during this test.  While powering and actuating the various interference sources, observe the following:
+Magnetic interference can degrade IMX magnetometer performance when the IMX is surrounded by steel or other ferrous material, or is near motors, motor drivers, or other electronics that cause EMI. The interference is visible in the magnetometer output, the magnetometer status, and the INS heading. To test for it, keep all components fixed in place, and observe the following while powering and actuating each interference source:
 
-- **Magnetometer Output** should remain constant and not deviate.  (EvalTool Sensors tab)
-- **Magnetometer Status** should remain good and not indicate interference.  (EvalTool INS tab, "Mag used" green = good, yellow = interference)
-- **INS Heading** (yaw) estimate should not drift or change direction.   (EvalTool INS tab, "Yaw")
+- **Magnetometer output** should remain constant (EvalTool Sensors tab).
+- **Magnetometer status** should remain good and not indicate interference (EvalTool INS tab, "Mag used": green = fused, yellow = fused with interference or bad calibration).
+- **INS heading** (yaw) should not drift or change (EvalTool INS tab, "Yaw").
 
-If any of these items are affected during the test, the system may result in incorrect magnetometer and heading values.    
+If any of these is affected during the test, the system may produce incorrect magnetometer and heading values.
 
 ## Mechanical Vibration
 
-The system accuracy may degrade in the presence of mechanical vibrations that exceed 3 g of acceleration. Empirical data shows degradation at approximately 100 - 150 Hz. Adding **vibration isolation** to the mount may be necessary to reduce the vibrations seen by the product and to improve accuracy.
+The system accuracy may degrade in the presence of mechanical vibrations that exceed 3 g of acceleration. Empirical data shows degradation at approximately 100–150 Hz. Adding **vibration isolation** to the mount may be necessary to reduce the vibrations seen by the product and to improve accuracy.
 
 ## Temperature Sensitivity
 
-The system is designed to compensate for the effects of temperature drift, which can be found in typical
-operation. However, rapid hardware temperature changes can result in degraded accuracy of the IMU calibration, GPS position, and INS estimate. Rapid temperature change can be caused by direct exposure to wind, sun, and other elements.
+The system compensates for temperature drift in typical operation. Rapid hardware temperature changes can degrade the accuracy of the IMU calibration, GPS position, and INS estimate. Rapid temperature change can be caused by direct exposure to wind, sun, and other elements.

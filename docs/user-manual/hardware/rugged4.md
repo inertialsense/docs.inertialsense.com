@@ -6,9 +6,9 @@
 
 </center>
 
-The **RUG-4-G0** series adds a rugged aluminum enclosure and RS232, RS485, and CAN bus to the IMX-6. 
+The **RUG-4-G0** series adds a rugged aluminum enclosure and RS232, RS485, and CAN bus interfaces to the IMX-6.
 
-The **RUG-4-GPX, RUG-4-X20, RUG-4-G5P3, and RUG-4-G5P8** expand on the RUG-4-G0 to include multi-frequency GNSS receiver(s) enabling INS sensor fusion for roll, pitch, heading, velocity, and position. The multi-frequency GNSS receivers are also RTK precision position and dual GNSS heading/compass capable. 
+The **RUG-4-GPX, RUG-4-X20, RUG-4-G5P3, and RUG-4-G5P8** add one or two multi-frequency GNSS receivers to the RUG-4-G0 for INS sensor fusion of roll, pitch, heading, velocity, and position. The receivers support RTK precision positioning and dual GNSS heading (compassing).
 
 <!-- - Integrated CAN transceiver, RS232, RS485, TTL serial, USB, and SPI interfaces.
 - Dual onboard multi-band GNSS receiver(s).
@@ -19,15 +19,15 @@ The **RUG-4-GPX, RUG-4-X20, RUG-4-G5P3, and RUG-4-G5P8** expand on the RUG-4-G0 
 - **Tactical Grade IMU**
   - **Gyro: 0.9 °/hr Bias Instability, 0.10 °/√hr ARW**
   - **Accel: 4.0 µg Bias Instability, 0.011 m/s/√hr VRW**
-* **INS, AHRS**
+- **INS, AHRS**
   - **Dynamic: 0.03° Roll/Pitch, 0.09° Heading**
   - **Static: 0.09° Roll/Pitch, 0.4° Heading**
 - Output Data Rate: 2, 4, 8 kHz IMU, 500 INS AHRS
 - Dual onboard all-band (L1/L2/L5/L6) GNSS receivers
 - Dual MMCX antenna ports for GPS compassing
 - Size: 25.4 x 25.4 x 20.0 mm
-- Light weight: 14g
-- Low power consumption: <1500mW
+- Lightweight: 14 g
+- Low power consumption: <1500 mW
 - UART x3, RS232, RS485, CAN, and SPI interfaces
 - Integrated CAN and RS232 / RS485 transceivers
 - Voltage regulation for 3.1V - 23V input
@@ -53,27 +53,27 @@ Each variant of the GNSS enabled RUG-4 modules has different specifications and 
 
 ## Connecting Your Unit
 
-For the purposes of basic evaluation, the easiest interface available on the rugged is the included USB to Gecko connector cable, included in the evaluation kit. The cable provides power and communications with the installed module via USB virtual communications port.
+For basic evaluation, the easiest way to connect to the Rugged is with the USB to Gecko connector cable included in the evaluation kit. The cable provides power and communication with the installed module through a USB virtual COM port.
 
 ### GPS Antenna Ports
 
-If using GPS with the module, connect an appropriate antenna to MMCX port ***1*** (***GPS1***).  If the module is used for RTK compassing, connect a second antenna to MMCX port ***2***, (***GPS2***).  
+When using GPS, connect an appropriate antenna to MMCX port **1** (**GPS1**). For RTK compassing, connect a second antenna to MMCX port **2** (**GPS2**).
 
 ## Pinout
 
 !!! warning
-    The pin numbering of the Rugged main connector does not match that of the connector manufacturer.  Please refer to the drawings in the Dimensions and Pinouts page for the correct pin numbering.
+    The pin numbering of the Rugged main connector does not match the connector manufacturer's numbering. See the drawings on the Dimensions and Pinouts page for the correct pin numbering.
 
-The following table shows the Rugged-4 pinout.  Note that pin function can change based on changing  `DID_FLASH_CONFIG.platformConfig` (see [I/O Configuration](#io-configuration) below).
+The following table shows the Rugged-4 pinout. Pin functions depend on `DID_FLASH_CONFIG.platformConfig` (see [I/O Configuration](#io-configuration) below).
 
 | Rugged<br/>Pin | IMX<br/>Pin      | Name                                                | I/O           | Description                                                  |
 | -------------- | ---------------- | :-------------------------------------------------- | ------------- | ------------------------------------------------------------ |
 | 1              |                  | GND                                                 | PWR           | -                                                            |
 | 2              | G9               | nSPI_EN/STRB/DRDY                                   | I/O           | (Includes 3K ohm series resistor)<br />SPI Enable: Hold LOW during boot to enable SPI on G5-G8<br />G9-Strobe time sync input or output. <br />SPI data ready |
 | 3              | -                | VIN                                                 | PWR           | 3.1V - 23V supply voltage input. Input voltage can be extended up to 42V by loading R1 SMT jumper. |
-| 4              | 1                | USB.D+                                              | I/O           | USB Data Positive Line                                       |
+| 4              | 1                | USB.D+                                              | I/O           | USB data positive line                                       |
 | 5              |                  | PPS1                                                | O             | GNSS 1 PPS time synchronization output pulse (1Hz, 10% duty cycle) |
-| 6              | 2                | USB.D-                                              | I/O           | USB Data Negative Line                                       |
+| 6              | 2                | USB.D-                                              | I/O           | USB data negative line                                       |
 | 7              | G3<br/>G2<br/>G5 | Tx0<br/>485Tx1+<br/>SCLK                            | O<br/>O<br/>I | Serial 0 output (TTL or RS232)<br/>Serial 1 output+ (RS485/RS422)<br/>SPI clock |
 | 8              | G2<br/>G2<br/>G7 | Tx2<br/>485Tx1-<br/>Tx1, MISO                       | O<br/>O<br/>O | Serial 2 output (TTL)<br/>Serial 1 output- (RS485/RS422)<br/>Serial 1 output (TTL or RS232), SPI MISO |
 | 9              | G4<br/>G1<br/>G8 | Rx0<br/>485Rx1-<br/>CS, G8_STROBE                   | I<br/>I<br/>I | Serial 0 input (TTL or RS232)<br/>Serial 1 input- (RS485/RS422)<br/>SPI chip select, G8-Strobe time sync input |
@@ -87,7 +87,7 @@ The following table shows the Rugged-4 pinout.  Note that pin function can chang
 
 ## I/O Configuration
 
-The Rugged 4 "MAIN" connector pinout can be configured for USB, TTL, RS232, RS485, and CAN by setting the  `DID_FLASH_CONFIG.platformConfig`.
+The Rugged 4 MAIN connector pinout can be configured for USB, TTL, RS232, RS485, and CAN by setting `DID_FLASH_CONFIG.platformConfig`.
 
 | RUG-4 Pin<br/>IMX Pin | 7,9<br/>G3,G4<br/>(G5,G8) | 8,10<br/>G1,G2          | 11,12<br/>G1,G2 | GPS1<br/>GPS2 |
 | --------------------- | ------------------------- | ----------------------- | --------------- | ------------- |
@@ -118,5 +118,5 @@ See the [Multi-Band GNSS page](../imx/gnss-aiding/imx_gnss_gpx.md#multi-band-gns
 
 ## Using with Inertial Sense Software
 
-Please return to the [getting started](../../getting-started/Overview.md) page to get started programming, updating firmware, viewing data, and logging. 
+Return to the [Getting Started](../../getting-started/Overview.md) page for programming, firmware updates, viewing data, and logging. 
 

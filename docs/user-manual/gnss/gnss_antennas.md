@@ -2,32 +2,32 @@
 
 ## Selecting a GNSS Antenna
 
-- Using a passive GNSS antenna is possible but not recommended.  This requires a high RHCP antenna gain, good view of the sky, and a short matched/tuned 50 Ω input impedance line.  This option may be appropriate to minimize BOM costs.
-- Best performance is achieved by using an active antenna with integrated LNA.  The LNA gain must be >17dB for standard GPS-INS use.  
-- For RTK and dual antenna (GPS compassing) use, the following characteristics are recommended: gain >26dB, multipath signal rejection, better signal to noise ratio, and improved carrier phase linearity.
-- Antennas with integrated SAW filter may be necessary to reject interference from near frequencies or harmonic signals, such as wireless and LTE.
-- For RTK and dual antenna applications we recommend dual feed (dual element) GNSS antennas
+- A passive GNSS antenna can be used but is not recommended. It requires high RHCP antenna gain, a good view of the sky, and a short, matched 50 Ω input line. This option may be appropriate to minimize BOM cost.
+- Best performance is achieved with an active antenna with an integrated LNA. The LNA gain must be >17 dB for standard GPS-INS use.
+- For RTK and dual antenna (GPS compassing) use, the following characteristics are recommended: gain >26 dB, multipath signal rejection, high signal-to-noise ratio, and good carrier phase linearity.
+- An antenna with an integrated SAW filter may be necessary to reject interference from nearby frequencies or harmonics, such as wireless and LTE signals.
+- For RTK and dual antenna applications, dual-feed (dual-element) GNSS antennas are recommended.
 
 ## GNSS Antenna Integration Considerations
 
 ### GNSS Antenna Ground Plane
 
-A GNSS antenna ground plane blocks multipath signals, creating a shadow area for the antenna to hide in.  The ground plane is acting as an RF blocking device.  It is made of any material that attenuates (or totally blocks or reflects) RF signals.  It creates a shadow area for the antenna to hide in.  That shadow is a cone above the ground plane.  Any signals that come down from the satellites and are bouncing back upward from the earth can’t get to the antenna.  Only signals coming directly from above can get to the antenna.  The distance of the physical antenna above the ground plane changes the shape of the RF blocked shadow area. 
+A GNSS antenna ground plane blocks multipath signals. It is made of any material that attenuates, blocks, or reflects RF signals, and it creates a shielded region in the shape of a cone above the ground plane. Signals from the satellites that reflect upward from the ground cannot reach the antenna; only signals arriving from above can. The height of the antenna above the ground plane changes the shape of the shielded region.
 
-The signal gain on some antennas can be improved by increasing the ground plane size up to a given size.  Beyond that given size the antenna gain is not affected much.
+The gain of some antennas improves as the ground plane size increases, up to a point. Beyond that size, the antenna gain changes little.
 
 A ground plane width of 8 to 12 cm is typically large enough for most applications.
 
-#### Helpful Links:
+### Helpful Links
 
-[u-Blox: RF design considerations for GNSS receivers Application Note](https://content.u-blox.com/sites/default/files/products/documents/GNSS-Antennas_AppNote_%28UBX-15030289%29.pdf) 
+[u-blox: RF design considerations for GNSS receivers Application Note](https://content.u-blox.com/sites/default/files/products/documents/GNSS-Antennas_AppNote_%28UBX-15030289%29.pdf) 
 
-[Taoglas:  GPS Patch Integration Application Note](https://cdn.taoglas.com/wp-content/uploads/pdf/TAOGLAS-GPS-Patch-Antenna-Integration-Application-NoteAPN-12-8-002.B.pdf) 
+[Taoglas: GPS Patch Integration Application Note](https://cdn.taoglas.com/wp-content/uploads/pdf/TAOGLAS-GPS-Patch-Antenna-Integration-Application-NoteAPN-12-8-002.B.pdf) 
 
 [electronics.stackexchange.com: How big a ground plane does a GPS antenna need?](https://electronics.stackexchange.com/questions/150849/how-big-a-ground-plane-does-a-gps-antenna-need/247725) 
 
 
-<!-- All of these are L1 only>
+<!-- All of these are L1 only -->
 
 <!-- ## Recommended GNSS Components
 
@@ -37,7 +37,7 @@ Frequencies: GPS (L1), GLONASS (G1), Beidou (B1), and Galileo (E1).
 
 **Recommended for RTK** indicates the GNSS antenna will have better performance for applications using RTK and dual GNSS antenna (GNSS compassing).
 
-For multi-frequency GNSS antennas, see [Purchasing the ZED](../imx/gnss-aiding/imx_gnss_ublox.md#purchasing-the-zed). 
+For multi-frequency GNSS antennas, see [Multi-Band GNSS Components](../imx/gnss-aiding/imx_gnss_ublox.md#multi-band-gnss-components). 
 
 ### Enclosed GNSS Antennas
 

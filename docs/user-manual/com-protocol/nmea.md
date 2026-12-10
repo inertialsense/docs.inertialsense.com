@@ -1,8 +1,6 @@
-﻿
-
 # NMEA 0183 (ASCII) Protocol
 
-For simple use, the InertialSense device supports a human-readable NMEA protocol based on NMEA 0183. The NMEA protocol is human-readable in a command-line terminal, but it is less efficient than the [binary protocol](isb.md) for the same data volume.
+For simple applications, Inertial Sense devices support a human-readable protocol based on NMEA 0183. NMEA messages can be read directly in a terminal, but they are less efficient than the [binary protocol](isb.md) for the same data.
 
 ## Communications Example
 
@@ -12,22 +10,22 @@ The [NMEA Communications Example Project](../software/SDK/CommunicationsAscii.md
 
 The Inertial Sense NMEA protocol follows the standard [NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) message structure:
 
-* 1 byte – Start packet, `$` (`0x24`)
+* 1 byte – start of packet, `$` (`0x24`)
 * n bytes – packet identifier
 * 1 byte – comma (`0x2C`)
-* n bytes – comma separated list of data, can include decimals and text
+* n bytes – comma-separated list of data, which can include numbers and text
 * 1 byte – checksum marker, `*` (`0x2A`)
-* 2 bytes – checksum in hex format (i.e. `f5` or `0a`), zero-padded and lowercase
-* 2 bytes – End packet, `\r\n` (`0x0D`, `0x0A`)
+* 2 bytes – checksum in hexadecimal (e.g., `f5` or `0a`), zero-padded
+* 2 bytes – end of packet, `\r\n` (`0x0D`, `0x0A`)
 
-The packet checksum is an 8-bit integer and is calculated by XORing all bytes between (but not including) the $ and * bytes. The packet checksum byte is converted to a 2-byte NMEA hex code, and left-padded with 0 if necessary to ensure that it is always 2 bytes. The checksum is always lowercase hexadecimal characters. See [NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) message structure for more details. The NMEA string checksum is automatically computed and appended to the string when using the Inertial Sense SDK [serialPortWriteAscii function](https://github.com/inertialsense/InertialSenseSDK/blob/main/src/serialPort.c#L219-L268) or can be generated using an online checksum calculator. For example: [MTK NMEA checksum calculator](http://www.hhhh.org/wiml/proj/nmeaxor.html)
+The packet checksum is an 8-bit value calculated by XORing all bytes between (but not including) the `$` and `*` characters. It is written as two hexadecimal characters, left-padded with 0 when necessary. Output from Inertial Sense devices uses lowercase hexadecimal; the examples on this page use either case. See the [NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) message structure for more details. The checksum is computed and appended automatically by the Inertial Sense SDK [serialPortWriteAscii function](https://github.com/inertialsense/InertialSenseSDK/blob/main/src/serialPort.c#L219-L268), and it can also be generated with an online checksum calculator such as the [MTK NMEA checksum calculator](http://www.hhhh.org/wiml/proj/nmeaxor.html).
 
 ## Persistent Messages
 
 The *persistent messages* option saves the current data stream configuration to flash memory for use following reboot, eliminating the need to re-enable messages following a reset or power cycle.  
 
-- **To save current NMEA persistent messages** - send the [$PERS](#pers) command.  
-- **To disable persistent messages** - send [$STPB](#stpb) followed by [$PERS](#pers). 
+- **To save the current NMEA messages as persistent messages** - send the [`$PERS`](#pers) command.
+- **To disable persistent messages** - send [`$STPB`](#stpb) followed by [`$PERS`](#pers).
 
 [Binary persistent messages](isb.md#persistent-messages) are also available.
 
@@ -35,15 +33,15 @@ The *persistent messages* option saves the current data stream configuration to 
 
 To enable persistent NMEA messages using the EvalTool:
 
-- Enable the desired NMEA messages in the EvalTool "Data Sets" tab. Select DID_NMEA_BCAST_PERIOD in the DID menu and set the desired NMEA messages period to a non-zero value.
-- Press the "Save Persistent" button in the EvalTool "Data Logs" tab to store the current message configuration to flash memory.
-- Reset the IMX and verify the messages are automatically streaming. You can use a generic serial port program like putty or the EvalTool->Data Logs->Data Log->Messages dialog to view the NMEA messages.
+1. Enable the desired NMEA messages in the EvalTool **Data Sets** tab: select `DID_NMEA_BCAST_PERIOD` in the DID menu and set the period of each desired NMEA message to a non-zero value.
+2. Click the **Save Persistent** button in the EvalTool **Data Logs** tab to store the current message configuration to flash memory.
+3. Reset the IMX and verify that the messages stream automatically. A generic serial terminal such as PuTTY, or the EvalTool **Data Logs > Data Log > Messages** dialog, shows the NMEA messages.
 
-**To disable all persistent messages using the EvalTool**, click the "Stop Streaming" button and then "Save Persistent" button.   
+**To disable all persistent messages using the EvalTool**, click the **Stop Streaming** button and then the **Save Persistent** button.
 
 ## NMEA Input Messages
 
-The following NMEA messages can be received by the IMX.
+The IMX accepts the following NMEA input messages.
 
 | Message                     | Description                                                       |
 | --------------------------- | ------------------------------------------------------------------|
@@ -58,9 +56,10 @@ The following NMEA messages can be received by the IMX.
 
 ### ASCE
 
-Enable NMEA message output streaming by specifying the [NMEA message identifier or ID](#nmea-output-messages) and broadcast period.  The period is the multiple of the [*data source period*](isb.md#data-source-update-rates) (i.e., a GNSS message with period multiple of 2 and data source period of 200 ms (5 Hz) will broadcast every 400 ms).  "xx" is the two-character checksum.  The broadcast period for each message is configurable as a period multiple of the [*Data Source Update Rates*](isb.md#data-source-update-rates). Up to 20 different NMEA messages can be enabled by repeating the message ID and period sequence within an ASCE message.
+Enable NMEA message output streaming by specifying the [NMEA message identifier or ID](#nmea-output-messages) and broadcast period. The period is a multiple of the [data source period](isb.md#data-source-update-rates). For example, a GNSS message with a period multiple of 2 and a data source period of 200 ms (5 Hz) is broadcast every 400 ms. `xx` is the two-character checksum. Up to 20 NMEA messages can be enabled by repeating the message ID and period pair within one ASCE message.
 
-**Note:** A period value of 0 requests a single (one-shot) message and disables streaming for that message. This provides a convenient way to query an NMEA message without enabling continuous streaming.
+!!! note
+    A period of 0 requests a single (one-shot) message and disables streaming for that message. This is a convenient way to query an NMEA message without enabling continuous streaming.
 
 ```
 $ASCE,OPTIONS,(ID,PERIOD)*xx\r\n
@@ -70,28 +69,28 @@ $ASCE,OPTIONS,(ID,PERIOD)*xx\r\n
 | ----- | --------- | ------------------------------------------------------------ |
 | 1     | `OPTIONS` | Bitmask combining port selection and flags. Add values together.<br/><br/>**Port selection (bits 0-7)**<br/>0=current port, 1=ser0, 2=ser1, 4=ser2, 8=USB, 255=all ports<br/><br/>**Flags**<br/>256=preserve (merge with the messages already enabled instead of replacing them)<br/>512=persistent (remember after reset)<br/>1024=enable NMEA speed filtering, 2048=disable it. Filtering suppresses the small apparent velocity caused by GNSS noise in `$GxGLL`, `$GxRMC` and `$GxVTG`. |
 |       |           | *Start of repeated group (1...20 times)*                     |
-| 2+n*2 | `ID`      | Either **1.) message identifier string** (i.e., PPIMU, PINS1, GNGGA) excluding packet start character `$` or **2.) message ID** (eNmeaMsgId) of the NMEA message to be streamed. See the message ID in the [NMEA output messages](#nmea-output-messages) table. |
-| 3+n*2 | `PERIOD`  | Broadcast period multiple for specified message. Zero queries one message and disables streaming. |
+| 2+n*2 | `ID`      | Either the **message identifier string** (e.g., PPIMU, PINS1, GNGGA) without the leading `$`, or the numeric **message ID** (`eNmeaMsgId`) of the NMEA message to stream. See the message ID in the [NMEA output messages](#nmea-output-messages) table. |
+| 3+n*2 | `PERIOD`  | Broadcast period multiple for the message. Zero queries one message and disables streaming. |
 |       |           | *End of repeated group (1...20 times)*                       |
 
 #### Example Messages
 
-The following example NMEA messages enable IMX data streaming output. The data period is 1, full [data source rates](isb.md#data-source-update-rates), for those that do not specify the output rate.
+The following example messages enable IMX data streaming. Where no output rate is given, the period multiple is 1, the full [data source rate](isb.md#data-source-update-rates).
 
-The following two examples both enable the same NMEA message output:
+The following two messages enable the same output:
 
 ```
 $ASCE,0,PPIMU,1,PINS2,10,GNGGA,1*26\r\n
 $ASCE,0,2,1,5,10,7,1*39\r\n
 ```
 
-The following example will query one PINS1 message without streaming.
+The following message queries one PINS1 message without enabling streaming.
 
 ```
 $ASCE,0,PINS1,0*0D\r\n
 ```
 
-| Message             | Data (Output Rate)** |
+| Message             | Data (Output Rate)<sup>*</sup> |
 | ------------------- | ------- |
 | $ASCE,0,7,1,8,1,9,1,11,1,15,1*0B\r\n | GGA, GLL, GSA, ZDA, GSV (all at 5Hz) |
 | $ASCE,0,5,2,2,1,7,1*0A\r\n | PINS2 (35.71Hz), PPIMU (71.43Hz), GGA (5Hz) |
@@ -113,12 +112,12 @@ $ASCE,0,PINS1,0*0D\r\n
 | $ASCE,0,15,1*3D\r\n | GSV     |
 | $ASCE,0,16,1*3E\r\n | VTG     |
 
-<sup>**</sup> These rates assume the default settings for [data source rates](isb.md#data-source-update-rates).
+<sup>*</sup> These rates assume the default [data source rates](isb.md#data-source-update-rates).
 
 ### ASCE Query
 
 Send `$ASCE` with an `OPTIONS` field but **no** `(ID,PERIOD)` pairs to ask which NMEA messages are
-enabled, and at what period, **on any port** -- not only the port the request arrives on. The
+enabled, and at what period, **on any port**, not only the port the request arrives on. The
 device replies with one `$ASCE` sentence per port selected in `OPTIONS`.
 
 ```
@@ -145,7 +144,7 @@ The reply format is described in [ASCE Response](#asce-response) below.
 !!! note
     - Only a query produces a response. An `$ASCE` sentence carrying `(ID,PERIOD)` pairs is a
       *set*, and is not acknowledged even though it does take effect. Follow a set with a query
-      to confirm it — with the cross-port form above, that works for any port, not only the one
+      to confirm it. With the cross-port form above, this works for any port, not only the one
       the set was sent on.
     - A query that selects ports only, such as `$ASCE,2`, changes no configuration.
     - Flags in `OPTIONS` are still applied on a query, so `$ASCE,512` saves the persistent
@@ -163,7 +162,7 @@ $ASCE,PORT,(ID,PERIOD)*xx\r\n
 
 | Index | Field     | Description                                                     |
 | ----- | --------- | --------------------------------------------------------------- |
-| 1     | `PORT`    | Port this response describes, as a single bit using the **same encoding as the `OPTIONS` port selector**: 1=ser0, 2=ser1, 4=ser2, 8=USB. A query and its response therefore use the same value for a given port -- `$ASCE,2` is answered by `$ASCE,2,...`. |
+| 1     | `PORT`    | Port this response describes, as a single bit using the **same encoding as the `OPTIONS` port selector**: 1=ser0, 2=ser1, 4=ser2, 8=USB. A query and its response therefore use the same value for a given port: `$ASCE,2` is answered by `$ASCE,2,...`. |
 |       |           | *Start of repeated group (0...20 times)*                        |
 | 2+n*2 | `ID`      | Message ID of an enabled message (see [NMEA output messages](#nmea-output-messages)) |
 | 3+n*2 | `PERIOD`  | Broadcast period multiple for that message                      |
@@ -185,7 +184,7 @@ $ASCE,2,7,1*0C\r\n     Reporting serial 1: GNGGA at period 1
 
 ### PERS
 
-Send this command to save current *persistent messages* to flash memory for use following reboot. This eliminates the need to re-enable messages following a reset or power cycle. To disable persistent messages, all messages must be disabled and then the 'save persistent messages' command should be sent.
+Send this command to save the current message configuration to flash memory as *persistent messages* for use following reboot. This eliminates the need to re-enable messages following a reset or power cycle. To disable persistent messages, disable all messages and then send the *save persistent messages* command.
 
 ```
 $PERS*14\r\n
@@ -221,7 +220,7 @@ The hexadecimal equivalent is:
 
 ## NMEA Output Messages
 
-The following NMEA messages can be sent by the IMX. The message ID (`eNmeaMsgId`) is used with the `$ASCE` message to enable message streaming. 
+The IMX can send the following NMEA messages. The message ID (`eNmeaMsgId`) is used with the `$ASCE` message to enable streaming.
 
 | Identifier      | ID   | Description                                                  |
 | --------------- | ---- | ------------------------------------------------------------ |
@@ -229,16 +228,16 @@ The following NMEA messages can be sent by the IMX. The message ID (`eNmeaMsgId`
 | [PIMU](#pimu)   | 1    | IMU data (3-axis gyros and accelerometers) in the body frame. |
 | [PPIMU](#ppimu) | 2    | Preintegrated IMU: delta theta (rad) and delta velocity (m/s). |
 | [PRIMU](#primu) | 3    | Raw IMU data (3-axis gyros and accelerometers) in the body frame. |
-| [PINS1](#pins1) | 4    | INS output: euler rotation w/ respect to NED, NED position from reference LLA. |
-| [PINS2](#pins2) | 5    | INS output: quaternion rotation w/ respect to NED, ellipsoid altitude. |
+| [PINS1](#pins1) | 4    | INS output: Euler rotation with respect to NED, NED position from reference LLA. |
+| [PINS2](#pins2) | 5    | INS output: quaternion rotation with respect to NED, ellipsoid altitude. |
 | [PGNSSP](#pgnssp) | 20 | GNSS position and velocity data, including satellites used and jamming/spoofing status. Replaces PGPSP. |
-| [PGPSP](#pgpsp) | 6    | **Deprecated**, use PGNSSP. Same fields as PGNSSP (3 fields added this release). |
+| [PGPSP](#pgpsp) | 6    | **Deprecated**, use PGNSSP. Same fields as PGNSSP. |
 | [GGA](#gga)     | 7    | Standard NMEA GGA GPS 3D location, fix, and accuracy.        |
 | [GLL](#gll)     | 8    | Standard NMEA GLL GPS 2D location and time.                  |
 | [GSA](#gsa)     | 9    | Standard NMEA GSA GPS DOP and active satellites.             |
 | [RMC](#rmc)     | 10   | Standard NMEA RMC Recommended minimum specific GPS/Transit data. |
-| [ZDA](#zda)     | 11   | Standard NMEA ZDA UTC Time/Date message.                     |
-| [PASHR](#pashr) | 12   | Standard NMEA PASHR (euler) message.                         |
+| [ZDA](#zda)     | 11   | Standard NMEA ZDA UTC time and date.                         |
+| [PASHR](#pashr) | 12   | Standard NMEA PASHR attitude (Euler) message.                |
 | [PSTRB](#pstrb) | 13   | Strobe event input time.                                     |
 | [INFO](#info)   | 14   | Device information.                                          |
 | [GSV](#gsv)     | 15   | Standard NMEA GSV satellite info (all active constellations sent with corresponding talker IDs). |
@@ -248,7 +247,7 @@ The field codes used in the message descriptions are: lf = double, f = float, d 
 
 ### NMEA Output GNSS Source
 
-Following IMX power on/reset, the default source for NMEA output is GPS1 if available or GPS2 if GPS1 is disabled. This source is reported via bit SYS_STATUS_PRIMARY_GNSS_SOURCE_IS_GNSS2 (0x00000004) of DID_SYS_PARAMS.sysStatus where cleared means GNSS1 and set means GNSS2. Users may manually set or clear this bit to control the NMEA output GNSS source.
+Following IMX power-on or reset, the default source for NMEA output is GNSS1 if available, or GNSS2 if GNSS1 is disabled. The source is reported by bit `SYS_STATUS_PRIMARY_GNSS_SOURCE_IS_GNSS2` (0x00000004) of `DID_SYS_PARAMS.sysStatus`: cleared means GNSS1 and set means GNSS2. Setting or clearing this bit selects the NMEA output GNSS source.
 
 ### PIMU
 
@@ -291,7 +290,7 @@ $PPIMU,lf,f,f,f,f,f,f,f*xx\r\n
 
 ### PRIMU
 
-Raw IMU sensor data (3-axis gyros and accelerometers) in the body frame (up to 8 kHz). Use this IMU data for output data rates faster than DID_FLASH_CONFIG.startupNavDtMs. Otherwise, we recommend use of PIMU or PPIMU as they are oversampled and contain less noise. 0 to disable.
+Raw IMU sensor data (3-axis gyros and accelerometers) in the body frame (up to 8 kHz). Use this message for output rates faster than `DID_FLASH_CONFIG.startupNavDtMs`. Otherwise, PIMU or PPIMU are recommended because they are oversampled and contain less noise.
 
 ```
 $PRIMU,lf,f,f,f,f,f,f*xx\r\n
@@ -320,7 +319,7 @@ $PINS1,lf,d,d,d,f,f,f,f,f,f,lf,lf,lf,f,f,f*xx\r\n
 | Index | Field        | Units | Description                                                  |
 | ----- | ------------ | ----- | ------------------------------------------------------------ |
 | 1     | timeOfWeek   | sec   | Seconds since Sunday morning in GMT                          |
-| 2     | GPS week     | weeks | Number of weeks since January 1st of 1980 in GMT             |
+| 2     | GPS week     | weeks | Number of weeks since January 6, 1980             |
 | 3     | insStatus    |       | [INS Status Flags](DID-descriptions.md#ins-status-flags)    |
 | 4     | hdwStatus    |       | [Hardware Status Flags](DID-descriptions.md#hardware-status-flags) |
 | 5     | theta[0]     | rad   | Euler angle – roll                                           |
@@ -348,7 +347,7 @@ $PINS2,lf,d,d,d,f,f,f,f,f,f,f,lf,lf,lf*xx\r\n
 | Index | Field        | Units | Description                                                  |
 | ----- | ------------ | ----- | ------------------------------------------------------------ |
 | 1     | timeOfWeek   | sec   | Seconds since Sunday morning in GMT                          |
-| 2     | GPS week     | weeks | Number of weeks since January 1st of 1980 in GMT             |
+| 2     | GPS week     | weeks | Number of weeks since January 6, 1980             |
 | 3     | insStatus    |       | [INS Status Flags](DID-descriptions.md#ins-status-flags)    |
 | 4     | hdwStatus    |       | [Hardware Status Flags](DID-descriptions.md#hardware-status-flags) |
 | 5     | qn2b[0]      |       | Quaternion rotation (NED to body) – W                        |
@@ -364,7 +363,7 @@ $PINS2,lf,d,d,d,f,f,f,f,f,f,f,lf,lf,lf*xx\r\n
 
 ### PGNSSP
 
-GNSS position and velocity data. Carries every field of the DID_GNSS1_POS / DID_GNSS2_POS position (except ECEF position, which can be computed from latitude, longitude and altitude) plus the GNSS velocity. Fields 1-17 are identical to [PGPSP](#pgpsp), so a PGPSP parser needs only the new talker name and fields 18-20.
+GNSS position and velocity data. Carries every field of the `DID_GNSS1_POS` / `DID_GNSS2_POS` position (except ECEF position, which can be computed from latitude, longitude, and altitude) plus the GNSS velocity. Fields 1-17 are identical to [PGPSP](#pgpsp), so a PGPSP parser needs only the new talker name and fields 18-20.
 
 ```
 $PGNSSP,d,d,d,lf,lf,lf,f,f,f,f,f,f,f,f,f,lf,d,d,d,d*xx\r\n
@@ -376,7 +375,7 @@ $PGNSSP,337272200,2031,1075643160,40.33057800,-111.72581630,1406.39,1425.18,0.95
 | Index | Field        | Units | Description                                                  |
 | ----- | ------------ | ----- | ------------------------------------------------------------ |
 | 1     | timeOfWeekMs | ms    | GPS time of week in milliseconds since Sunday morning in GMT |
-| 2     | GPS week     | weeks | GPS number of weeks since January 1st of 1980 in GMT         |
+| 2     | GPS week     | weeks | GPS weeks since January 6, 1980                            |
 | 3     | status       |       | (see [eGnssStatus](DID-descriptions.md#gps-status)) GPS status: [0x000000xx] number of satellites used (deprecated, use satsUsed), [0x0000xx00] fix type, [0x00xx0000] status flags |
 | 4     | Latitude     | deg   | WGS84 Latitude                                               |
 | 5     | Longitude    | deg   | WGS84 Longitude                                              |
@@ -390,7 +389,7 @@ $PGNSSP,337272200,2031,1075643160,40.33057800,-111.72581630,1406.39,1425.18,0.95
 | 13    | Velocity Z   | m/s   | ECEF Z velocity, or 0 if status bit 0x00008000 is set        |
 | 14    | sAcc         | m/s   | Speed accuracy                                               |
 | 15    | cnoMean      | dBHz  | Average of all satellite carrier-to-noise ratios (signal strengths) that are non-zero |
-| 16    | towOffset    | s     | Time sync offset between local time since boot up to GPS time of week in seconds. Add this to IMU and sensor time to get GPS time of week in seconds. |
+| 16    | towOffset    | s     | Offset from local time since boot to GPS time of week, in seconds. Add this to IMU and sensor time to get GPS time of week. |
 | 17    | leapS        | s     | GPS leap second (GPS-UTC) offset. Receiver's best knowledge of the leap seconds offset from UTC to GPS time. Subtract from GPS time of week to get UTC time of week. |
 | 18    | satsUsed     |       | Number of satellites used in the position solution           |
 | 19    | cnoMeanSigma | dBHz x10 | Standard deviation of cnoMean over the past 5 seconds     |
@@ -399,14 +398,14 @@ $PGNSSP,337272200,2031,1075643160,40.33057800,-111.72581630,1406.39,1425.18,0.95
 ### PGPSP
 
 !!! warning "Deprecated"
-    PGPSP is deprecated as of this release and will be removed in a future release. Use [PGNSSP](#pgnssp). The IMX and GPX still output PGPSP when it is enabled.
+    PGPSP is deprecated and will be removed in a future release. Use [PGNSSP](#pgnssp). The IMX and GPX still output PGPSP when it is enabled.
 
 !!! note "Format change (minimal breaking change)"
-    As of this release PGPSP has the same fields as PGNSSP and differs only in its message ID. Three fields are added after field 17: satsUsed (18), cnoMeanSigma (19) and status2 (20). Fields 1-17 are unchanged.
+    PGPSP now has the same fields as PGNSSP and differs only in its message ID. Three fields are added after field 17: satsUsed (18), cnoMeanSigma (19) and status2 (20). Fields 1-17 are unchanged.
 
-    A parser that reads fields by position, including the SDK's from earlier releases, works unchanged and ignores the new fields. Only a parser that requires exactly 17 fields needs updating. Firmware before this release sends fields 1-17 only; the SDK's `nmea_parse_pgpsp()` and `nmea_parse_pgnssp()` read both forms.
+    A parser that reads fields by position, including the SDK's from earlier releases, works unchanged and ignores the new fields. Only a parser that requires exactly 17 fields needs updating. Firmware that predates PGNSSP sends fields 1-17 only; the SDK's `nmea_parse_pgpsp()` and `nmea_parse_pgnssp()` read both forms.
 
-GPS navigation data.
+GNSS navigation data.
 
 ```
 $PGPSP,d,d,d,lf,lf,lf,f,f,f,f,f,f,f,f,f,lf,d,d,d,d*xx\r\n
@@ -420,10 +419,11 @@ $PGPSP,337272200,2031,1075643160,40.33057800,-111.72581630,1406.39,1425.18,0.95,
 | 1-20  |              |       | Same as fields 1-20 of [PGNSSP](#pgnssp). Firmware before PGNSSP sent fields 1-17 only. |
 
 ### GGA
+
 NMEA GPS fix, 3D location and accuracy data.
 
 ```
-$GPGGA,204153.200,4003.34331,N,11139.51872,W,1,25,0.93,1433.997,M,18.82,M,,*6d\r\n
+$GPGGA,204153.200,4003.34331,N,11139.51872,W,1,25,0.93,1433.997,M,18.82,M,,*72\r\n
                 1          2 3           4 5 6  7    8     9    0     1 2 3 4
 ```
 
@@ -432,19 +432,20 @@ $GPGGA,204153.200,4003.34331,N,11139.51872,W,1,25,0.93,1433.997,M,18.82,M,,*6d\r
 | 1     | HHMMSS.sss    |         | UTC time (fix taken at 20:41:53.200 UTC)                     | 204153.200    |
 | 2,3   | Latitude      | deg,min | WGS84 latitude (DDmm.mmmmm,N)                                | 4003.34331,N  |
 | 4,5   | Longitude     | deg,min | WGS84 longitude (DDDmm.mmmmm,E)                              | 11139.51872,W |
-| 6     | Fix quality   |         | 0 = invalid, 1 = GPS fix (SPS), 2 = DGPS fix, 3 = PPS fix, 4 = RTK Fix, 5 = RTK Float, 6 = estimated (dead reckoning), 7 = Manual input mode, 8 = Simulation mode | 1            |
+| 6     | Fix quality   |         | 0 = invalid, 1 = GPS fix (SPS), 2 = DGPS fix, 3 = PPS fix, 4 = RTK fixed, 5 = RTK float, 6 = estimated (dead reckoning), 7 = manual input mode, 8 = simulation mode | 1            |
 | 7     | \# Satellites |         | Number of satellites in use                                  | 15           |
-| 8     | hDop          | m       | Horizontal dilution of precision                             | 0.9          |
+| 8     | hDop          |         | Horizontal dilution of precision                             | 0.9          |
 | 9,10  | MSL_altitude  | m       | Elevation above mean sea level (MSL)                         | 545.4,M      |
-| 11,12 | Undulation    | m       | Undulation of geoid.  Height of the geoid  above the WGS84 ellipsoid. | 46.9,M       |
+| 11,12 | Undulation    | m       | Geoid undulation: height of the geoid above the WGS84 ellipsoid. | 46.9,M       |
 | 13    | empty         | s       | Time since last DGPS update                                  |              |
 | 14    | empty         |         | DGPS station ID number                                       |              |
 
 ### GLL
+
 NMEA geographic position, latitude / longitude and time.
 
 ```
-$GPGLL,4916.45123,N,12311.12324,W,225444.800,A*33\r\n
+$GPGLL,4916.45123,N,12311.12324,W,225444.800,A*22\r\n
                 1 2           3 4          5 6
 ```
 
@@ -469,9 +470,9 @@ $GPGSA,A,3,04,05,,09,12,,,24,,,,,2.5,1.3,2.1*39\r\n
 | 1     |             |       | Auto selection of 2D or 3D fix (M = manual) | A                      |
 | 2     | Fix quality |       | Fix quality (1 = none, 2 = 2D, 3 = 3D)      | 3                      |
 | 3-14  | Sat ID      |       | Satellite ID (PRNs)                         | 04,05,,09,12,,,24,,,,, |
-| 15    | pDop        | m     | Dilution of precision                       | 2.5                    |
-| 16    | hDop        | m     | Horizontal dilution of precision            | 1.3                    |
-| 17    | vDop        | m     | Vertical dilution of precision              | 2.1                    |
+| 15    | pDop        |       | Position dilution of precision                   | 2.5                    |
+| 16    | hDop        |       | Horizontal dilution of precision            | 1.3                    |
+| 17    | vDop        |       | Vertical dilution of precision              | 2.1                    |
 
 ### RMC
 
@@ -522,38 +523,12 @@ eg4. $GPRMC,hhmmss.ss,A,llll.ll,a,yyyyy.yy,a,x.x,x.x,ddmmyy,x.x,a*hh\r\n
 12   = Checksum
 ```
 
-### VTG
-
-NMEA GPS track made good and speed over ground.
-
-```
-eg1. $GPVTG,140.88,T,,M,8.04,N,14.89,K,D*05\r\n
-
-0	Message ID $GPVTG
-1	Track made good (degrees true)
-2	T: track made good is relative to true north
-3	Track made good (degrees magnetic)
-4	M: track made good is relative to magnetic north
-5	Speed, in knots
-6	N: speed is measured in knots
-7	Speed over ground in kilometers/hour (kph)
-8	K: speed over ground is measured in kph
-9	Mode indicator:
-        A: Autonomous mode
-        D: Differential mode
-        E: Estimated (dead reckoning) mode
-        M: Manual Input mode
-        S: Simulator mode
-        N: Data not valid
-10	The checksum data, always begins with *
-```
-
 ### ZDA
 
-NMEA GPS UTC Time and Date specification.
+NMEA UTC time and date.
 
 ```
-$GPZDA,213301.200,31,08,2023,00,00*41\r\n
+$GPZDA,213301.200,31,08,2023,00,00*5f\r\n
                 1  2  3    4  5  6
 ```
 
@@ -570,9 +545,10 @@ $GPZDA,213301.200,31,08,2023,00,00*41\r\n
 
 NMEA GNSS satellites in view. `xx` corresponds to a constellation talker ID, shown in the table below.
 
-Contains the number of sats in view, PRN numbers, elevation, azimuth and SNR value. Each message includes up to four satellites. When there are more than 4 sats for a constellation, multiple messages are sent. The total number of messages and the message number are included in each message.
+Contains the number of satellites in view and the PRN number, elevation, azimuth, and SNR of each. Each message includes up to four satellites. When a constellation has more than four satellites, multiple messages are sent. Each message includes the total number of messages and its message number.
 
 Example:
+
 ```
 $GPGSV,6,1,23,02,40,310,43,08,07,324,31,10,48,267,45,15,37,053,45*7C\r\n
 $GPGSV,6,2,23,16,12,268,35,18,69,078,41,23,74,336,40,24,15,111,37*79\r\n
@@ -590,7 +566,8 @@ $GLGSV,2,1,07,65,85,260,33,66,28,217,30,72,36,034,35,81,20,324,33*69\r\n
 $GLGSV,2,2,07,87,47,127,35,88,73,350,34,87,47,127,20*53\r\n
 ```
 
-Example NMEA version 4.11:
+Example, NMEA version 4.11:
+
 ```
 $GPGSV,4,1,14,02,40,310,43,08,07,324,31,10,48,267,45,15,37,053,45,1*67\r\n
 $GPGSV,4,2,14,16,12,268,35,18,69,078,41,23,74,336,40,24,15,111,37,1*62\r\n
@@ -615,7 +592,7 @@ $GLGSV,1,1,01,87,47,127,20,3*41\r\n
 | GP        | GPS                                  |
 | GQ        | QZSS                                 |
 | GA        | Galileo                              |
-| GL        | Glonass                              |
+| GL        | GLONASS                              |
 | GB        | BeiDou                               |
 | GN        | Combination of active constellations |
 
@@ -628,19 +605,19 @@ $GLGSV,1,1,01,87,47,127,20,3*41\r\n
 | 5+(n*5) | elev    | deg   | Elevation (0-90)                                          |
 | 6+(n*5) | azim    | deg   | Azimuth (000 to 359)                                      |
 | 7+(n*5) | snr     | dB    | SNR (00-99, empty when not tracking)                      |
-| variable | system ID |    | GNSS system ID (distinguishes frequency band).  This field is only output if the NMEA version is 4.11. | 
+| variable | system ID |    | GNSS system ID (distinguishes the frequency band). This field is output only for NMEA version 4.11. | 
 
-Where n is 0-3, for the four satellites supported by this message. 
+where n is 0-3, for the four satellites this message can carry.
 
 #### GSV Output Filtering
 
-Verbosity and size of the GSV NMEA message can be reduced to only select constellation and frequencies by using a [Filtered GSV NMEA Message IDs](#filtered-gsv-nmea-message-ids) instead of the standard GSV message ID `GPGSV` or `15` (`NMEA_MSG_ID_GNGSV`), either ASCII or integer.  Note that the GSV output filter can only hide or mask information for satellites currently enabled in the `DID_FLASH_CONFIG.gnssSatSigConst` satellite system constellation.  Usage:
+The size of the GSV message can be reduced to selected constellations and frequencies by using one of the [filtered GSV NMEA message IDs](#filtered-gsv-nmea-message-ids), in ASCII or integer form, instead of the standard GSV message ID `GPGSV` or `15` (`NMEA_MSG_ID_GNGSV`). The filter can only hide satellites in constellations currently enabled in `DID_FLASH_CONFIG.gnssSatSigConst`. Usage:
 
-```c++
-$ASCE,[options],[Message ID]*[checksum]\r\n
+```
+$ASCE,[options],[Message ID],[period]*[checksum]\r\n
 ```
 
-For example, using message ID `GPGSV_1` or `3857` (`NMEA_MSG_ID_GPGSV_1`) will output only the GPS L1 frequency and prevent all other frequency and constellation satellite information from being displayed.
+For example, using message ID `GPGSV_1` or `3857` (`NMEA_MSG_ID_GPGSV_1`) outputs only GPS L1 satellite information and suppresses all other frequencies and constellations.
 
 ```
 $ASCE,0,GPGSV_1,2*01\r\n
@@ -649,7 +626,7 @@ $ASCE,0,3857,2*33\r\n
 
 ##### Filtered GSV NMEA Message IDs
 
-The following extended GSV NMEA message IDs are defined in data_sets.h.
+The following extended GSV NMEA message IDs are defined in `data_sets.h`.
 
 | All Constellations          | Message ID ASCII | Message ID Int | Description |
 |-----------------------------|------------------|----------------|-------------|
@@ -690,7 +667,7 @@ The following extended GSV NMEA message IDs are defined in data_sets.h.
 | NMEA_MSG_ID_GAGSV_5_1       | GAGSV_5_1 | 3897 | Enable Galileo E1, E5 |
 | NMEA_MSG_ID_GAGSV           | GAGSV | 3903 | Enable all Galileo frequencies     |
 
-| GBGSV - Beido               | Message ID ASCII | Message ID Int | Description |
+| GBGSV - BeiDou              | Message ID ASCII | Message ID Int | Description |
 |-----------------------------|------------------|----------------|-------------|
 | NMEA_MSG_ID_GBGSV_0         | GBGSV_0 | 3904 | Disable all Beidou frequencies |
 | NMEA_MSG_ID_GBGSV_1         | GBGSV_1 | 3905 | Enable Beidou B1 |
@@ -714,7 +691,7 @@ The following extended GSV NMEA message IDs are defined in data_sets.h.
 | NMEA_MSG_ID_GQGSV_5_2_1     | GQGSV_5_2_1 | 3931 | Enable QZSS L1, L2, L5 |
 | NMEA_MSG_ID_GQGSV           | GQGSV | 3935 | Enable all QZSS frequencies |
 
-| GLGSV - Glonass             | Message ID ASCII | Message ID Int | Description |
+| GLGSV - GLONASS             | Message ID ASCII | Message ID Int | Description |
 |-----------------------------|------------------|----------------|-------------|
 | NMEA_MSG_ID_GLGSV_0         | GLGSV_0 | 3936 | Disable all Glonass frequencies |
 | NMEA_MSG_ID_GLGSV_1         | GLGSV_1 | 3937 | Enable Glonass L1 |
@@ -734,6 +711,7 @@ NMEA GPS track made good and speed over ground.
 $GPVTG,140.88,T,,M,8.04,N,14.89,K,D*05\r\n
             1 2 3 4   5 6     7 8 9
 ```
+
 | Index | Field  | Units | Description                                        | Example |
 |-------|--------|-------|----------------------------------------------------|---------|
 | 1     | track true | deg   | Ground track heading (true north)                  | 140.88  |
@@ -764,10 +742,10 @@ $PASHR,001924.600,95.81,T,+0.60,+1.05,+0.00,0.038,0.035,0.526,0,0*08\r\n
 | Index | Field       | Units | Description                                       | Example    |
 | ----- | ---------------- | ----- | ------------------------------------------------- | ---------- |
 | 1     | Time             |       | UTC Time                                          | 001924.600 |
-| 2     | Heading          |       | Heading value in decimal degrees                  | 95.81      |
+| 2     | Heading          | deg   | Heading value in decimal degrees                  | 95.81      |
 | 3     | True Heading     |       | T displayed if heading is relative to true north. | T          |
-| 4     | Roll             | m     | Roll in decimal degrees.                          | +0.60      |
-| 5     | Pitch            | m     | Pitch in decimal degrees.                         | +1.05      |
+| 4     | Roll             | deg   | Roll in decimal degrees.                          | +0.60      |
+| 5     | Pitch            | deg   | Pitch in decimal degrees.                         | +1.05      |
 | 6     | Heave            | m     | Instantaneous heave in meters.                    | +0.00      |
 | 7     | Roll Accuracy    |       | Roll standard deviation in decimal degrees.       | +0.038     |
 | 8     | Pitch Accuracy   |       | Pitch standard deviation in decimal degrees.      | 0.035      |
@@ -777,7 +755,7 @@ $PASHR,001924.600,95.81,T,+0.60,+1.05,+0.00,0.038,0.035,0.526,0,0*08\r\n
 
 ### PSTRB
 
-Strobe input time.  This message is sent when an assert event occurs on a strobe input pin.
+Strobe input time. This message is sent when a strobe input pin is asserted.
 
 ```
 $PSTRB,d,d,d,d*xx\r\n
@@ -786,54 +764,58 @@ $PSTRB,d,d,d,d*xx\r\n
 
 | Index | Field        | Units | Description                                      |
 | ----- |--------------|-------|--------------------------------------------------|
-| 1     | GPS week     | weeks | Number of weeks since January 1st of 1980 in GMT |
+| 1     | GPS week     | weeks | Number of weeks since January 6, 1980 |
 | 2     | timeMsOfWeek | ms    | Milliseconds since Sunday morning in GMT         |
 | 3     | pin          |       | Strobe event input pin number                    |
 | 4     | count        |       | Strobe event serial index number                 |
 
 ### INFO
 
-Device version information.  Query this message by sending `$INFO*0E\r\n`.
+Device version information. Query this message by sending `$INFO*0E\r\n`.
 
 ```
-$INFO,d,d.d.d.d,d.d.d.d,d,d.d.d.d,d,s,YYYY-MM-DD,hh:mm:ss.ms,s*xx\r\n
-      1 2       3       4 5       6 7 8          9           10
+$INFO,d,d.d.d.d,d.d.d.d,d,d.d.d.d,d,s,YYYY-MM-DD,hh:mm:ss.ss,s,d,d,c,d*xx\r\n
+      1 2       3       4 5       6 7 8          9           10 11 12 13 14
 ```
 
-| Index | Field            | Units | Description                                                  |
-| ----- | ---------------- | ----- | ------------------------------------------------------------ |
-| 1     | Serial number    |       | Manufacturer serial number                                   |
-| 2     | Hardware version |       | Hardware version                                             |
-| 3     | Firmware version |       | Firmware version                                             |
-| 4     | Build number     |       | Firmware build number                                        |
-| 5     | Protocol version |       | Communications protocol version                              |
-| 6     | Repo revision    |       | Repository revision number                                   |
-| 7     | Manufacturer     |       | Manufacturer name                                            |
-| 8     | Build date       |       | Build date: <br/>[1] = year, [2] = month, [3] = day          |
-| 9     | Build time       |       | Build date: [0] = hour, [1] = minute, <br/>[2] = second, [3] = millisecond |
-| 10    | Add Info         |       | Additional information                                       |
-| 11    | Hardware         |       | Hardware: 1=uINS, 2=EVB, 3=IMX, 4=GPX                        |
-| 12    | Reserved         |       | Reserved for internal purpose.                               |
-| 13    | Build type       |       | Build type: 'a'=ALPHA, 'b'=BETA, 'c'=RELEASE CANDIDATE, 'r'=PRODUCTION RELEASE, 'd'=debug |
+| Index | Field              | Units | Description                                                  |
+| ----- | ------------------ | ----- | ------------------------------------------------------------ |
+| 1     | Serial number      |       | Manufacturer serial number                                   |
+| 2     | Hardware version   |       | Hardware version (major.minor.revision.variant)              |
+| 3     | Firmware version   |       | Firmware version (major.minor.revision.build)                |
+| 4     | Build number       |       | Firmware build number                                        |
+| 5     | Protocol version   |       | Communications protocol version                              |
+| 6     | Repo revision      |       | Repository revision number                                   |
+| 7     | Manufacturer       |       | Manufacturer name                                            |
+| 8     | Build date         |       | Build date (YYYY-MM-DD)                                      |
+| 9     | Build time         |       | Build time (hh:mm:ss.ss)                                     |
+| 10    | Additional info    |       | Additional information (may be empty)                        |
+| 11    | Hardware type      |       | 1=uINS, 2=EVB, 3=IMX, 4=GPX (see `eIsHardwareType`)          |
+| 12    | Hardware run state |       | 0=unknown, 1=bootloader, 2=application (see `eHdwRunStates`) |
+| 13    | Build type         |       | Space=production release, 'c'=release candidate, 'b'=beta, 'a'=alpha, 'd'=developer, 's'=snapshot, '^'=dirty |
+| 14    | Build flags        |       | Bitmask (see `eBuildFlags`): 0x1 = debug build, 0x2 = dirty working tree |
+
+Older firmware may omit the trailing fields. Firmware 2.6 and earlier report a hardware run state of 1 (bootloader) while the application is running.
 
 ## NMEA Examples
 
-This section illustrates common NMEA message strings for configuration.
+This section shows common NMEA message strings for configuration.
+
 !!! note
     If the command strings below are altered, their checksum must be recalculated.
 
 !!! note
-    All NMEA command strings must be followed with a carriage return and new line character (`\r\n` or `0x0D`, `0x0A`).
+    All NMEA command strings must end with a carriage return and line feed (`\r\n`, or `0x0D`, `0x0A`).
 
-The NMEA string checksum is automatically computed and appended to string when using the Inertial Sense SDK [serialPortWriteAscii function](https://github.com/inertialsense/InertialSenseSDK/blob/main/src/serialPort.c#L219-L268) or can be generated using an online NMEA checksum calculator. For example:  [MTK NMEA checksum calculator](http://www.hhhh.org/wiml/proj/nmeaxor.html)
+The checksum is computed and appended automatically by the Inertial Sense SDK [serialPortWriteAscii function](https://github.com/inertialsense/InertialSenseSDK/blob/main/src/serialPort.c#L219-L268), and it can also be generated with an online calculator such as the [MTK NMEA checksum calculator](http://www.hhhh.org/wiml/proj/nmeaxor.html).
 
-**Stop streams on CURRENT port**
+**Stop all streams on all ports**
 
 ```
-$STPB*15                                	 
+$STPB*15
 ```
 
-**Stop all streams on ALL ports**
+**Stop all streams on the current port**
 
 ```
 $STPC*14
@@ -848,19 +830,19 @@ $INFO*0E
 Response:
 
 ```
-$INFO,30612,3.1.2.0,1.7.0.0,3522,1.2.74.7,6275,Inertial Sense Inc,0018-10-16,23:20:38.41,INL2*58
+$INFO,30612,6.0.0.0,3.2.0.0,3522,2.1.0.0,6275,Inertial Sense Inc,2026-10-16,23:20:38.41,,3,2,c,0*49
 ```
 
-**Stream INS1 @5Hz on port 0**
+**Stream PINS1 at the INS data source rate on serial port 0**
 
 ```
-$ASCE,1,3,1*0B
+$ASCE,1,PINS1,1*0d
 ```
 
-**Stream INS1 @400ms on current port**
+**Stream PINS1 at every second INS update on the current port**
 
 ```
-$ASCE,0,3,2*09
+$ASCE,0,PINS1,2*0f
 ```
 
 Response:
@@ -871,10 +853,10 @@ $PINS1,244272.498,2021,427888998,805306448,0.0469,-0.3830,-0.0902,0.232,-0.081,-
 $PINS1,244272.598,2021,427888998,805306448,0.0469,-0.3830,-0.0902,0.232,-0.081,-0.089,40.05575022,-111.65861562,1438.449,-1.587,-5.070,-9.695*1e
 ```
 
-**Stream INS1 @600ms on serial port 1**
+**Stream PINS1 at every third INS update on serial port 1**
 
 ```
-$ASCE,2,3,3*0A
+$ASCE,2,PINS1,3*0c
 ```
 
 Response:
@@ -885,29 +867,26 @@ $PINS1,256270.647,2021,427888998,1073741912,0.1153,-0.1473,-0.1632,0.001,0.001,0
 $PINS1,256270.667,2021,427888998,1073741912,0.1153,-0.1473,-0.1631,0.001,0.001,0.003,40.05569486,-111.65864500,1416.220,-7.738,-7.570,12.534*38
 ```
 
-**Stream PIMU @400ms and GGA @5Hz on current port**
+**Stream PIMU at every second IMU update and GGA at the GNSS rate on the current port**
 
 ```
-$ASCE,0,6,1,0,2*0D
+$ASCE,0,PIMU,2,GNGGA,1*42
 ```
 
 Response:
 
 ```
-$PIMU,3218.543,0.0017,-0.0059,-0.0077,-1.417,-1.106,-9.524,0.0047,0.0031,-0.0069,-1.433,-1.072,-9.585*1f
+$PIMU,3218.543,0.0017,-0.0059,-0.0077,-1.417,-1.106,-9.524*21
 $GPGGA,231841,4003.3425,N,11139.5188,W,1,29,0.89,1434.16,M,18.82,M,,*59
+$PIMU,3218.763,0.0019,-0.0062,-0.0086,-1.426,-1.114,-9.509*27
 $GPGGA,231841,4003.3425,N,11139.5188,W,1,29,0.89,1434.19,M,18.82,M,,*56
-$PIMU,3218.763,0.0019,-0.0062,-0.0086,-1.426,-1.114,-9.509,0.0054,0.0029,-0.0070,-1.431,-1.085,-9.579*13
-$GPGGA,231841,4003.3425,N,11139.5188,W,1,29,0.89,1434.16,M,18.82,M,,*59
-$GPGGA,231841,4003.3425,N,11139.5188,W,1,29,0.89,1434.19,M,18.82,M,,*56
-$PIMU,3218.543,0.0017,-0.0059,-0.0077,-1.417,-1.106,-9.524,0.0047,0.0031,-0.0069,-1.433,-1.072,-9.585*1f
 ```
 
 ## Linux Command Line NMEA Query
 
-This section illustrates how to request NMEA output using standard Linux commands without relying on the Inertial Sense SDK, cltool, or EvalTool.  This provides a simple way to communicate directly with the device over a port, making it useful for quickly identifying device information, firmware version, or any available NMEA message.   
+This section shows how to request NMEA output using standard Linux commands, without the Inertial Sense SDK, CLTool, or EvalTool. This is a quick way to read device information, the firmware version, or any available NMEA message.
 
-Configure the serial port parameters (i.e. baudrate, etc).
+Configure the serial port parameters (baud rate, etc.).
 
 ```bash
 stty -F /dev/ttyACM0 921600 raw -echo -crtscts

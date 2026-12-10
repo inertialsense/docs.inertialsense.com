@@ -6,17 +6,17 @@
 
 </center>
 
-The Inertial Sense EVB-2 is a development board which contains the Inertial Sense IMX module. The EVB-2 builds on the foundation established by the EVB-1, but adds new features including:
+The Inertial Sense EVB-2 is a development board containing the Inertial Sense IMX module. It builds on the EVB-1 and adds:
 
-- 915MHz XBee radio for RTK (real-time-kinematics)
-- Wi-Fi and Bluetooth Low energy (BLE) for remote data viewing and logging operation
-- Onboard logging to micro SD card.
-- Dual antenna ports for GPS compassing
-- Companion Microchip SAME70 processor that serves as a communication bridge between the IMX and all other interfaces.
+- 915 MHz XBee radio for RTK (real-time kinematic) corrections.
+- Wi-Fi and Bluetooth Low Energy (BLE) for remote data viewing and logging.
+- Onboard logging to a micro SD card.
+- Dual antenna ports for GPS compassing.
+- A companion Microchip SAME70 processor that bridges communication between the IMX and all other interfaces.
 
 ## Configurations
 
-The EVB-2 can be configured to preform a multitude of operations. Below are diagrams of connectivity and configuration options available. The configuration can be changed by pressing the tactile switch labeled "CONFIG" on the EVB-2 until the Config LED shows the desired mode.
+The EVB-2 supports several configurations, shown in the diagrams below. To change the configuration, press the **CONFIG** tactile switch on the EVB-2 until the CONFIG LED shows the desired mode.
 
 | CBPreset |            Config LED            | Mode         | ON                              | OFF                                               |
 | :------: | :------------------------------: | :----------- | ------------------------------- | --------------------------                        |
@@ -28,7 +28,7 @@ The EVB-2 can be configured to preform a multitude of operations. Below are diag
 |    7     | ![](../images/circle-white.png)  | **USB/422/485**  | RS422/485                   | EVB2 to IMX Connection                           |
 |    1     | ![](../images/circle-black.png)  | **Off**      |                                 | EVB2 to IMX Connection<br/>WiFi/BLE Module, XBee |
 
-<sup>\*</sup>A reset is required following selection of this CBPreset to enable SPI on the IMX, in order to assert the IMX pin 10 (G9/nSPI_EN) during bootup.
+<sup>\*</sup>A reset is required after selecting this CBPreset to enable SPI on the IMX, so that IMX pin 10 (G9/nSPI_EN) is asserted during startup.
 
 === "![](../images/circle-green.png) Default"
 
@@ -58,53 +58,54 @@ The EVB-2 can be configured to preform a multitude of operations. Below are diag
 
     ![evb2blockdiagram](images/evb2-preset-1.svg)
 
-In the USB hub modes (6-7), the following communications bridge/forwarding exists:
+In the USB hub modes (6-7), data is forwarded as follows:
 
-```DID_EVB_FLASH_CFG.uinsComPort``` <-> All ports except XBee, WiFi, and XRadio
-```DID_EVB_FLASH_CFG.uinsAuxPort``` <-> XBee, WiFi, and XRadio. XBee and WiFi only enabled when ```DID_EVB_FLASH_CFG.cbPreset == EVB2_CB_PRESET_RS232_XBEE```
+- `DID_EVB_FLASH_CFG.uinsComPort` <-> all ports except XBee, WiFi, and XRadio.
+- `DID_EVB_FLASH_CFG.uinsAuxPort` <-> XBee, WiFi, and XRadio. XBee and WiFi are enabled only when `DID_EVB_FLASH_CFG.cbPreset == EVB2_CB_PRESET_RS232_XBEE`.
 
-```EVB2_PORT_UINS0``` is the default value for both of these.
+`EVB2_PORT_UINS0` is the default value for both.
 
-Bit ```EVB2_PORT_OPTIONS_RADIO_RTK_FILTER``` of ```DID_EVB_FLASH_CFG.portOptions``` only allows RTK corrections to pass through the ```uinsAuxPort```, reducing the wireless communications burden to only essential RTK base connections. This bit is enabled by default.
+Bit `EVB2_PORT_OPTIONS_RADIO_RTK_FILTER` of `DID_EVB_FLASH_CFG.portOptions` allows only RTK corrections through `uinsAuxPort`, limiting wireless traffic to the essential RTK base data. This bit is enabled by default.
 
 ## EVB-2 Connections
 
 ### USB
 
-The most commonly used user interface available on the EVB-2 is the `EVB USB` port. Connecting to the `EVB USB` port will provide power to the device as well communications with the onboard SAME70 processor.  After connecting to a PC the EVB2 will appear as a virtual COM port and can be configured to communicate with every other communication bus on the board. This USB port should be used when updating the EVB-2 firmware or bootloader.
+The most commonly used interface on the EVB-2 is the `EVB USB` port. It provides power to the device and communication with the onboard SAME70 processor. When connected to a PC, the EVB-2 appears as a virtual COM port and can be configured to communicate with every other communication bus on the board. Use this USB port to update the EVB-2 firmware or bootloader.
 
-The EVB-2 also has a second USB port, `IMX USB`.  This USB port also supplies power, but it connects directly to the IMX onboard the EVB-2. This USB port should be used when updating the IMX firmware or bootloader.
+The EVB-2 has a second USB port, `IMX USB`, which also supplies power but connects directly to the IMX on the EVB-2. Use this USB port to update the IMX firmware or bootloader.
 
 ### GPS Antenna(s)
 
-If using GPS with the module, connect an appropriate antenna to `GPS1 (J7)`. If using the board for GPS compassing, connect a second antenna to `GPS2 (J5)`. More information on GPS antennas is available on the [GNSS Antennas](../gnss/gnss_antennas.md) page. 
+When using GPS, connect an appropriate antenna to `GPS1 (J7)`. For GPS compassing, connect a second antenna to `GPS2 (J5)`. See the [GNSS Antennas](../gnss/gnss_antennas.md) page for more information on GPS antennas.
 
 ### XBee Antenna
 
-If using the onboard XBee radio, ensure that the XBee radio U.FL connector (U10) is connected to the EVB-2 U.FL connector (J8). Connect an appropriate antenna to the EVB-2 RP-SMA connector (J5). 
+When using the onboard XBee radio, make sure the XBee radio U.FL connector (U10) is connected to the EVB-2 U.FL connector (J8), and connect an appropriate antenna to the EVB-2 RP-SMA connector (J5).
 
-To communicate with another XBee radio the PID and NID need to match on both radios. The PID and NID can be set using `DID_EVB_FLASH_CFG.radioPID` and `DID_EVB_FLASH_CFG.radioNID`. After setting the PID and NID, the EVB-2 needs to be reset so the radio can be configured. The XBee LED will flash Yellow then Green if the configuration is successful. A red LED signifies a failed radio configuration.
+To communicate with another XBee radio, the PID and NID must match on both radios. They are set with `DID_EVB_FLASH_CFG.radioPID` and `DID_EVB_FLASH_CFG.radioNID`. After setting them, reset the EVB-2 so the radio is configured. The XBee LED flashes yellow and then green when configuration succeeds, and red when it fails.
 
 ### Wi-Fi Antenna
 
-The XBee radio can be used along with the Wi-Fi module. In this case, a Wi-Fi antenna must be provided and connected to the U.FL port on the Wi-Fi module (U8). 
+The XBee radio can be used together with the Wi-Fi module. In that case, a Wi-Fi antenna must be connected to the U.FL port on the Wi-Fi module (U8).
 
-To use Wi-Fi alone, connect the U.FL connector on the Wi-Fi module (U8) to the EVB-2 U.FL connector (J8), and connect the Wi-Fi antenna to the XBee RP-SMA connector (J5). 
+To use Wi-Fi alone, connect the U.FL connector on the Wi-Fi module (U8) to the EVB-2 U.FL connector (J8), and connect the Wi-Fi antenna to the XBee RP-SMA connector (J5).
+
 ### Header Pinouts
 
-Use JST-PH series connectors for EVB 2.x header H1. Maximum current is 2A per pin.  
-Use JST-GH series connectors for all other EVB 2.x headers. Maximum current is 1A per pin.
+- Header H1: JST-PH series connectors, 2 A maximum current per pin.
+- All other headers: JST-GH series connectors, 1 A maximum current per pin.
 
-#### **H1 (Power)** 
+#### H1 (Power)
 
 | Pin                                                          | Name | Type | Description            |
 | ------------------------------------------------------------ | ---- | ---- | ---------------------- |
 | ![](../images/square-red.png) 1 | VIN  | -    | 4.5–17V supply voltage                    |
 | ![](../images/square-black.png) 2 | GND  | -    | - |
 
-#### **H2 (CAN)** 
+#### H2 (CAN)
 
-To enable IMX CAN interface on H2, the U5 transceiver IC (TCAN334) must be loaded and the R27 jumper removed.  To enable EVB CAN interface on H2, the U13 transceiver IC (TCAN334) must be loaded and the R51 jumper removed. 
+To enable the IMX CAN interface on H2, load the U5 transceiver IC (TCAN334) and remove the R27 jumper. To enable the EVB CAN interface on H2, load the U13 transceiver IC (TCAN334) and remove the R51 jumper.
 
 | Pin                                | Name | Type | Description              |
 | ---------------------------------- | ---- | ---- | ------------------------ |
@@ -113,7 +114,7 @@ To enable IMX CAN interface on H2, the U5 transceiver IC (TCAN334) must be loade
 | ![](../images/square-brown.png) 3  | CANL | I/O  | Low level CAN bus line.  |
 | ![](../images/square-orange.png) 4 | CANH | I/O  | High level CAN bus line. |
 
-#### **H3 (RS-232/RS-485)**
+#### H3 (RS-232/RS-485)
 
 | Pin                                                          | Name          | Type | Description                                     |
 | ------------------------------------------------------------ | ------------- | ---- | ----------------------------------------------- |
@@ -123,7 +124,7 @@ To enable IMX CAN interface on H2, the U5 transceiver IC (TCAN334) must be loade
 | ![](../images/square-yellow.png) 4 | 485Rx-        | I    | Serial input (RS485 receive-)                   |
 | ![](../images/square-green.png) 5 | 232Rx/485Rx+  | I    | Serial input (RS232 receive, RS485 receive+)    |
 
-#### **H4 (External Radio)** 
+#### H4 (External Radio)
 
 | Pin                                | Name                                               | Type | Description                                                  |
 | ---------------------------------- | -------------------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -137,9 +138,9 @@ To enable IMX CAN interface on H2, the U5 transceiver IC (TCAN334) must be loade
 | ![](../images/square-orange.png) 8 | TxD                                                | O    | Serial output to radio receive pin (TTL) PD26.               |
 | ![](../images/square-yellow.png) 9 | <span style="text-decoration: overline">RST</span> | O    | Reset pin                                                    |
 
-#### **H7 (IMX Connections)**   
+#### H7 (IMX Connections)
 
-Pins on H7 (IMX) are shared with the EVB-2 processor.  To prevent conflict when using H7, set EVB-2 CBPreset to 6 or 7 (USB hub mode) to prevent the EVB-2 processor from asserting any I/O on the H7.
+Pins on H7 (IMX) are shared with the EVB-2 processor. When using H7, set the EVB-2 CBPreset to 6 or 7 (USB hub mode) so that the EVB-2 processor does not drive any I/O on H7.
 
 | Pin                                 | Name                                          | Type | Default Type | Description                                                  |
 | ----------------------------------- | --------------------------------------------- | ---- | ------------ | ------------------------------------------------------------ |
@@ -160,7 +161,7 @@ Pins on H7 (IMX) are shared with the EVB-2 processor.  To prevent conflict when 
 
 <sup>\*</sup>Available on IMX-3.2 and later.
 
-#### **H8 (SAME70 Connections)**   
+#### H8 (SAME70 Connections)
 
 | Pin                                 | Name        | Type | Default Type | Description                                                  |
 | ----------------------------------- | ----------- | ---- | ------------ | ------------------------------------------------------------ |
@@ -179,7 +180,7 @@ Pins on H7 (IMX) are shared with the EVB-2 processor.  To prevent conflict when 
 | ![](../images/square-brown.png) 13  | M9/AD1      | I/O  |              | GPIO9, ADC 1                                                 |
 | ![](../images/square-orange.png) 14 | M10/AD2     | I/O  |              | GPIO10, ADC 2                                                |
 
-PWM and timer interrupt functions have been excluded from this table. Please see the MCU pin definition spreadsheet for more info.
+PWM and timer interrupt functions are not included in this table. See the MCU pin definition spreadsheet for details.
 
 ## IMX Connections
 
@@ -187,41 +188,41 @@ The EVB-2 ATSAME70 (E70) processor interfaces with the IMX over UART (serial 0 a
 
 ### CAN Bus
 
-To use IMX CAN bus interface on the EVB-2, U5 (TCAN334 transceiver) should be loaded and R27 should not be loaded.
+To use the IMX CAN bus interface on the EVB-2, U5 (TCAN334 transceiver) must be loaded and R27 must not be loaded.
 
 ![IMX CAN on EVB-2](images/evb2_uins_can.png)
 
 ### SPI
 
-The EVB-2 must be put into CBPreset mode 6 (CONFIG led color cyan) followed by a system reset to enable SPI mode interface with the IMX.  The EVB-2 (E70) project source code is available in the SDK for reference. 
+To enable the SPI interface with the IMX, put the EVB-2 in CBPreset mode 5 (CONFIG LED cyan) and then reset the system. The EVB-2 (E70) project source code is available in the SDK for reference.
 
 ### Serial 2
 
-To use serial 2, the IMX CAN transciever (U5) and R27 must be depopulated to avoid contention on the data lines.
+To use serial 2, depopulate the IMX CAN transceiver (U5) and R27 to avoid contention on the data lines.
 
 ## Mechanical Dimensions
 
 ![EVB-2 Dimensions](images/Dimensions-and-Layer-Stack-Up.svg)
 
-PCB w/ SMA connectors: 70.0 x 45.0 x 12.0 mm
+PCB with SMA connectors: 70.0 x 45.0 x 12.0 mm
 
 Enclosure: 78.0 x 48.0 x 18.0 mm
 
 ## Using with Inertial Sense Software
 
-Please return to the [getting started](../../getting-started/Overview.md) page to get started programming, updating firmware, viewing data, and logging.
+Return to the [Getting Started](../../getting-started/Overview.md) page for programming, firmware updates, viewing data, and logging.
 
 ## Updating Firmware
 
-The EVB-2 and IMX firmware can be updated using the EVB-USB connector and only the IMX firmware when using the IMX-USB connector.
+Both the EVB-2 and IMX firmware can be updated through the EVB USB connector. Only the IMX firmware can be updated through the IMX USB connector.
 
 ## EVB-2 Design Files
 
-![](../images/oshw.png)
+![Open source hardware](../images/oshw.png)
 
 The [EVB-2 PCB assembly design files](https://github.com/inertialsense/IS-hdw/tree/main/Products/EVB-2) are available as open source hardware on GitHub.
 
-In particular, full schematics for the board can be found [here](https://github.com/inertialsense/IS-hdw/blob/main/Products/EVB-2/EVB-2-1/Schematic/EVB-2-1-2_Schematic%20Prints.PDF).
+The full board schematics are [on GitHub](https://github.com/inertialsense/IS-hdw/blob/main/Products/EVB-2/EVB-2-1/Schematic/EVB-2-1-2_Schematic%20Prints.PDF).
 
 ## Related Parts
 
@@ -232,7 +233,7 @@ In particular, full schematics for the board can be found [here](https://github.
 
 ## XBee Radio Frequencies
 
-The EVB-2 shipped standard with the XBee radio default frequency is 915MHz.  An alternate frequency can be achieve by using the European version of the XBee Pro SX module.    
+The EVB-2 ships with a 915 MHz XBee radio. For 868 MHz operation, use the European version of the XBee Pro SX module.    
 
 | XBee Pro SX Part#        | Frequency | Frequency Band  |
 | ------------------------ | --------- | --------------- |

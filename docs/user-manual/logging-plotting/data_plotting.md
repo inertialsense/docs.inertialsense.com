@@ -1,31 +1,30 @@
 # Plotting
 
 ## Log Inspector
-[Log Inspector](../software/SDK/logInspector.md) is a convenient way to quickly plot Inertial Sense [PPD logs](data_logging.md#post-process-data-ppd-logging-instructions) that are of the .dat format. The source code is in the SDK and can be modified and expanded.
+[Log Inspector](../software/SDK/logInspector.md) plots Inertial Sense [PPD logs](data_logging.md#post-process-data-ppd-logging-instructions) in `.dat` format. Its source code is in the SDK and can be modified and extended.
 
 ## CLTool
 
-The CLTool can be used to load and replay `.dat` log files. The source code for the CLTool is located in the SDK and can be expanded by a user to analyze log data.
+The CLTool can load and replay log files. Its source code is in the SDK and can be extended to analyze log data.
 
-- `-rp PATH` replay data log from specified path
-- `-rs=SPEED` replay data log at x SPEED
+- `-rp PATH`: replay the data log from the specified path
+- `-rs=SPEED`: replay the data log at SPEED times real time
 
-The following example replays data at 1x speed from the specified directory.
-```C
+The following example replays data at 1x speed from the specified directory:
+
+```bash
 cltool -rp IS_logs/20180801_222310
 ```
 
-The following example will replay data as fast as possible in quiet mode (without printing to the screen).  This is useful to quickly reprocess the data.
+The following example replays data as fast as possible in quiet mode (without printing to the screen), which is useful for reprocessing data quickly:
 
-```
+```bash
 cltool -rp IS_logs/20180801_222310 -rs=0 -q
 ```
 
+## Third-Party Software
 
-
-## 3rd Party Software
-
-The various file types described in the [overview](overview.md#data-log-types) section can be analyzed using various software packages. Matlab, Python, and Excel are popular choices and are well suited for Inertial Sense data logs.
+The file types described in the [overview](overview.md#data-log-types) can be analyzed with many software packages. MATLAB, Python, and Excel are well suited to Inertial Sense data logs.
 
 <!-- ** THIS PARAGRAPH IS COMMENTED OUT UNTIL READY TO BE IMPLEMENTED AGAIN **
 

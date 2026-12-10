@@ -1,25 +1,25 @@
-﻿# Basic Arduino Communications Example Project
+# Basic Arduino Communications Example Project
 
-## Interfacing with the IMX over serial
+## Interfacing with the IMX over Serial
 
 This example shows how to communicate with the IMX using the Inertial Sense [Binary Communications Protocol](../../com-protocol/isb.md). The example code can be found in the [Inertial Sense SDK Arduino project](https://github.com/inertialsense/inertial-sense-sdk/tree/main/ExampleProjects/Arduino).
 
 !!! important
-    [Update](../evaltool.md#update-firmware) the IMX to the <a href="https://github.com/inertialsense/inertial-sense-sdk/releases">latest firmware</a>
+    [Update](../evaltool.md#update-firmware) the IMX to the [latest firmware](https://github.com/inertialsense/inertial-sense-sdk/releases).
 
-This example demonstrates how to use the Inertial Sense EVB with an Arduino Due. The Due was selected because it has two serial ports.  This way the Arduino can communicate with the IMX using one of the ports, and write the output over the Serial Monitor to the computer using the other.
+This example demonstrates how to use the Inertial Sense EVB with an Arduino Due. The Due was selected because it has two serial ports: one communicates with the IMX, and the other writes output to the computer through the Serial Monitor.
 
 !!! warning
-    The InertialSense SDK requires 64-bit double support.  32-bit processors (Arduino Due, Zero, and M0) are supported.  8-bit processors (i.e. Arduino Mega and Uno) are NOT supported.  The [ASCII protocol](../../com-protocol/nmea.md) (not covered in this example) may be used on an 8-bit Arduino.
+    The Inertial Sense SDK requires 64-bit double support. 32-bit processors (Arduino Due, Zero, and M0) are supported. 8-bit processors (e.g., Arduino Mega and Uno) are not supported. The [ASCII protocol](../../com-protocol/nmea.md) (not covered in this example) may be used on an 8-bit Arduino.
 
 !!! note
-    A [Raspberry PI](https://www.raspberrypi.com/products/) (similar in price to the Arduino) is a good alternative to the Arduino.  Either the [Binary Communications](../../com-protocol/isb.md) and [ASCII Communications](../../com-protocol/nmea.md) example projects can be run on a Raspberry PI. 
+    A [Raspberry Pi](https://www.raspberrypi.com/products/) (similar in price to the Arduino) is a good alternative to the Arduino. The [Binary Communications](CommunicationsBinary.md) and [ASCII Communications](CommunicationsAscii.md) example projects both run on a Raspberry Pi.
 
 ## Wiring Guide
 
-![Arduino_wiring](images/arduino_uINS.png)
+![Arduino wiring](images/arduino_uINS.png)
 
-After downloading the [Inertial Sense SDK](https://github.com/inertialsense/inertial-sense-sdk), navigate to ExampleProjects/Arduino/ReadIS. Use the ImportSdkFiles.bat (Windows) or ImportSdkFiles.sh (Linux) to copy the required files from the SDK into the src/ISsdk directory. The resulting file structure for the ReadIS Arduino sketch should look like the following:
+After downloading the [Inertial Sense SDK](https://github.com/inertialsense/inertial-sense-sdk), go to `ExampleProjects/Arduino/ReadIS`. Run `ImportSdkFiles.bat` (Windows) or `ImportSdkFiles.sh` (Linux) to copy the required files from the SDK into the `src/ISsdk` directory. The resulting file structure of the ReadIS Arduino sketch is:
 
 ```
 |-ReadIS
@@ -43,29 +43,29 @@ After downloading the [Inertial Sense SDK](https://github.com/inertialsense/iner
 ```
 
 ??? note "What is an ino file?"
-    An `.ino` file is the arduino extension for a sketch.  It is actually C++ code.
+    `.ino` is the Arduino file extension for a sketch. The file contains C++ code.
 
 !!! note
-    Note that there are `.c` files in the tree.  You'll need to make sure that these files are compiled by the toolchain, otherwise `xxxx is not defined` errors can occur.
+    The tree contains `.c` files. Make sure the toolchain compiles them; otherwise `xxxx is not defined` errors can occur.
 
 ## SDK Implementation
 
-`ReadIS.ino` file explained:
+The `ReadIS.ino` file is explained below.
 
 ### Step 1: Add Includes
 
-The `"ISComm.h"` header file includes all the other required code. `stddef.h` file from the standard library is required for the `offsetof` function.
+The `ISComm.h` header file includes all the other required code. The standard library `stddef.h` file is required for the `offsetof` macro.
 
-``` C++
+```c++
 #include "src/ISsdk/ISComm.h"
 #include <stddef.h>
 ```
 
 ### Step 2: Create buffers
 
-Next, define a buffer to hold data.  As the IMX sends data, this buffer is used to hold the data until a full message arrives.  This buffer only needs to be as big as the largest message expected, multiplied by two + 32 (worst case scenario if there is a bad transmission).  For this example a 1KB buffer is used.
+Next, define a buffer to hold incoming data until a full message arrives. The buffer needs to be twice the size of the largest expected message plus 32 bytes (the worst case, after a bad transmission). This example uses a 1 KB buffer.
 
-``` C++
+```c++
 // This buffer is going to be used to hold messages as they come in.
 // You can make this 512 size if memory is tight.
 static uint8_t s_buffer[1024];
@@ -75,7 +75,7 @@ static is_comm_instance_t comm;
 
 ### Step 3: Serial Port Initialization
 
-``` C++
+```c++
 void setup()
 {
     // Initialize both serial ports:
@@ -108,24 +108,24 @@ void setup()
 }
 ```
 
-Initialize the communication using the following steps as shown above:
+The code above initializes communication in these steps:
 
- 1. Initialize the serial ports
- 2. Tell the communication interface where to find the buffer to use to hold messages, and how big that buffer is.
- 3. Reset communications on the device
- 4. Perform configuration of the IMX
- 5. Tell the IMX what data to stream, and how often
+1. Initialize the serial ports.
+2. Tell the communication interface which buffer holds messages and how large it is.
+3. Stop all broadcasts on the device.
+4. Configure the IMX.
+5. Tell the IMX which data to stream, and how often.
 
-Whenever sending a command to the IMX, the command is put into the buffer, and the length of the message is returned by one of the configuration functions.  That buffer needs to be written out to the IMX for the command to be received.
+To send a command to the IMX, a configuration function writes the command into the buffer and returns the message length. The buffer must then be written to the IMX.
 
 !!! tip
-​    It is recommended to use the enumerations in `data_sets.h` such as `SYS_CFG_BITS_RTK_ROVER` to configure the device.  This aids code readability and reduces the chance for errors.
+    Use the enumerations in `data_sets.h`, such as `RTK_CFG_BITS_ROVER_MODE_RTK_POSITIONING`, to configure the device. This improves readability and reduces the chance of errors.
 
-In this example, the `DID_INS_1` message is streamed. All available messages can be found in the `data_sets.h` file, defined as C-style structs.
+This example streams the `DID_INS_1` message. All available messages are defined as C structs in `data_sets.h`.
 
 ### Step 4: Handle Received Data
 
-``` C++
+```c++
 void loop()
 {
     // Read from port 1, and see if we have a complete inertialsense packet
@@ -154,11 +154,11 @@ void loop()
     }
 }
 ```
-In this code, every byte that we receive from the IMX is passed to the `is_comm_parse` function.  For each byte received, this function waits for a complete message in the buffer and decodes it. Once a full message is received, it identifies what kind of message is in the buffer so it can be handled correctly.  The easiest way to deal with this is to us a case structure as shown above, with separate "callback" functions for each message type.  
+Every byte received from the IMX is passed to the `is_comm_parse_byte` function, which collects bytes until the buffer holds a complete message and then decodes it. Once a full message is received, the function identifies the message type so it can be handled. The simplest way to handle messages is a `switch` statement, as shown above, with a separate handler function for each message type.
 
-The INS message handler is just printing the position in lla, velocity and euler angle attitude to the screen. Other parameterizations of position and attitude are available in other `DID_INS_x` messages.
+The INS message handler prints the LLA position and Euler angle attitude to the Serial Monitor. Other representations of position and attitude are available in the other `DID_INS_x` messages.
 
-``` C++
+```c++
 static void handleINSMessage(ins_1_t *ins)
 {
     Serial.print("Lat: ");

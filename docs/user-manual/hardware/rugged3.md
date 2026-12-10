@@ -1,18 +1,18 @@
 # Hardware Integration: RUG-3-IMX-5 (Rugged-3)
 !!! warning
-    The IMX-5 series of products is approaching its End of Life. [Full Notification](http://docs.inertialsense.com/datasheets/IMX-5_EOL_Notice_v3_1.pdf).
+    The IMX-5 product series is approaching end of life. See the [end-of-life notice](http://docs.inertialsense.com/datasheets/IMX-5_EOL_Notice_v3_1.pdf).
 
 <center>
 
-![uINS_rugged_thumb](../images/RUG-3.0-G2.png)
+![Rugged unit](../images/RUG-3.0-G2.png)
 
 </center>
 
-The **RUG-3-IMX-5** series adds a rugged aluminum enclosure and RS232, RS485, and CAN bus to the IMX-5. 
+The **RUG-3-IMX-5** series adds a rugged aluminum enclosure and RS232, RS485, and CAN bus interfaces to the IMX-5.
 
-The **RUG-3-IMX-5-RTK** includes a multi-frequency GNSS receiver with RTK precision position enabling INS sensor fusion for roll, pitch, heading, velocity, and position. 
+The **RUG-3-IMX-5-RTK** includes a multi-frequency GNSS receiver with RTK precision position for INS sensor fusion of roll, pitch, heading, velocity, and position.
 
-The **RUG-3-IMX-5-Dual** includes two multi-frequency GNSS receivers with RTK precision position and dual GNSS heading/compass. 
+The **RUG-3-IMX-5-Dual** includes two multi-frequency GNSS receivers with RTK precision position and dual GNSS heading (compassing).
 
 - Integrated CAN transceiver, RS232, RS485, TTL serial, USB, and SPI interfaces.
 - Dual onboard multi-band GNSS receiver(s).
@@ -23,18 +23,18 @@ The **RUG-3-IMX-5-Dual** includes two multi-frequency GNSS receivers with RTK pr
 - **Tactical Grade IMU**
   - **Gyro: 1.7 °/hr Bias Instability, 0.16 °/√hr ARW**
   - **Accel: 19 µg Bias Instability, 0.02 m/s/√hr VRW**
-* **INS, AHRS**
+- **INS, AHRS**
   - **Dynamic: 0.04° Roll/Pitch, 0.13° Heading**
   - **Static: 0.1° Roll/Pitch, 0.5° Heading**
 - Up to 8 kHz IMU Output Data Rate
 - Dual onboard multi-band (L1/L2/E5) GNSS receivers
 - Dual MMCX antenna ports for GPS compassing
 - Size: 25.4 x 25.4 x 20.0 mm
-- Light weight: 14g
-- Low power consumption: <1500mW
+- Lightweight: 14 g
+- Low power consumption: <1500 mW
 - UART x3, RS232, RS485, CAN, and SPI interfaces
 - Integrated CAN and RS232 / RS485 transceivers
-- Voltage regulation for 4V - 20V input
+- Voltage regulation for 4 V to 20 V input
 
 ## Applications
 
@@ -51,27 +51,27 @@ The **RUG-3-IMX-5-Dual** includes two multi-frequency GNSS receivers with RTK pr
 
 ## Connecting Your Unit
 
-For the purposes of basic evaluation, the easiest interface available on the rugged is the included USB to Gecko connector cable, included in the evaluation kit. The cable provides power and communications with the installed module via USB virtual communications port.
+For basic evaluation, the easiest way to connect to the Rugged is with the USB to Gecko connector cable included in the evaluation kit. The cable provides power and communication with the installed module through a USB virtual COM port.
 
 ### GPS Antenna Ports
 
-If using GPS with the module, connect an appropriate antenna to MMCX port ***1*** (***GPS1***).  If the module is used for RTK compassing, connect a second antenna to MMCX port ***2***, (***GPS2***).  
+When using GPS, connect an appropriate antenna to MMCX port **1** (**GPS1**). For RTK compassing, connect a second antenna to MMCX port **2** (**GPS2**).
 
 ## Pinout
 
 !!! warning
-    The pin numbering of the Rugged main connector does not match that of the connector manufacturer.  Please refer to the drawings in the Dimensions and Pinouts page for the correct pin numbering.
+    The pin numbering of the Rugged main connector does not match the connector manufacturer's numbering. See the drawings on the Dimensions and Pinouts page for the correct pin numbering.
 
-The following table shows the Rugged-3 pinout.  Note that pin function can change based on changing  `DID_FLASH_CONFIG.platformConfig` (see [I/O Configuration](#io-configuration) below).
+The following table shows the Rugged-3 pinout. Pin functions depend on `DID_FLASH_CONFIG.platformConfig` (see [I/O Configuration](#io-configuration) below).
 
 | Rugged<br/>Pin | IMX<br/>Pin      | Name                                                | I/O           | Description                                                  |
 | -------------- | ---------------- | :-------------------------------------------------- | ------------- | ------------------------------------------------------------ |
 | 1              |                  | GND                                                 | PWR           | -                                                            |
 | 2              | G9               | nSPI_EN/STRB/DRDY                                   | I/O           | (Includes 3K ohm series resistor)<br />SPI Enable: Hold LOW during boot to enable SPI on G5-G8<br />G9-Strobe time sync input or output. <br />SPI data ready |
 | 3              |                  | VIN                                                 | PWR           | 4V-20V supply voltage input                                  |
-| 4              |                  | USB.D+                                              | I/O           | USB Data Positive Line                                       |
+| 4              |                  | USB.D+                                              | I/O           | USB data positive line                                       |
 | 5              |                  | PPS1                                                | O             | GNSS 1 PPS time synchronization output pulse (1Hz, 10% duty cycle) |
-| 6              |                  | USB.D-                                              | I/O           | USB Data Negative Line                                       |
+| 6              |                  | USB.D-                                              | I/O           | USB data negative line                                       |
 | 7              | G3<br/>G2<br/>G5 | Tx0<br/>485Tx1+<br/>SCLK                            | O<br/>O<br/>I | Serial 0 output (TTL or RS232)<br/>Serial 1 output+ (RS485/RS422)<br/>SPI clock |
 | 8              | G2<br/>G2<br/>G7 | Tx2<br/>485Tx1-<br/>Tx1, MISO                       | O<br/>O<br/>O | Serial 2 output (TTL)<br/>Serial 1 output- (RS485/RS422)<br/>Serial 1 output (TTL or RS232), SPI MISO |
 | 9              | G4<br/>G1<br/>G8 | Rx0<br/>485Rx1-<br/>CS, G8_STROBE                   | I<br/>I<br/>I | Serial 0 input (TTL or RS232)<br/>Serial 1 input- (RS485/RS422)<br/>SPI chip select, G8-Strobe time sync input |
@@ -85,7 +85,7 @@ The following table shows the Rugged-3 pinout.  Note that pin function can chang
 
 ## I/O Configuration
 
-The Rugged 3 "MAIN" connector pinout can be configured for USB, TTL, RS232, RS485, and CAN by setting the  `DID_FLASH_CONFIG.platformConfig`.
+The Rugged 3 MAIN connector pinout can be configured for USB, TTL, RS232, RS485, and CAN by setting `DID_FLASH_CONFIG.platformConfig`.
 
 | RUG-3 Pin<br/>IMX Pin | 7,9<br/>G3,G4<br/>(G5,G8) | 8,10<br/>G1,G2          | 11,12<br/>G1,G2 | GPS1 | GPS2 |
 | --------------------- | ------------------------- | ----------------------- | --------------- | ---- | ---- |
@@ -104,7 +104,7 @@ The Rugged 3 "MAIN" connector pinout can be configured for USB, TTL, RS232, RS48
 
 ## Hardware Versions
 
-The following outlines differences in the RUG-3 hardware versions.
+The following lists the differences between RUG-3 hardware versions.
 
 **RUG-3.1**
 
@@ -112,7 +112,7 @@ Use platform config RUG-3 with this hardware version.
 
 - GPS1 PPS line connected to IMX G15 (pin 20).
 
-- RS485 Tx pins polarity swapped between pins 7,8 (from RUG-2)
+- RS485 Tx pin polarity swapped between pins 7 and 8 (relative to RUG-2).
 
 **RUG-2.1** (RUG-3.0)
 
@@ -120,7 +120,7 @@ Use platform config RUG-2.1 with this hardware version.
 
 - GPS1 PPS line connected to IMX G9 (pin 10).
 - MAIN pin 5 is connected to IMX G15 (pin 20).
-- MAIN pin 5 is not connected to GPS1 PPS. 
+- MAIN pin 5 is not connected to GPS1 PPS.
 
 ## Related Parts
 
@@ -136,4 +136,4 @@ See the [Multi-Band GNSS page](../imx/gnss-aiding/imx_gnss_gpx.md#multi-band-gns
 
 ## Using with Inertial Sense Software
 
-Please return to the [getting started](../../getting-started/Overview.md) page to get started programming, updating firmware, viewing data, and logging. 
+Return to the [Getting Started](../../getting-started/Overview.md) page for programming, firmware updates, viewing data, and logging. 
