@@ -39,11 +39,7 @@
 Includes: RUG-4-GPX, RUG-4-X20, RUG-4-G5P3, RUG-4-G5P8
 [Download PDF](https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G2_Dimensions_RUG-4-IMX-6-Dual.pdf)
 
-<<<<<<< HEAD
-<object data="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G2_Dimensions_RUG-4-IMX-6-Dual.pdf" type="application/pdf" width="700px" height="1150px" >
-=======
 <object data="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G2_Dimensions_RUG-4-IMX-6-Dual.pdf" type="application/pdf" width="700px" height="585px" >
->>>>>>> origin/main
     <embed src="https://docs.inertialsense.com/dimensions/IS-RUG-4.0-G2_Dimensions_RUG-4-IMX-6-Dual.pdf" type="application/pdf" />
 </object>
 
