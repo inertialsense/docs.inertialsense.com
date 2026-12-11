@@ -4,9 +4,9 @@
 <svg
    version="1.1"
    id="svg1"
-   width="474.33102"
-   height="592.66095"
-   viewBox="10 -15 499.53381 624.151"
+   width="854.15"
+   height="668.627"
+   viewBox="-190 -55 899.534 704.151"
    sodipodi:docname="imx5_pinout.svg"
    inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
@@ -4013,5 +4013,43 @@
        d="m 0,0 v 0.01 c 3.53,1.93 5.72,5.64 5.72,9.67 0,4.03 -2.19,7.74 -5.72,9.67"
        style="fill:none;stroke:#5a5a5a;stroke-width:0.941;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;stroke-dasharray:none;stroke-opacity:1"
        transform="translate(173.73,734.23999)" />
+  </g>
+  <g id="pin_names" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;fill:#5a5a5a">
+    <text x="15.62" y="30.87" text-anchor="end" dominant-baseline="central">USB_P</text>
+    <text x="504.36" y="30.87" text-anchor="start" dominant-baseline="central">VCC</text>
+    <text x="15.62" y="79.05" text-anchor="end" dominant-baseline="central">USB_N</text>
+    <text x="504.36" y="79.05" text-anchor="start" dominant-baseline="central">GND</text>
+    <text x="15.62" y="127.23" text-anchor="end" dominant-baseline="central">VBKUP</text>
+    <text x="504.36" y="127.23" text-anchor="start" dominant-baseline="central">G15/PPS1</text>
+    <text x="15.62" y="175.41" text-anchor="end" dominant-baseline="central">G1/Rx2/RxCAN/SCL</text>
+    <text x="504.36" y="175.41" text-anchor="start" dominant-baseline="central">G3/Tx0</text>
+    <text x="15.62" y="223.6" text-anchor="end" dominant-baseline="central">G2/Tx2/TxCAN/SDA/STRB</text>
+    <text x="504.36" y="223.6" text-anchor="start" dominant-baseline="central">G4/Rx0</text>
+    <text x="15.62" y="271.78" text-anchor="end" dominant-baseline="central">G6/Rx1/MOSI</text>
+    <text x="504.36" y="271.78" text-anchor="start" dominant-baseline="central">G10/BOOT</text>
+    <text x="15.62" y="319.96" text-anchor="end" dominant-baseline="central">G7/Tx1/MISO</text>
+    <text x="504.36" y="319.96" text-anchor="start" dominant-baseline="central">G11/SWDIO</text>
+    <text x="15.62" y="368.14" text-anchor="end" dominant-baseline="central">G8/CS/STRB</text>
+    <text x="504.36" y="368.14" text-anchor="start" dominant-baseline="central">G12/XSCL/SWO</text>
+    <text x="15.62" y="416.32" text-anchor="end" dominant-baseline="central">G5/SCLK/STRB</text>
+    <text x="504.36" y="416.32" text-anchor="start" dominant-baseline="central">G13/XSDA/PPS2/DRDY</text>
+    <text x="15.62" y="464.51" text-anchor="end" dominant-baseline="central">G9/nSPI_EN/STRB/DRDY</text>
+    <text x="504.36" y="464.51" text-anchor="start" dominant-baseline="central">G14/SWCLK</text>
+    <text x="15.62" y="512.69" text-anchor="end" dominant-baseline="central">GND</text>
+    <text x="504.36" y="512.69" text-anchor="start" dominant-baseline="central">nRESET</text>
+    <text x="163.95" y="-7.11" text-anchor="start" dominant-baseline="central" transform="rotate(-90 163.95 -7.11)">NC</text>
+    <text x="163.95" y="599.25" text-anchor="end" dominant-baseline="central" transform="rotate(-90 163.95 599.25)">NC</text>
+    <text x="211.97" y="-7.11" text-anchor="start" dominant-baseline="central" transform="rotate(-90 211.97 -7.11)">NC</text>
+    <text x="211.97" y="599.25" text-anchor="end" dominant-baseline="central" transform="rotate(-90 211.97 599.25)">NC</text>
+    <text x="259.99" y="-7.11" text-anchor="start" dominant-baseline="central" transform="rotate(-90 259.99 -7.11)">NC</text>
+    <text x="259.99" y="599.25" text-anchor="end" dominant-baseline="central" transform="rotate(-90 259.99 599.25)">NC</text>
+    <text x="308.02" y="-7.11" text-anchor="start" dominant-baseline="central" transform="rotate(-90 308.02 -7.11)">NC</text>
+    <text x="308.02" y="599.25" text-anchor="end" dominant-baseline="central" transform="rotate(-90 308.02 599.25)">NC</text>
+    <text x="356.04" y="-7.11" text-anchor="start" dominant-baseline="central" transform="rotate(-90 356.04 -7.11)">NC</text>
+    <text x="356.04" y="599.25" text-anchor="end" dominant-baseline="central" transform="rotate(-90 356.04 599.25)">NC</text>
+    <text x="212.99" y="263.38" text-anchor="middle" dominant-baseline="central">GND</text>
+    <text x="212.99" y="362.38" text-anchor="middle" dominant-baseline="central">GND</text>
+    <text x="307.45" y="263.38" text-anchor="middle" dominant-baseline="central">GND</text>
+    <text x="307.45" y="362.38" text-anchor="middle" dominant-baseline="central">GND</text>
   </g>
 </svg>

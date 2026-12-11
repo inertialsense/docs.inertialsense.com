@@ -4,9 +4,9 @@
 <svg
    version="1.1"
    id="svg1"
-   width="416"
+   width="850.447"
    height="1038"
-   viewBox="0 0 462.22222 1153.3337"
+   viewBox="-354.107 0 944.941 1153.33"
    sodipodi:docname="ig1_pinout.svg"
    inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
@@ -501,5 +501,76 @@
          x="628.79584"
          y="957.18744"
          id="tspan57">59</tspan></text>
+  </g>
+  <g id="pin_names" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;fill:#5a5a5a">
+    <text id="pin_name_0" x="14.3" y="119.3" text-anchor="end" dominant-baseline="central">GND</text>
+    <text id="pin_name_1" x="14.3" y="140.72" text-anchor="end" dominant-baseline="central">VIN</text>
+    <text id="pin_name_2" x="14.3" y="162.14" text-anchor="end" dominant-baseline="central">+3.3V</text>
+    <text id="pin_name_3" x="14.3" y="183.56" text-anchor="end" dominant-baseline="central">Reserved</text>
+    <text id="pin_name_4" x="14.3" y="204.98" text-anchor="end" dominant-baseline="central">G1/Rx2/RxCAN/SCL</text>
+    <text id="pin_name_5" x="14.3" y="226.4" text-anchor="end" dominant-baseline="central">G2/Tx2/TxCAN/SDA/STROBE</text>
+    <text id="pin_name_6" x="14.3" y="247.82" text-anchor="end" dominant-baseline="central">G3/Tx0</text>
+    <text id="pin_name_7" x="14.3" y="269.24" text-anchor="end" dominant-baseline="central">G4/Rx0</text>
+    <text id="pin_name_8" x="14.3" y="290.66" text-anchor="end" dominant-baseline="central">G5/SCLK/STROBE</text>
+    <text id="pin_name_9" x="14.3" y="312.08" text-anchor="end" dominant-baseline="central">G6/Rx1/MOSI</text>
+    <text id="pin_name_10" x="14.3" y="333.5" text-anchor="end" dominant-baseline="central">G7/Tx1/MISO</text>
+    <text id="pin_name_11" x="14.3" y="354.92" text-anchor="end" dominant-baseline="central">G8/CS/STROBE</text>
+    <text id="pin_name_12" x="14.3" y="376.34" text-anchor="end" dominant-baseline="central">G9/nSPI_EN/STROBE/STROBE_OUT/SPI_DRDY</text>
+    <text id="pin_name_13" x="14.3" y="397.76" text-anchor="end" dominant-baseline="central">GPS_TIMEPULSE</text>
+    <text id="pin_name_14" x="14.3" y="462.8" text-anchor="end" dominant-baseline="central">GPS1_RX2</text>
+    <text id="pin_name_15" x="14.3" y="484.21" text-anchor="end" dominant-baseline="central">GPS1_TX2</text>
+    <text id="pin_name_16" x="14.3" y="505.62" text-anchor="end" dominant-baseline="central">GPS2_RX2</text>
+    <text id="pin_name_17" x="14.3" y="527.03" text-anchor="end" dominant-baseline="central">GPS2_TX2</text>
+    <text id="pin_name_18" x="14.3" y="548.44" text-anchor="end" dominant-baseline="central">+3.3V</text>
+    <text id="pin_name_19" x="14.3" y="569.85" text-anchor="end" dominant-baseline="central">GPS2_TIMEPULSE</text>
+    <text id="pin_name_20" x="14.3" y="591.26" text-anchor="end" dominant-baseline="central">NC</text>
+    <text id="pin_name_21" x="14.3" y="612.67" text-anchor="end" dominant-baseline="central">NC</text>
+    <text id="pin_name_22" x="14.3" y="634.08" text-anchor="end" dominant-baseline="central">NC</text>
+    <text id="pin_name_23" x="14.3" y="655.49" text-anchor="end" dominant-baseline="central">NC</text>
+    <text id="pin_name_24" x="14.3" y="676.9" text-anchor="end" dominant-baseline="central">NC</text>
+    <text id="pin_name_25" x="14.3" y="849.3" text-anchor="end" dominant-baseline="central">GND</text>
+    <text id="pin_name_26" x="14.3" y="870.71" text-anchor="end" dominant-baseline="central">GND</text>
+    <text id="pin_name_27" x="14.3" y="892.12" text-anchor="end" dominant-baseline="central">GND</text>
+    <text id="pin_name_28" x="14.3" y="913.53" text-anchor="end" dominant-baseline="central">GND</text>
+    <text id="pin_name_29" x="14.3" y="934.94" text-anchor="end" dominant-baseline="central">GND</text>
+    <text id="pin_name_30" x="14.3" y="956.35" text-anchor="end" dominant-baseline="central">GND</text>
+    <text id="pin_name_31" x="14.3" y="977.76" text-anchor="end" dominant-baseline="central">GND</text>
+    <text id="pin_name_32" x="14.3" y="999.17" text-anchor="end" dominant-baseline="central">GND</text>
+    <text id="pin_name_33" x="14.3" y="1020.58" text-anchor="end" dominant-baseline="central">GND</text>
+    <text id="pin_name_34" x="14.3" y="1041.99" text-anchor="end" dominant-baseline="central">GND</text>
+    <text id="pin_name_35" x="14.3" y="1063.4" text-anchor="end" dominant-baseline="central">GND</text>
+    <text id="pin_name_36" x="444.6" y="397.4" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_37" x="444.6" y="375.98" text-anchor="start" dominant-baseline="central">VBAT</text>
+    <text id="pin_name_38" x="444.6" y="354.56" text-anchor="start" dominant-baseline="central">G10/BOOT_MODE</text>
+    <text id="pin_name_39" x="444.6" y="333.14" text-anchor="start" dominant-baseline="central">G11</text>
+    <text id="pin_name_40" x="444.6" y="311.72" text-anchor="start" dominant-baseline="central">G12</text>
+    <text id="pin_name_41" x="444.6" y="290.3" text-anchor="start" dominant-baseline="central">G13/DRDY</text>
+    <text id="pin_name_42" x="444.6" y="268.88" text-anchor="start" dominant-baseline="central">G14/SWCLK</text>
+    <text id="pin_name_43" x="444.6" y="247.46" text-anchor="start" dominant-baseline="central">nRESET</text>
+    <text id="pin_name_44" x="444.6" y="226.04" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_45" x="444.6" y="204.62" text-anchor="start" dominant-baseline="central">USB_N</text>
+    <text id="pin_name_46" x="444.6" y="183.2" text-anchor="start" dominant-baseline="central">USB_P</text>
+    <text id="pin_name_47" x="444.6" y="676.3" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_48" x="444.6" y="654.89" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_49" x="444.6" y="633.48" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_50" x="444.6" y="612.07" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_51" x="444.6" y="590.66" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_52" x="444.6" y="569.25" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_53" x="444.6" y="547.84" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_54" x="444.6" y="526.43" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_55" x="444.6" y="505.02" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_56" x="444.6" y="483.61" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_57" x="444.6" y="462.2" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_58" x="444.6" y="1063.4" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_59" x="444.6" y="1041.99" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_60" x="444.6" y="1020.58" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_61" x="444.6" y="999.17" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_62" x="444.6" y="977.76" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_63" x="444.6" y="956.35" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_64" x="444.6" y="934.94" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_65" x="444.6" y="913.53" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_66" x="444.6" y="892.12" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_67" x="444.6" y="870.71" text-anchor="start" dominant-baseline="central">GND</text>
+    <text id="pin_name_68" x="444.6" y="849.3" text-anchor="start" dominant-baseline="central">GND</text>
   </g>
 </svg>

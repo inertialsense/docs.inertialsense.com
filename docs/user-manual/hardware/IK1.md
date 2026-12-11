@@ -31,7 +31,8 @@ The IK-1 module pinout is as follows:
 
 | IK1                                     | IMX | GPX | Name                                          | Type | Description                                                  |
 | --------------------------------------------- | ---- | ---- | ------------------------------------------------------------ | ------------------------------------------------------------ | --------------------------------------------- |
-| 1-3,16,26 | 11,21 | 11,13,15,31 | GND | Power | Supply ground |
+| 1 | - | - | VIN | Power | 4 V to 20 V supply voltage input.<br />**Note:** On IK-1.0 and IK-1.1, pin 1 is GND and VIN is on pin 33. |
+| 2,3,16,26 | 11,21 | 11,13,15,31 | GND | Power | Supply ground |
 | 4 | - | 20 | G20/LNA-EN | I/O | GPIO20, GPX LNA enable |
 | 5 | - | 21 | GNSS2_PPS | O | GNSS2 PPS time synchronization output pulse (1Hz, 10% duty cycle) |
 | 6 | 1   | 1    | USB_P                                         | I/O  | USB full-speed Positive Line. USB will be supported in future firmware updates.           |
@@ -59,7 +60,7 @@ The IK-1 module pinout is as follows:
 | 30 | - | 40 | VAUX | Power | Input supplies for the USB and VCC_RF (GNSS antenna supply).  Connect to +3.3V (3.0V to 3.6V) to supply USB and VCC_RF.  Can be left floating if USB or VCC_RF are not needed.  |
 | 31 | - | 41 | G18/QDEC1.A | I/O | GPIO18 |
 | 32 | - | 42 | G19/QDEC1.B | I/O | GPIO19 |
-| 33 | - | - | VIN | Power | 4V-20V supply voltage input |
+| 33 | - | - | VIN | Power | IK-1.0 and IK-1.1 only: 4 V to 20 V supply voltage input. IK-1.2 and later do not have pin 33; VIN is on pin 1. |
 | U.FL1 | - | 12  | GNSS1_RF                            | I    | GNSS1 antenna RF input. Use an active antenna or LNA with a gain of 15-25dB. Place the LNA as close to the antenna as possible. Filtered 3.3V from VCC is injected onto the pad to power active antennas (power injection can be disabled in software).  Connect to ground with 5V-14V TVS diode for ESD and surge protection (e.g. Littlefuse PESD0402-140). |
 | U.FL2 | - | 14 | GNSS2_RF                           | I    | GNSS2 antenna RF input. Same requirements as GNSS1_RF |
 
