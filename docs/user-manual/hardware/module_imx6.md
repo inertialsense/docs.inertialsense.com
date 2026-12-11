@@ -10,7 +10,7 @@
 
 <center>
 
-![IMX-6 module pinout](images/imx6_pinout.png)
+![IMX-6 module pinout](images/imx6_pinout.svg)
 
 </center>
 

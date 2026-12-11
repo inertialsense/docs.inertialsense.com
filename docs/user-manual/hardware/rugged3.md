@@ -60,9 +60,17 @@ When using GPS, connect an appropriate antenna to MMCX port **1** (**GPS1**). Fo
 ## Pinout
 
 !!! warning
-    The pin numbering of the Rugged main connector does not match the connector manufacturer's numbering. See the drawings on the Dimensions and Pinouts page for the correct pin numbering.
+    The pin numbering of the Rugged main connector does not match the connector manufacturer's numbering. See the pinout image below for the correct pin numbering.
 
 The following table shows the Rugged-3 pinout. Pin functions depend on `DID_FLASH_CONFIG.platformConfig` (see [I/O Configuration](#io-configuration) below).
+
+<center>
+
+![RUG-3 main connector pinout](images/rug4_pinout.svg)
+
+</center>
+
+<center>Main connector pinout, viewed facing the connector on the unit (not the cable)</center>
 
 | Rugged<br/>Pin | IMX<br/>Pin      | Name                                                | I/O           | Description                                                  |
 | -------------- | ---------------- | :-------------------------------------------------- | ------------- | ------------------------------------------------------------ |
