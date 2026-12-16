@@ -38,7 +38,7 @@ The GPX-1 module footprint and pinout similar that of the IMX-5 such that the co
 | 16 | VCC_RF | O | Supply output for GNSS active antenna.  Connect VCC_RF through 33-120nH inductor (e.g. Murata LQW15ANR12J00D, 110mA max) to GNSS1_RF and GNSS2_RF to inject DC supply for active antenna(s).  VCC_RF is supplied from VAUX through an onboard 1A load switch and 10 ohm resistor.  Disable by setting  `GPX_SYS_CFG_BITS_DISABLE_VCC_RF` (0x00000001) in `DID_GPX_FLASH_CFG.sysCfgBits`. |
 | 17-19 | Not Connected | - | Not connected internally.  Connect to ground (GND). |
 | 20 | G20/LNA-EN | I/O | GPIO20 |
-| 21 | GNSS2_PPS | O | GNSS2 PPS time synchronization output pulse (1Hz, 10% duty cycle) |
+| 21 | GNSS2_PPS | O | GNSS2 PPS time synchronization output pulse (1Hz, 10% duty cycle). Can be disabled with `GPX_SYS_CFG_BITS_DISABLE_PPS_OUTPUT` (see [GPX Configuration](../gpx/configuration.md)). |
 | 22   | nRESET                                        | I    | System reset on logic low. May be left unconnected if not used. |
 | 23   | G14/SWCLK                                     | I/O  | GPIO14                                       |
 | 24   | G13/DRDY/XSDA                                 | I/O  | GPIO13<br /> SPI Data Ready<br /> Alt I2C SDA                                           |
@@ -47,7 +47,7 @@ The GPX-1 module footprint and pinout similar that of the IMX-5 such that the co
 | 27   | G10/BOOT                                      | I/O  | Leave unconnected. BOOT mode used in manufacturing. !!! WARNING !!! Asserting a logic high (+3.3V) will cause the IMX to reboot into ROM bootloader (DFU) mode. |
 | 28   | G4/Rx0                                        | I/O  | GPIO4<br /> Serial 0 input (TTL)                                  |
 | 29   | G3/Tx0                                        | I/O  | GPIO3<br /> Serial 0 output (TTL)                                 |
-| 30   | GNSS1_PPS                                 | O    | GNSS1 PPS time synchronization output pulse (1Hz, 10% duty cycle) |
+| 30   | GNSS1_PPS                                 | O    | GNSS1 PPS time synchronization output pulse (1Hz, 10% duty cycle). Can be disabled with `GPX_SYS_CFG_BITS_DISABLE_PPS_OUTPUT` (see [GPX Configuration](../gpx/configuration.md)). |
 | 32   | VCC                                           | Power | 1.8V to 3.3V supply input.                                       |
 | 38 | G16/QDEC0.A | I/O | GPIO16 |
 | 39 | G17/QDEC0.B | I/O | GPIO17 |
