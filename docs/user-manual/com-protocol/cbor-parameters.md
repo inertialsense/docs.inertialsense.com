@@ -179,6 +179,7 @@ Key `0x0109` (265). Served by IMX-5, IMX-6, GPX-1; read, write; stored in flash.
 | `2` | `timeSync` | map | | | Synchronisation to GPS time. |
 | `2.0` | `timeSync.periodMs` | uint32 | `1000` | IMX-5, IMX-6, GPX-1 | (ms) Time between GPS time synchronisation pulses. Takes effect after a reset. |
 | `2.1` | `timeSync.userDelayS` | float32 | `0` | IMX-5, IMX-6, GPX-1 | (s) Delay added to GPS time, for example to account for antenna cable delay. |
+| `2.2` | `timeSync.ppsOutputEnabled` | bool | `true` | GPX-1 | The GNSS1 and GNSS2 PPS (timepulse) outputs are enabled. When disabled, each PPS pin stays at its idle level and GNSS solutions and serial output are unchanged. A change reinitializes the receivers. |
 | `3` | `externalAiding` | map | | | External aiding observations the device outputs. |
 | `3.0` | `externalAiding.fixedLatency` | bool | `false` | GPX-1 | Timestamp external aiding position and velocity with a fixed latency instead of GNSS time of week, for a consumer that has no GNSS time. |
 | `4` | `Receivers` | map | | | Settings common to every receiver. A receiver's own value, in Receiver, overrides them. |
