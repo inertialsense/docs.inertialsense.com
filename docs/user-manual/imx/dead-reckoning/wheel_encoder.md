@@ -18,7 +18,7 @@ Wheel encoder data reaches the IMX in one of two ways:
 | IMX-5 | G5 and G8 pins (`IO_CONFIG_G5G8_QDEC_INPUT` in `DID_FLASH_CONFIG.ioConfig`): G5 is QDEC1-B and G8 is QDEC1-A | One encoder channel pair. |
 | IMX-6 | QDEC0.A, QDEC0.B (pins 28, 29) and QDEC1.A, QDEC1.B (pins 31, 32) | Internal pull-up/pull-down; may be left floating if not used. |
 
-Set `WHEEL_CFG_BITS_ENCODER_SOURCE` (0x00000400) in `DID_FLASH_CONFIG.wheelConfig.bits` to 0 when the encoder hardware is on the IMX module, or to 1 when it is on the EVB-2. For the EVB-2, set `encoderTickToWheelRad` in the EVB configuration to `2*pi / N` rad/tick, where `N` is the number of counted encoder ticks per wheel revolution, including gearing and quadrature counting. User needs to determine compatibility with EVB-2 version.
+Set `WHEEL_CFG_BITS_ENCODER_SOURCE` (0x00000400) in `DID_FLASH_CONFIG.wheelConfig.bits` to 0 when the encoder hardware is on the IMX module, or to 1 when it is on the EVB-2. For the EVB-2, set `encoderTickToWheelRad` in the EVB configuration to `2*pi / N` rad/tick, where `N` is the number of counted encoder ticks per wheel revolution, including gearing and quadrature counting. Check compatibility with your EVB-2 version.
 
 ## Configuration
 
@@ -31,7 +31,7 @@ The `wheelConfig.bits` field (`DID_FLASH_CONFIG.wheelConfig.bits`) uses the foll
 | Bit | Value | Description |
 | --- | ----- | ----------- |
 | `WHEEL_CFG_BITS_ENABLE_ENCODER` | 0x00000002 | Enable wheel encoder fusion with GNSS-INS. |
-| `WHEEL_CFG_BITS_ENABLE_CONTROL` | 0x00000004 | Enable wheel-based velocity control. [TO CONFIRM description and use.] |
+| `WHEEL_CFG_BITS_ENABLE_CONTROL` | 0x00000004 | Enable wheel-based velocity control. |
 | `WHEEL_CFG_BITS_DIRECTION_REVERSE_LEFT` | 0x00000100 | Reverse the direction of the left wheel (`omega_l`). |
 | `WHEEL_CFG_BITS_DIRECTION_REVERSE_RIGHT` | 0x00000200 | Reverse the direction of the right wheel (`omega_r`). |
 | `WHEEL_CFG_BITS_ENCODER_SOURCE` | 0x00000400 | Encoder hardware source: 0 = IMX module, 1 = EVB. |
@@ -65,7 +65,7 @@ Learning estimates the transform between the IMU and the wheel frame. See [Learn
 ## Verifying That Wheel Aiding Is Working
 
 - `INS_STATUS_WHEEL_AIDING_VEL` (0x00000008) in `DID_INS_1.insStatus` is set when velocity is aided by the wheel sensor.
-- With wheel aiding and `deadReckoningTimeout` (default 30 s), the INS stays in NAV mode without GNSS while wheel aiding is available. After that time without position, velocity or wheel aiding, it drops to AHRS. A value of 0 means it never times out.
+- With wheel aiding, the INS stays in NAV mode without GNSS while wheel aiding is available. After `deadReckoningTimeout` (default 30 s) without position, velocity, or wheel aiding, it drops to AHRS mode. A value of 0 disables the timeout.
 - Drive straight and compare INS velocity with the wheel speed (the average of the left and right wheel angular rates times the wheel radius).
 
 ## Disabling Wheel Encoder Fusion

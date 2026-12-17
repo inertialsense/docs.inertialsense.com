@@ -1,7 +1,8 @@
 # CLTool
 
 ## Overview
-The Inertial Sense CLTool is a command line utility that can be used to read and display data, update firmware, and log data from Inertial Sense products. Additionally, CLTool serves as example source code that demonstrates integration of the Inertial Sense SDK into your own source code. The CLTool can be compiled in Linux, Mac, Windows and embedded platforms.
+
+The Inertial Sense CLTool is a command-line utility that reads and displays data, updates firmware, and logs data from Inertial Sense products. The CLTool is also example source code that shows how to integrate the Inertial Sense SDK into your own software. It can be compiled for Linux, macOS, Windows, and embedded platforms.
 
 ## Help Menu
 
@@ -56,7 +57,7 @@ OPTIONS (General)
                     IS_RELAY_CLIENT_NAME, IS_RELAY_CLIENT_PURPOSE, IS_RELAY_CLIENT_PRIORITY and IS_RELAY_CLIENT_LINK.
     -lm             Listen mode for ISB. Does not send the stop-broadcast command on start, so the device's current output
                     is left unchanged. Disables device validation (-vd). Requests such as -did and -edit are still sent.
-    -magRecal[n]    Recalibrate magnetometers: 0=multi-axis, 1=single-axis
+    -magRecal[n]    Recalibrate magnetometers (n is sent as DID_MAG_CAL.state): 1=multi-axis (holds until the sphere fit reaches 70%), 2=single-axis, 3=multi-axis extended (holds until the sphere fit reaches 85%), 4=multi-axis manual (holds until released with 102), 5=multi-axis classic (the documented procedure: no sphere-fit hold)
     -nmea=[s]       Send stop-broadcast command `$STPC`, then NMEA message s with added checksum footer. Display rx NMEA. (`-nmea=ASCE,0,GxGGA,1`) With s empty (`-nmea=`), only sends `$STPC`.
     -nmea           Listen mode for NMEA. Displays rx NMEA and sends nothing to the device.
                     Only rx NMEA with a valid checksum is displayed, timestamped. Works with any -c port type. Runs until 'q' or -dur.
@@ -183,91 +184,95 @@ OPTIONS (RTK Rover / Base)
 
 ## Compile & Run (Linux/Mac)
 
-1. You must have cmake installed on your machine. To do this, download the cmake application at https://cmake.org/download/. Then, using the command line, you will need to install cmake with either of the following commands depending on your platform:
+1. Install CMake. On macOS, download CMake from <https://cmake.org/download/> and install the command-line tools:
     ```bash
-    Mac:
-    sudo "/Applications/CMake.app/Contents.bin/cmake-gui" --install
-    
-    Linux:
+    sudo "/Applications/CMake.app/Contents/bin/cmake-gui" --install
+    ```
+    On Linux:
+    ```bash
     sudo apt-get install cmake
     ```
-2. Create build directory
+2. Create the build directory:
    ```bash
    cd cltool
    mkdir build
    ```
 
-3. Run cmake from within build directory
+3. Run CMake from the build directory:
    ```bash
    cd build
    cmake ..
    ```
 
-4. Compile using make
+4. Compile using make:
    ```bash
    make
    ```
 
-5. If necessary, add current user to the "dialout" group in order to read and write to the USB serial communication ports:
+5. If necessary, add the current user to the `dialout` and `plugdev` groups to read and write the USB serial ports, then reboot the computer:
    ```bash
    sudo usermod -a -G dialout $USER
    sudo usermod -a -G plugdev $USER
-   (reboot computer)
    ```
 
-6. Run executable from the build directory
-   ``` bash
+6. Run the executable from the build directory:
+   ```bash
    ./cltool
    ```
 
 ## Compile & Run (Windows CMake CL)
-1. Install CMake for Windows
 
-2. Create build directory
+1. Install CMake for Windows.
+
+2. Create the build directory:
     ```bash
     cd cltool
     mkdir build
     ```
 
-3. Run cmake from within build directory
+3. Run CMake from the build directory:
    ```bash
    cd build
    cmake ..
    ```
 
-4. Compile
+4. Compile:
    ```bash
    cmake --build .
    ```
-5. Run executable
-   ``` bash
-   cd Release (or Debug depending on CMake configuration you selected)
+
+5. Run the executable from the `Release` (or `Debug`) folder, depending on the CMake configuration:
+   ```bash
+   cd Release
    cltool.exe
    ```
+
 ## Compile & Run (Windows CMake Visual Studio)
-Windows Visual Studio supports CMake projects. Follow the instructions provided by Microsoft:
-https://learn.microsoft.com/en-us/cpp/build/cmake-projects-in-visual-studio?view=msvc-170
+
+Visual Studio supports CMake projects. Follow Microsoft's instructions: <https://learn.microsoft.com/en-us/cpp/build/cmake-projects-in-visual-studio>
 
 ## Updating Firmware with CLTool
-### Updating using Firmware Package
 
-Updating firmware using a firmware package file provides a simple method to update multiple devices in one process.  This include the ability to update an IMX-GPX module pair in one step.  The cltool only needs know the file path of the firmware package file and the serial port of the device to be updated.  The file extension for a firmware package is `.fpkg`.
+### Updating Using a Firmware Package
 
-**NOTE:** Updating the IMX firmware using a firmware package currently not supported and will become available in a future update.
+A firmware package file updates multiple devices in one process, including an IMX-GPX module pair. The CLTool needs only the path of the firmware package file and the serial port of the device to update. The file extension of a firmware package is `.fpkg`.
+
+!!! note
+    Updating IMX-5 firmware using a firmware package is not yet supported.
 
 ```bash
 cltool -c DEVICE_PORT -ufpkg FILEPATH
 ```
 
-The following is a specific example of using a firmware package file:
+For example:
 
 ```bash
 cltool -c /dev/ttyACM0 -ufpkg IS-firmware_2.0.3_2024-03-18_213925.fpkg
 ```
 
-### Updating using Single Firmware File (Legacy Mode)
+### Updating Using a Single Firmware File (Legacy Mode)
 
-The CLTool can be used to update device firmware with the following options.  This is the legacy firmware update methods that works only with the IMX-5 and earlier products (IMX-3, EVB-2, etc.).
+The following options update device firmware using the legacy method, which works only with the IMX-5 and earlier products (IMX-3, EVB-2, etc.).
 
 ```bash
 cltool -c DEVICE_PORT -uf [FW_FILEPATH] -ub [BL_FILEPATH] -uv
@@ -275,18 +280,19 @@ cltool -c DEVICE_PORT -uf [FW_FILEPATH] -ub [BL_FILEPATH] -uv
 
 | Options             | Description                                                  |
 | ------------------- | ------------------------------------------------------------ |
-| `-c DEVICE_PORT`    | Specifies the device serial or USB port (i.e. `/dev/ttyACM0`). |
+| `-c DEVICE_PORT`    | Specifies the device serial or USB port (e.g., `/dev/ttyACM0`). |
 | `-uf [FW_FILEPATH]` | Specifies the application firmware file path.                |
-| `-ub [BL_FILEPATH]` | (Optional) Specified the bootloader firmware file.  The bootloader is only updated if the version of the file provided is newer than the bootloader version currently on the device. |
+| `-ub [BL_FILEPATH]` | (Optional) Specifies the bootloader firmware file. The bootloader is updated only if the file version is newer than the bootloader on the device. |
 | `-uv`               | (Optional) Show verification progress for uINS-3/EVB-2 bootloader updates. Application firmware is not verified. |
 
-The following is a specific example:
+For example:
 
 ```bash
-cltool -c /dev/ttyS2 -uf fw/IS_IMX-5.hex -ub fw/IS_bootloader-STM32L4.hex -uv	
+cltool -c /dev/ttyS2 -uf fw/IS_IMX-5.hex -ub fw/IS_bootloader-STM32L4.hex -uv
 ```
 
-Note: The firmware can only be updated at the following baud rates: 3000000, 921600, 460800, 230400, 115200
+!!! note
+    The firmware can only be updated at the following baud rates: 3000000, 921600, 460800, 230400, 115200.
 
 ## CBOR Messaging
 
@@ -362,44 +368,44 @@ Some GPX settings are set by the IMX's own flash configuration: `startupGnssDtMs
 
 ## Logging with CLTool
 
-The CLTool can be used to log data to file with the following options: 
+The CLTool logs data to file with the following options:
 
-```	bash
+```bash
 cltool -c DEVICE_PORT -lon -lt=LOG_TYPE -lp DIRECTORY
 ```
 
 | Options         | Description                                                  |
 | --------------- | ------------------------------------------------------------ |
 | `-lon`          | Enable logging.                                              |
-| `-lt=LOG_TYPE`  | (Optional) Specifies the [log file type](#log-type) to be written.  LOG_TYPE can be `raw` (default), `dat`, `csv`, `kml`, or `json`. |
-| `-lp DIRECTORY` | (Optional) Specifies the path where log files will be written.  When not specified, the default location is `./IS_logs`. |
+| `-lt=LOG_TYPE`  | (Optional) Specifies the [log file type](#log-type). LOG_TYPE can be `raw` (default), `dat`, `csv`, `kml`, or `json`. |
+| `-lp DIRECTORY` | (Optional) Specifies the folder where log files are written. The default is `./IS_logs`. |
 
 ### Log Type
 
 | Log Type | Description                                                  |
 | -------- | ------------------------------------------------------------ |
-| `raw`    | Binary file containing byte for byte data received over the serial ports.  All packets remain in their native form.  Used for logging InertialSense binary (ISB), NMEA, RTCM3, uBlox UBX binary and SPARTN, and any other packet formats.  Default file format.  ***Recommended for logging all data formats and post processing***. |
-| `dat`    | Binary file containing InertialSense binary (ISB) DID data sets in "chunk" groups containing data in serial order as they appear over the serial port.  ***Recommended for post processing.*** |
-| `csv`    | Comma-Separated Values - Plain text file that uses specific structuring to arrange tabular data. Its basic format involves separating each data field (or cell in a table) with a comma and each record (or row) is on a new line. This simple format allows for ease in data import and export between programs that handle tabular data, such as databases and spreadsheets. |
-| `kml`    | Keyhole Markup Language - Plain text file containing the device position track, for viewing in Google Earth and other mapping tools. Write only; cannot be replayed. |
-| `json`   | JSON - Plain text file per device containing a JSON array of data records from all data sets, one record per line. Parse each file as a single JSON array, not as JSON Lines. |
+| `raw`    | Binary file containing the data received over the serial ports, byte for byte. All packets remain in their native form. Used for logging Inertial Sense binary (ISB), NMEA, RTCM3, u-blox UBX binary, SPARTN, and any other packet format. Default file format. ***Recommended for logging all data formats and for post-processing.*** |
+| `dat`    | Binary file containing Inertial Sense binary (ISB) DID data sets in "chunk" groups, in the order they appear on the serial port. ***Recommended for post-processing.*** |
+| `csv`    | Comma-separated values: plain text file of tabular data, with fields separated by commas and each record on a new line. Easy to import into programs that handle tabular data, such as databases and spreadsheets. |
+| `kml`    | Keyhole Markup Language: plain text file containing the device position track, for viewing in Google Earth and other mapping tools. Write only; cannot be replayed. |
+| `json`   | JSON: one plain text file per device containing a JSON array of data records from all data sets, one record per line. Parse each file as a single JSON array, not as JSON Lines. |
 
-The following is an example of enabling the logger with type raw and specifying the output directory:
+The following example enables the logger with log type `raw` and sets the output folder:
+
 ```bash
 ./cltool -c /dev/ttyACM0 -lon -lt=raw -lp /media/usbdrive/data
 ```
 
 ## Command Line Options
 
-Navigate to the directory `cltool/build` in the SDK and run the CLTool with the help option, "`-h`"
+To display the command-line options, go to the `cltool/build` folder in the SDK and run the CLTool with the help option `-h`:
 
-``` bash
+```bash
 ./cltool -h
 ```
 
-to display the command line options
-
 ## Command Line Options in MS Visual Studio
-When using MS Visual Studio IDE, command line arguments can be supplied by right clicking the project in the solution explorer and then selecting **Configuration Properties -> Debugging -> Command Arguments** (see image below).
 
-![CMD_options in VS](images/2.7.png)
+In the Visual Studio IDE, supply command-line arguments by right-clicking the project in Solution Explorer and selecting **Configuration Properties > Debugging > Command Arguments**.
+
+![Command-line options in Visual Studio](images/2.7.png)

@@ -2,7 +2,7 @@
 
 <center>
 
-![uINS_rugged_thumb](../images/uINS_rugged_thumb.jpg)
+![Rugged unit](../images/uINS_rugged_thumb.jpg)
 
 </center>
 
@@ -22,16 +22,16 @@ If using GPS with the module, connect an appropriate antenna to MMCX port ***1**
 ## Pinout
 
 !!! warning
-    The pin numbering of the Rugged main connector does not match that of the connector manufacturer.  Please refer to the drawings in the Dimensions and Pinouts page for the correct pin numbering.
+    The pin numbering of the Rugged main connector does not match the connector manufacturer's numbering. See the drawings on the Dimensions and Pinouts page for the correct pin numbering.
 
 | Pin  | Name                                       | I/O  | Description                                                  |
 | ---- | :----------------------------------------- | ---- | ------------------------------------------------------------ |
 | 1    | GND                                        | -    | -                                                            |
 | 2    | VIN                                        | -    | 4V-20V supply voltage input<sup>1</sup>                      |
 | 3    | USB.VCC                                    | -    | 5V system supply input<sup>1</sup> from USB bus.  Using this pin will enable the FTDI USB.  Use the VIN pin instead to disable the FTDI USB. |
-| 4    | USB.D+                                     | I/O  | USB Data Positive Line                                       |
+| 4    | USB.D+                                     | I/O  | USB data positive line                                       |
 | 5    | GPS_PPS                                    | O    | GPS PPS time synchronization output pulse (1Hz, 10% duty cycle) |
-| 6    | USB.D-                                     | I/O  | USB Data Negative Line                                       |
+| 6    | USB.D-                                     | I/O  | USB data negative line                                       |
 | 7    | G3/Tx0/485Tx1-                             | I/O  | Serial 0 output (TTL or RS232)<sup>2</sup><br/>Serial 1 output- (RS485/RS422)<sup>3</sup> |
 | 8    | G7/Tx1/485Tx1+                             | I/O  | Serial 1 output (TTL or RS232)<sup>2</sup><br/>Serial 1 output+ (RS485/RS422)<sup>3</sup> |
 | 9    | G4/Rx0/485Rx1-                             | I/O  | Serial 0 input (TTL or RS232)<sup>2</sup><br/>Serial 1 input- (RS485/RS422)<sup>3</sup> |
@@ -124,4 +124,4 @@ System input voltage monitor surface mount resistors and capacitor (R2, R3, and 
 
 ## Using with Inertial Sense Software
 
-Please return to the [getting started](../../getting-started/Overview.md) page to get started programming, updating firmware, viewing data, and logging. 
+Return to the [Getting Started](../../getting-started/Overview.md) page for programming, firmware updates, viewing data, and logging. 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-The EvalTool (Evaluation Tool) is a desktop GUI application that allows you to explore and test functionality of the Inertial Sense products in real-time. It has scrolling plots, 3D model representation, table views of all data, data logger, and firmware updating interface for the IMX. The EvalTool can simultaneously interface with multiple Inertial Sense devices.
+The EvalTool (Evaluation Tool) is a desktop GUI application for exploring and testing the functionality of Inertial Sense products in real time. It has scrolling plots, a 3D model view, table views of all data, a data logger, and a firmware update interface. The EvalTool can simultaneously interface with multiple Inertial Sense devices.
 
 <center>
 <iframe width="800" height="450" src="https://www.youtube.com/embed/31Sv49VBa9Q" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -15,180 +15,175 @@ The EvalTool Windows desktop app installer (.exe) can be downloaded from the [In
 
 ## Getting Started
 
-![](images/evaltool_settings_ports_tab.png) 
+![EvalTool Serial Ports tab](images/evaltool_settings_ports_tab.png)
 
-With a device connected to your computer:
-
-1. Connect your INS to your computer using directions in the IS Hardware section of this guide corresponding to the correct model.
+1. Connect the INS to your computer as described in the hardware section of this manual for your model.
 1. Open the **Settings** > **Serial Ports** tab.
 1. Click the **Find All** button, or open the port to your device by checking the **Open** checkbox.
-1. The status box in the **Port** column will turn green and the **Link** status bar will turn green while data is being received from the device.
-1. You can specify the serial port baud rate using the **Baud Rate** dropdown menu when using a serial interface like RS232. 
+1. The status box in the **Port** column and the **Link** status bar turn green while data is received from the device.
+1. When using a serial interface such as RS-232, select the serial port baud rate in the **Baud Rate** drop-down menu.
 
-#### Data Logging Steps
+### Data Logging Steps
 
-In order to log data from your INS device, follow the steps listed below:
+To log data from your INS:
 
 1. Connect your device to the EvalTool and open the port.
 2. Go to the **Data Logs** tab.
 3. Enable the data that you would like collected in the **Data Streams** area:
-   1. Select one of the **RMC Preset** menu options.  This automatically enables standard messages commonly used for logging.  **PPD** (Post Processed Data) is the recommended default.
-   2. Enable any of the **DID** messages listed below by checking the **On** checkbox and setting the **Period Mult**.  
+   1. Select one of the **RMC Preset** menu options. This enables the standard messages commonly used for logging. **PPD** (post-process data) is the recommended default.
+   2. Enable any of the **DID** messages listed below by checking the **On** checkbox and setting the **Period Mult**.
 
-4. Configure and enable logging in the **Data Log** area: 
-   1. The **Open Folder** button opens the log directory in a file explorer window where logs are saved.  
-   2. The **Format** dropdown menu selects the output log file format (.raw .dat .csv .kml).
+4. Configure and enable logging in the **Data Log** area:
+   1. The **Open Folder** button opens the log folder in a file explorer window.
+   2. The **Format** drop-down menu selects the log file format (.raw, .dat, .csv, .kml).
    3. Press **Log** to start recording a new log.
 
-5. The data you are currently recording will be shown in the “Log Summary” sub-tab.
-6. When you are finished recording data, press “Disable”. Your data will be saved in the location shown in “Open Folder”.
+5. The data being recorded is shown in the **Log Summary** sub-tab.
+6. When you are finished, press **Disable**. The data is saved in the folder opened by **Open Folder**.
 
+## Info Bar
 
+The Info Bar is visible from every tab and shows basic connection information for the selected unit.
 
-## Info Bar 
+![EvalTool info bar](images/evaltool_info_bar.jpg)
 
-The Info Bar can be seen from any tab and shows basic connection information for the unit selected.
-
-![](images/evaltool_info_bar.jpg)
-
-1. Link Status - Shows Packets being Transmitted and Received. counts to 99 then resets to 0. 
-2. Error Message - Shows error messages for the selected unit.  The kinds of messages vary from data packets lost to system had a reset.
-3. RTK Base Messages - The number in this field will increment as your rover unit continues to receive RTK messages from your base station. Use this field as the main signifier that RTK messages are coming through.
-4. Currently selected unit - The unit with the serial number shown here will have its live data shown on each tab in EvalTool.
+1. **Link Status**: packets transmitted and received. Counts to 99, then resets to 0.
+2. **Error Message**: error messages for the selected unit, from lost data packets to system resets.
+3. **RTK Base Messages**: increments as the rover receives RTK messages from the base station. This is the main indicator that RTK messages are arriving.
+4. **Currently selected unit**: the serial number of the unit whose live data is shown on each EvalTool tab.
 
 ## Update Firmware
 
-![](images/evaltool_firmware_update.png)
+![EvalTool firmware update](images/evaltool_firmware_update.png)
 
 1. Go to the **Settings** > **Serial Port** tab.
-1. Open the Ports of the units you would like to update.  If the units don't open up, you may have to change the baud rate.
+1. Open the ports of the units to update. If a port does not open, you may need to change the baud rate.
 1. Click **Update Firmware**.
-1. Select the update type using the drop down menu:
+1. Select the update type in the drop-down menu:
 
    | Update Type    | Description                                                  |
    | -------------- | ------------------------------------------------------------ |
-   | FwPkg (.fpkg)  | Batch firmware update method for updating multiple devices in one process.  The .fpkg file contains multiple firmware files and instructions for sequencing firmware updates for all available devices.  **NOTE:** IMX-5 firmware update is not yet supported but will be in a future update. |
+   | FwPkg (.fpkg)  | Batch firmware update of multiple devices in one process. The .fpkg file contains multiple firmware files and instructions for sequencing the firmware updates of all available devices. **Note:** IMX-5 firmware update is not yet supported. |
    | GPX-1 (.bin)   | GPX-1 firmware update.                                       |
-   | IMX-5 (.hex) | (Legacy mode) IMX-5 firmware update that used the legacy InertialSense bootloader (ISB). |
-1. Select the firmware file by clicking on the ellipsis (three dots) button next to the file name and navigating to and opening the file.
-1. For the IMX-5 update type, you can optionally select the bootloader .bin file. The bootloader will only be updated if the selected file is newer than the bootloader on the connected unit.
+   | IMX-5 (.hex)   | (Legacy mode) IMX-5 firmware update using the legacy Inertial Sense bootloader (ISB). |
+
+1. Select the firmware file by clicking the ellipsis (three dots) button next to the file name and opening the file.
+1. For the IMX-5 update type, you can optionally select the bootloader .bin file. The bootloader is updated only if the selected file is newer than the bootloader on the connected unit.
 1. Click **Start**.
 1. Wait for the progress to reach 100% and click **Done**.
 
-*Note: The firmware can only be updated at the following baud rates: 3000000, 921600, 460800, 230400, 115200.
+!!! note
+    The firmware can only be updated at the following baud rates: 3000000, 921600, 460800, 230400, 115200.
 
 ## Tab Descriptions
 
 ### INS Tab
 
-![](images/evaltool_ins_tab.png)
+![EvalTool INS tab](images/evaltool_ins_tab.png)
 
-1. Attitude Plot and Table - shows the Roll, Pitch, and Yaw values of the selected unit. Hover the cursor over the radio buttons to see more descriptions. 
-1. Velocity Plot and Table - U,V,W velocities.
-1. LLA Plot and Table - Tabular values and plot of Latitude, Longitude, and Altitude.
-1. Simulation - Real-time, simulated image of the INS orientation.
-1. GPS Summary - Strength of GPS signal and accuracy.
-1. Mag Recal Button - Allows you to calibrate your units about either a single axis (for heavy, ground based vehicles) or multi-axes.
-1. BIT (Built-In Test) Button - Runs a system of checks on your unit.
-1. Link Messages - shows the performance information on connected units and displays error messages.
+1. **Attitude plot and table**: roll, pitch, and yaw of the selected unit. Hover the cursor over the radio buttons for more descriptions.
+1. **Velocity plot and table**: U, V, W velocities.
+1. **LLA plot and table**: latitude, longitude, and altitude.
+1. **Simulation**: real-time, simulated image of the INS orientation.
+1. **GPS summary**: GPS signal strength and accuracy.
+1. **Mag Recal button**: calibrates the magnetometer about a single axis (for heavy, ground-based vehicles) or multiple axes.
+1. **BIT (built-in test) button**: runs the built-in test on the unit.
+1. **Link messages**: performance information on connected units and error messages.
 
 ### Sensors Tab
 
-![](images/evaltool_sensor_tab.png) 
+![EvalTool Sensors tab](images/evaltool_sensor_tab.png)
 
-1. Gyros Plot and Table - Gyroscopic data on the selected unit. Includes standard deviation.
-1. Accelerometers Plot and Table - Accelerometer data on the selected unit. Includes standard deviation.
-1. Magnetometers Plot and Table - Magnetometer data on the selected unit. Includes standard deviation.
-1. Barometer Plot and Table - Barometric, temperature, and humidity data on the selected unit. Includes standard deviation.
+1. **Gyros plot and table**: gyro data of the selected unit, including standard deviation.
+1. **Accelerometers plot and table**: accelerometer data of the selected unit, including standard deviation.
+1. **Magnetometers plot and table**: magnetometer data of the selected unit, including standard deviation.
+1. **Barometer plot and table**: barometric pressure, temperature, and humidity of the selected unit, including standard deviation.
 
 ### GPS Tab
 
-![](images/evaltool_gps_tab.png)
+![EvalTool GPS tab](images/evaltool_gps_tab.png)
 
-1. GPS CNO Signal Strength - Bar graphs of each satellite being used in your solution and its strength in dBHz(CNO).
-1. Position Accuracy Plot and Table - RTK mode and status. Includes number of satellites used in the RTK solution (max and mean).
-1. Satellites Used Table - The GNSS ID for each satellite seen by your unit and the subsequent connection details.
+1. **GPS CNO signal strength**: bar graph of each satellite used in the solution and its signal strength (CNO) in dB-Hz.
+1. **Position accuracy plot and table**: RTK mode and status, including the number of satellites used in the RTK solution (max and mean).
+1. **Satellites used table**: the GNSS ID of each satellite seen by the unit, with its tracking details.
 
 ### Map Tab
 
-![](images/evaltool_map_tab.png)
+![EvalTool Map tab](images/evaltool_map_tab.png)
 
-1. Track Active - Tracks all units on window view.
-1. Zoom to Fit - Zooms your window view around each unit being used.
-1. Manual - Requires manual movement of the window view.
-1. Location of Units - GPS location of each of your units. Shows RTK, GPS ublox, and INS solution.
+1. **Track Active**: keeps all units in the view.
+1. **Zoom to Fit**: zooms the view to fit all units.
+1. **Manual**: the view is moved manually.
+1. **Location of units**: GPS location of each unit, showing the RTK, GPS (u-blox), and INS solutions.
 
-### Data Sets Tab 
+### Data Sets Tab
 
-![](images/evaltool_datasets_tab.png)
+![EvalTool Data Sets tab](images/evaltool_datasets_tab.png)
 
-1. List of DIDs (Data IDentifiers) - The data identifiers that you might need to view for measurements. See the User Manual (Binary Protocol Data Sets) for a detailed description of frequently used DIDs.
-1. List of Variables within DIDs - shows what is recorded in each DID in real-time.
+1. **List of DIDs (data identifiers)**: the data sets available for viewing. See [Data Set (DID) Descriptions](../com-protocol/DID-descriptions.md) for descriptions of the DIDs.
+1. **List of variables in the DID**: the fields of the selected DID, updated in real time.
 
 ### Data Logs
 
-![](images/evaltool_datalogs_tab.png)
+![EvalTool Data Logs tab](images/evaltool_datalogs_tab.png)
 
 #### Data Streams
 
-This area allow users to enable streaming of various DIDs. 
+This area enables streaming of DIDs.
 
-1. RMC Presets Button - Enable a group of data sets.  PPD (post process data) is the preferred preset for post processing and debug analysis.
-2. Save Persistent Button - Save currently enabled data streams to automatically begin streaming after system restart. To clear persistent streams, first stop streaming and then click Save Persistent.
-3. Stop Streaming - Stops all data streams. Any streams previously saved as persistent will begin streaming at startup. 
+1. **RMC Presets button**: enables a group of data sets. PPD (post-process data) is the preferred preset for post-processing and debug analysis.
+2. **Save Persistent button**: saves the currently enabled data streams so they start automatically after a system restart. To clear persistent streams, stop streaming and then click **Save Persistent**.
+3. **Stop Streaming**: stops all data streams. Streams saved as persistent start again at startup.
 
 #### Data Log
 
-1. Enable/Disable Button - Starts/stops a log of all currently streaming data and saves it to a sub-folder with the current time-stamp within your "Logs" folder.
-2. Open Folder Button - Opens the "Logs" folder where your previous logs are saved.
-3. Format Dropdown - Select the file output type of the data log , such as .raw, .dat, .csv, or .kml.
-
-   ​	
+1. **Enable/Disable button**: starts or stops a log of all streaming data, saved to a sub-folder named with the current timestamp in the "Logs" folder.
+2. **Open Folder button**: opens the "Logs" folder where logs are saved.
+3. **Format drop-down**: selects the log file type: .raw, .dat, .csv, or .kml.
 
    | Log Format             | Description                                                  |
    | ---------------------- | ------------------------------------------------------------ |
-   | Raw packet (.raw)      | Binary file containing byte for byte data received over the serial ports.  All packets remain in their native form.  Used for logging InertialSense binary (ISB), NMEA, RTCM3, uBlox UBX binary and SPARTN, and any other packet formats.  ***Recommended for logging all data formats and post processing***. |
-   | Serial binary (.dat)   | Binary file containing InertialSense binary (ISB) DID data sets in "chunk" groups containing data in serial order as they appear over the serial port.  Default file format.  ***Recommended for post processing.*** |
-   | Comma separated (.csv) | Plain text file that uses specific structuring to arrange tabular data. Its basic format involves separating each data field (or cell in a table) with a comma and each record (or row) is on a new line. This simple format allows for ease in data import and export between programs that handle tabular data, such as databases and spreadsheets. |
+   | Raw packet (.raw)      | Binary file containing the data received over the serial ports, byte for byte. All packets remain in their native form. Used for logging Inertial Sense binary (ISB), NMEA, RTCM3, u-blox UBX binary, SPARTN, and any other packet format. ***Recommended for logging all data formats and for post-processing.*** |
+   | Serial binary (.dat)   | Binary file containing Inertial Sense binary (ISB) DID data sets in "chunk" groups, in the order they appear on the serial port. Default file format. ***Recommended for post-processing.*** |
+   | Comma separated (.csv) | Plain text file of tabular data, with fields separated by commas and each record on a new line. Easy to import into programs that handle tabular data, such as databases and spreadsheets. |
 
-   
-4. Summary Window - Shows the log directory path, the elapsed time the data log has been running, the total size of the log file, and a list of currently recording DIDs with corresponding dt (time between measurements).
-5. File Conversion Utility - Enables you to convert the data log file type in a specified directory.  (e.g. .dat to .csv)
+4. **Summary window**: the log folder path, the elapsed logging time, the total log size, and the DIDs being recorded with their dt (time between measurements).
+5. **File conversion utility**: converts the data logs in a specified folder to another file type (e.g., .dat to .csv).
 
 ### Settings Tab
 
-The Settings tab has 3 sub tabs and they are as follows:
+The Settings tab has three sub-tabs.
 
-**Settings - Serial Ports Tab**
+#### Serial Ports
 
-![](images/evaltool_settings_ports_tab.png)
+![EvalTool Serial Ports tab](images/evaltool_settings_ports_tab.png)
 
-1. Open All - Opens all of the ports shown.
-2. Close All - Closes all of the ports shown.
-3. Find Devices - Determines which peripherals connected to your computer are Inertial Sense units, and opens those ports while closing the others.
-4. Baud Rate - The rate at which data will be communicated over your data channel.
-6. Update Firmware - Allows you to update your unit's firmware when an update is released from Inertial Sense.
-7. Port Status - Shows a list of all connected comports and basic information for each of them. Clicking the check box opens the port. 
+1. **Open All**: opens all of the ports shown.
+2. **Close All**: closes all of the ports shown.
+3. **Find Devices**: finds the Inertial Sense units connected to the computer, opens their ports, and closes the others.
+4. **Baud Rate**: the serial data rate.
+5. **Update Firmware**: updates the unit firmware.
+6. **Port Status**: a list of all connected COM ports with basic information for each. Checking the checkbox opens the port.
 
-**Settings - General Tab**
+#### General
 
-![](images/evaltool_settings_general_tab.png)
+![EvalTool General tab](images/evaltool_settings_general_tab.png)
 
-1. Software Reset - Allows the user to issue a reset to the unit. Has options for all open comports and only the currently connected unit.
-2. Zero Motion - Allows the user to inform the EKF that the system is stationary on the ground and is used to aid in IMU bias estimation which can reduce drift in the INS attitude.
-3. DID_Flash_Config - Gives the user option to disable or enable different features normally found in the "Data Sets" tab.  For more information about the Flash Config see [Data sets](../com-protocol/DID-descriptions.md#data-sets-dids).
+1. **Software Reset**: resets the unit, either all units on open COM ports or only the selected unit.
+2. **Zero Motion**: informs the EKF that the system is stationary, which aids IMU bias estimation and can reduce drift in the INS attitude.
+3. **DID_FLASH_CONFIG**: enables or disables features also available in the Data Sets tab. For more information about the flash configuration, see [Data Sets](../com-protocol/DID-descriptions.md#data-sets-dids).
 
-**Settings - GPS Tab** 
+#### GPS
 
-![](images/evaltool_settings_gps_tab.png)
+![EvalTool GPS settings tab](images/evaltool_settings_gps_tab.png)
 
-1. IMX Parameters - Shows flash config settings commonly used when setting up RTK units 
-1. Status - Shows information important to using RTK.
-1. Rover/Base Mode - Used in setup of RTK Rovers and RTK base Stations.
-1. Message Window - Shows confirmation messages and Flash Config writes.
+1. **IMX Parameters**: flash configuration settings commonly used when setting up RTK units.
+1. **Status**: information relevant to RTK operation.
+1. **Rover/Base Mode**: sets up RTK rovers and RTK base stations.
+1. **Message Window**: confirmation messages and flash configuration writes.
 
 ### About Tab
 
-The about tab shows version information for the EvalTool and connected device.  It also provides helpful links to online documentation and software release information.
+The About tab shows version information for the EvalTool and the connected device, with links to the online documentation and software release information.
 
-![](images/evaltool_about_tab.png)
+![EvalTool About tab](images/evaltool_about_tab.png)

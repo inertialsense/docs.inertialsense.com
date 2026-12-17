@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="623" height="695" viewBox="52 -413 1132 1264">
+  <title>RUG-4 main connector pinout, rugged side</title>
+  <g style="font-family:Arial,Helvetica,sans-serif;fill:#5a5a5a;font-size:30px">
+    <rect x="140" y="25" width="960" height="470" rx="70" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <rect x="152" y="37" width="936" height="446" rx="58" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <rect x="65" y="140" width="150" height="235" style="fill:#ffffff;stroke:#5a5a5a;stroke-width:3"/>
+    <line x1="230" y1="140" x2="230" y2="375" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <path d="M 230 193 A 65 65 0 0 0 230 323" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <rect x="1020" y="140" width="150" height="235" style="fill:#ffffff;stroke:#5a5a5a;stroke-width:3"/>
+    <line x1="1005" y1="140" x2="1005" y2="375" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <path d="M 1005 193 A 65 65 0 0 1 1005 323" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <path d="M 250 60 H 350 V 100 H 890 V 60 H 985 A 35 35 0 0 1 1020 95 V 410 A 35 35 0 0 1 985 445 H 695 V 462 H 540 V 445 H 250 A 35 35 0 0 1 215 410 V 95 A 35 35 0 0 1 250 60 Z" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <path d="M 572 440 V 385 Q 572 372 585 372 H 590 V 400 H 632 V 372 H 650 V 440 H 632 V 412 H 590 V 440 Z" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <circle cx="620" cy="258" r="5" style="fill:#5a5a5a"/>
+    <circle cx="323" cy="200" r="20" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <text x="323" y="170" text-anchor="middle" style="font-size:24px">11</text>
+    <text class="pn" x="323" y="11" text-anchor="start" dominant-baseline="central" transform="rotate(-90 323 11)">CANL/Rx2</text>
+    <circle cx="440" cy="200" r="20" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <text x="440" y="170" text-anchor="middle" style="font-size:24px">9</text>
+    <text class="pn" x="440" y="11" text-anchor="start" dominant-baseline="central" transform="rotate(-90 440 11)">Rx0/485Rx1-/CS/G8_STROBE</text>
+    <circle cx="558" cy="200" r="20" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <text x="558" y="170" text-anchor="middle" style="font-size:24px">7</text>
+    <text class="pn" x="558" y="11" text-anchor="start" dominant-baseline="central" transform="rotate(-90 558 11)">Tx0/485Tx1+/SCLK</text>
+    <circle cx="677" cy="200" r="20" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <text x="677" y="170" text-anchor="middle" style="font-size:24px">5</text>
+    <text class="pn" x="677" y="11" text-anchor="start" dominant-baseline="central" transform="rotate(-90 677 11)">PPS1</text>
+    <circle cx="795" cy="200" r="20" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <text x="795" y="170" text-anchor="middle" style="font-size:24px">3</text>
+    <text class="pn" x="795" y="11" text-anchor="start" dominant-baseline="central" transform="rotate(-90 795 11)">VIN</text>
+    <circle cx="912" cy="200" r="20" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <text x="912" y="170" text-anchor="middle" style="font-size:24px">1</text>
+    <text class="pn" x="912" y="11" text-anchor="start" dominant-baseline="central" transform="rotate(-90 912 11)">GND</text>
+    <circle cx="323" cy="318" r="20" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <text x="323" y="288" text-anchor="middle" style="font-size:24px">12</text>
+    <text class="pn" x="323" y="509" text-anchor="end" dominant-baseline="central" transform="rotate(-90 323 509)">CANH/Tx2/G2_STROBE</text>
+    <circle cx="440" cy="318" r="20" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <text x="440" y="288" text-anchor="middle" style="font-size:24px">10</text>
+    <text class="pn" x="440" y="509" text-anchor="end" dominant-baseline="central" transform="rotate(-90 440 509)">Rx2/485Rx1+/Rx1/MOSI</text>
+    <circle cx="558" cy="318" r="20" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <text x="558" y="288" text-anchor="middle" style="font-size:24px">8</text>
+    <text class="pn" x="558" y="509" text-anchor="end" dominant-baseline="central" transform="rotate(-90 558 509)">Tx2/485Tx1-/Tx1/MISO</text>
+    <circle cx="677" cy="318" r="20" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <text x="677" y="288" text-anchor="middle" style="font-size:24px">6</text>
+    <text class="pn" x="677" y="509" text-anchor="end" dominant-baseline="central" transform="rotate(-90 677 509)">USB.D-</text>
+    <circle cx="795" cy="318" r="20" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <text x="795" y="288" text-anchor="middle" style="font-size:24px">4</text>
+    <text class="pn" x="795" y="509" text-anchor="end" dominant-baseline="central" transform="rotate(-90 795 509)">USB.D+</text>
+    <circle cx="912" cy="318" r="20" style="fill:none;stroke:#5a5a5a;stroke-width:3;stroke-linejoin:round"/>
+    <text x="912" y="288" text-anchor="middle" style="font-size:24px">2</text>
+    <text class="pn" x="912" y="509" text-anchor="end" dominant-baseline="central" transform="rotate(-90 912 509)">nSPI_EN/STRB/DRDY</text>
+  </g>
+</svg>

@@ -1,15 +1,16 @@
 # Data Logging/Plotting
-Inertial Sense provides a data logging capability in the EvalTool, CLTool, and SDK (C++) that can record data in binary, comma separated (.CSV), and KML file formats.  This logging capability is useful for storing, replaying, and analyzing data.
+
+The EvalTool, CLTool, and SDK (C++) can record data in binary, comma-separated values (CSV), and KML file formats. Logs are used to store, replay, and analyze data.
 
 ## Data Log Types
 
 ### Comma Separated Values (`*.csv`)
 
-The comma separated value (.csv) file format can be imported into many software packages, including Excel, Matlab, and Python.
+The comma-separated values (`.csv`) file format can be imported into many software packages, including Excel, MATLAB, and Python.
 
 ### KML (`*.kml`)
 
-KML is a file format used to display geographic data in an Earth browser such as Google Earth.
+KML is a file format for displaying geographic data in an Earth browser such as Google Earth.
 
 ### Binary Data Log (`*.raw` and `*.dat`)
 
@@ -21,12 +22,12 @@ KML is a file format used to display geographic data in an Earth browser such as
 </tr>
 <tr>
     <td><b>Description</b></td>
-    <td>Data stored in the same byte for byte form as it appears over a serial port, without parsing and removing packet header/footer.</td>
-    <td>Stores data to file in the same serial order it was passed into the logger. This is the default logger used in the CLTool and EvalTool.</td>
+    <td>Data stored byte for byte as it appears on the serial port, without parsing or removing packet headers and footers. This is the default CLTool log type.</td>
+    <td>Stores data to file in the same order it was passed to the logger.</td>
 </tr>
 <tr>
     <td><b>Advantages</b></td>
-    <td>Allows logging of all data/packet formats.  Preserves all data in the original form as communicated over serial port. Can be logged by writing serial port data to file, no parsing needed.</td>
+    <td>Logs all data and packet formats. Preserves all data in its original form as communicated over the serial port. Can be logged by writing serial port data to a file, with no parsing.</td>
     <td>Optimized for real-time data logging.</td>
 </tr>
 <tr>
@@ -44,16 +45,15 @@ KML is a file format used to display geographic data in an Earth browser such as
 
 ## Binary Data Log Format
 
-This section outlines the Inertial Sense binary data log types known as raw data and serial data (`.raw` and `.dat` file extensions).  The .dat data log file type are composed of several data containers know as chunks.  Each chunk contains a header, sub-header, and data.  
+This section describes the Inertial Sense binary data log types, raw data and serial data (`.raw` and `.dat` file extensions). A `.dat` data log file is composed of data containers known as chunks. Each chunk contains a header, a sub-header, and data.
 
 ### File
 
-The data log file name has the format _LOG_SNXXXXX_YYYYMMDD_HHMMSS_CNT.dat_ which contains the device
-serial number, date, time, and log file count. The serial data log file format is `.dat`. This log consists of files containing a series of data Chunks.
+The data log file name has the format `LOG_SNXXXXX_YYYYMMDD_HHMMSS_CNT.dat`, which contains the device serial number, date, time, and log file count. A serial data log consists of files that each contain a series of data chunks.
 
-![DataLogFile](../images/DataLogFile.png)
+![Data log file](../images/DataLogFile.png)
 
-Standard data types are stored in the log files and are defined as:
+The log files use the following standard data types:
 
 <table>
 <tr>
@@ -75,46 +75,49 @@ Standard data types are stored in the log files and are defined as:
 </table>
 
 ### Chunk
-The data log file is composed of Chunks. A Chunk is a data container that provides an efficient method for
-organizing, handling, and parsing data in a file. A Chunk starts with a header which has a unique identifiable marker and ends with the data to be stored.
+
+The data log file is composed of chunks. A chunk is a data container for organizing, handling, and parsing data in a file. A chunk starts with a header that contains a unique marker, and ends with the stored data.
 
 ![Chunk](../images/Chunk.png)
 
 ### Chunk Header
-The header, found at the start of each Chunk, is as follows:
 
-![ChunkHeader](../images/ChunkHeader.png)
+The header at the start of each chunk is as follows:
 
-The C structure implementation of the Chunk header is:
+![Chunk header](../images/ChunkHeader.png)
 
-```C
+The C structure of the chunk header is:
+
+```c
 //!< Chunk Header
 #pragma pack(push,1)
 struct sChunkHeader
 {
-uint32_t marker; //!< Chunk marker (0xFC05EA32)
-uint8_t version; //!< Chunk Version
-uint8_t dataOffset; //!< offset from this position until the start of the chunk data
-char protocolVersion[2]; //!< major/minor version of the underlying line/protocol
-char name[4]; //!< Chunk name
-char invName[4]; //!< Bitwise inverse of chunk name
-uint32_t dataSize; //!< Chunk data length in bytes
-uint32_t invDataSize; //!< Bitwise inverse of chunk data length
-uint32_t grpNum; //!< Chunk Group Number: 0 = serial data, 1 = sorted data...
-uint32_t devSerialNum; //!< Device serial number
-uint16_t portId; //!< Device port id
-uint16_t portType; //!< Device port type
-char fwVersion[4]; //!< Device firmware version
+    uint32_t marker;           //!< Chunk marker (0xFC05EA32)
+    uint8_t  version;          //!< Chunk Version
+    uint8_t  dataOffset;       //!< offset from this position until the start of the chunk data
+    char     protocolVersion[2]; //!< major/minor version of the underlying line/protocol
+    char     name[4];          //!< Chunk name
+    char     invName[4];       //!< Bitwise inverse of chunk name
+    uint32_t dataSize;         //!< Chunk data length in bytes
+    uint32_t invDataSize;      //!< Bitwise inverse of chunk data length
+    uint32_t grpNum;           //!< Chunk Group Number: 0 = serial data, 1 = sorted data...
+    uint32_t devSerialNum;     //!< Device serial number
+    uint16_t portId;           //!< Device port id
+    uint16_t portType;         //!< Device port type
+    char     fwVersion[4];     //!< Device firmware version
 };
 #pragma pack(pop)
 ```
 
 ### Chunk Data
-The Chunk data is defined for the `.dat` file types.
 
-![ChunkData](../images/ChunkData.png)
+The chunk data is defined for the `.dat` file type.
+
+![Chunk data](../images/ChunkData.png)
 
 ### Data Set Header
-The Data set header is used for the `.dat` file types.
 
-![DataSetHeader](../images/DataSetHeader.png)
+The data set header is used for the `.dat` file type.
+
+![Data set header](../images/DataSetHeader.png)

@@ -15,12 +15,12 @@ The Allan Deviation plots below were generated from static IMU data collected un
 
 | Parameter                                |             Value |
 | ---------------------------------------- | ----------------: |
-| Gyro Bias Instability                    |     **0.9 °/hr** |
+| Gyro Bias Instability                    |      **0.9 °/hr** |
 | Gyro Angle Random Walk (ARW)             |    **0.10 °/√hr** |
 | Accelerometer Bias Instability           |        **4.0 µg** |
 | Accelerometer Velocity Random Walk (VRW) | **0.011 m/s/√hr** |
 
-Bias Instability values are reported using the IEEE Std 952-1997 convention and are computed as the minimum Allan Deviation divided by **0.664**, yielding the bias instability coefficient attributable to flicker (1/f) noise. This value is sometimes loosely referred to as the 1σ bias instability, though strictly speaking it is a power-spectral-density-derived coefficient rather than a standard deviation of a Gaussian process.
+Bias instability values follow the IEEE Std 952-1997 convention: the minimum Allan Deviation divided by **0.664**, which gives the bias instability coefficient attributable to flicker (1/f) noise. This value is a coefficient derived from the power spectral density, not the standard deviation of a Gaussian process, although it is often called the 1σ bias instability.
 
 ## Interpreting Allan Deviation
 

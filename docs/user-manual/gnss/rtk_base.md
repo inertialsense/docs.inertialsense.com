@@ -1,133 +1,118 @@
-## **RTK Base Configuration**
+# RTK Base Configuration
 
-!!! Note
-		 If using an **NTRIP** service or **3rd Party Base Station** instead of your own base station, please skip this page and see the [**NTRIP**](rtk_ntrip.md) page or reference the setup instructions for the 3rd Party Base Station.  **NTRIP services** do not require additional setup.
+!!! note
+    If you are using an **NTRIP** service or a **third-party base station** instead of your own base station, skip this page and see the [NTRIP](rtk_ntrip.md) page or the setup instructions for the third-party base station. **NTRIP services** do not require additional setup.
 
-An essential part of an RTK system is the Base Station which supplies correction messages from a known, surveyed location to the RTK Rover. The IMX Rover supports receiving RTCM3 and UBLOX correction messages.
+An essential part of an RTK system is the base station, which supplies correction messages from a known, surveyed location to the RTK rover. The IMX rover supports RTCM3 and u-blox correction messages.
 
+![RTK base station diagram](images/RTKDiagram_Base_Station.png)
 
-![](images/RTKDiagram_Base_Station.png)
+## Surveying In Base Position
 
-## **Surveying In Base Position**
+!!! important
+    The accuracy of the base position directly affects the absolute position accuracy of the rover. The base position must be surveyed in for the rover to achieve absolute position accuracy.
 
-!!! Important
-​Accuracy of the base position directly affects the rover absolute position accuracy. It is critical that the base position be surveyed in for rover absolute position accuracy.
+A base survey cannot run while base correction output messages are enabled. Starting a survey automatically disables base correction output.
 
-The base survey cannot happen at the same time as base correction output messages are enabled.  If a survey is started the base correction output will automatically be disabled.
+The base position is stored in `DID_FLASH_CONFIG.refLla` and transmitted to the rover during RTK operation. The following steps describe how to survey in the base position.
 
-The base position is stored in `DID_FLASH_CONFIG.refLla` and transmitted to the rover during RTK operation. The following steps outline how to survey in the base position.
+1. **Mount the base station in a fixed location** - The location must not change during or after the survey.
 
-1. **Mount base station in fixed location** - The location should not change during or following a survey.
+2. **Set the survey-in parameters** - This can be done with the EvalTool or programmatically using the `DID_SURVEY_IN` data set.
 
-2. **Set survey-in parameters** -  This step can either be done using the EvalTool or programmatically using the data set (`DID_SURVEY_IN`).
+### Using the [EvalTool](../software/evaltool.md)
 
-#### **[EvalTool](../software/evaltool.md)**
+1. Navigate to **Settings > RTK > Base Mode**.
+2. In the **Survey In** section, select one of the following states:
 
-1. Navigate to Settings > RTK > Base Mode.
-2. In the "Survey In" section select one of the States:
+    - **Manual** - Direct entry of the base position.
+    - **Average GPS 3D** - Requires a standard GPS 3D fix (non-RTK mode) for the survey.<sup>*</sup>
+    - **Average RTK Float** - Requires RTK float for the survey.<sup>*</sup>
+    - **Average RTK Fix** - Requires RTK fix for the survey.
 
-  - **Manual**:  Direct entry of base position.
+3. Use the slider to select the survey-in duration. Generally, a longer survey gives a more accurate result.
 
-  - **Average GPS 3D** - Requires standard GPS 3D lock (non-RTK mode) for survey.*
+4. Click the **Start** button.
 
-  - **Average RTK Float** - Requires RTK float state for survey.*
+<sup>*</sup> The averaging methods do not start until their minimum requirements are met. The system waits until the requirements are met and then begins the survey.
 
-  - **Average RTK Fix** - Requires RTK fix for survey.
+!!! note
+    The current survey estimate is shown in the Position area above the Survey In section. When the survey completes successfully, the result is stored in flash memory (`DID_FLASH_CONFIG.refLla`) and changes only if the survey is run again.
 
-  *The average methods will not run if the minimum requirements are not met. The system will wait until the requirements are met and then begin the survey.
+### Using DID_SURVEY_IN
 
-3. Use the slider to select the Survey In runtime. Generally the longer the survey runs the more accurate the results will be.
+1. If the base location is known, it can be entered directly in `DID_FLASH_CONFIG.refLla`.
 
-4. Press the Start button. 
+2. Set `DID_SURVEY_IN.maxDurationSec`, the maximum time in seconds the survey runs. It is ignored when set to 0.
 
-!!! Note
-        The current estimate of the survey is listed in the Position area above the Survey In section. If the survey completes successfully the results stored in flash memory (`DID_FLASH_CONFIG.refLla`) which will only change if the survey is re-run.
+3. Set `DID_SURVEY_IN.minAccuracy`, the horizontal accuracy in meters at which the survey completes before `maxDurationSec`. It is ignored when set to 0.
 
-#### **Using DID_SURVEY_IN**
+4. Set `DID_SURVEY_IN.state` to begin the survey with the desired method:
 
-1. The location of the base can be manually entered using (`DID_FLASH_CONFIG.refLla`) if location is known.
+    - **2 = Average GPS 3D** - Requires a standard GPS 3D fix (non-RTK mode) or better.<sup>*</sup>
+    - **3 = Average RTK Float** - Requires RTK float or better.<sup>*</sup>
+    - **4 = Average RTK Fix** - Requires RTK fix.
 
-2. Set `DID_SURVEY_IN.maxDurationSec` - Maximum time in seconds the survey will run. This is ignored if it is set to 0.
-
-3. Set `DID_SURVEY_IN.minAccuracy` - Minimum horizontal accuracy in meters for survey to complete before maxDuration. This is ignored if it is set to 0.
-
-4. Set (`DID_SURVEY_IN.state`) to begin the survey according to the desired survey State:
-
-  - **2 = Average GPS 3D** - Requires standard GPS 3D lock (non-RTK mode) or better for survey.*
-
-  - **3 = Average RTK Float** - Requires RTK float fix or better for survey.*
-
-  - **4 = Average RTK Fix** - Requires RTK fix for survey.
-
-  *The average methods will not run if the minimum requirements are not met. The system will wait until the requirements are met and then begin the survey.
+<sup>*</sup> The averaging methods do not start until their minimum requirements are met. The system waits until the requirements are met and then begins the survey.
 
 ## Communications Setup
 
-### **Radio**
+### Radio
 
-The Base IMX must be configured to stream base corrections to the radio so it can be broadcast to the rover.	
+The base IMX must be configured to stream base corrections to the radio, which broadcasts them to the rover.
 
-#### [EvalTool](../software/evaltool.md) 
+#### [EvalTool](../software/evaltool.md)
 
-1. Open the COM port for the IMX under Settings > Serial Ports.
-2. Navigate to Settings > RTK > Base Mode.
-3. Under "Correction Output", find the fields for serial ports 0, 1, or USB. Select the serial port from which the corrections will be transmitted. This port must also be connected to the radio. Choose one of the options listed below. Leave the unused serial port off.
-   - "GPS1 - RTCM3": *Output standard RTCM3 messages.*
-   - "GPS1 - uBlox": *Output uBlox messages. This will provide more accuracy but requires significantly more bandwidth.*
-4. Change the "Data Rate(ms)" field. This determines how many milliseconds pass between message outputs (e.g. Data Rate(ms) = 1,000 means one message/second). It is usually best to match the startupGnssDtMs value found in DID_FLASH_CONFIG.
-5. In the "Position" section, the Base Station position is required so that it can transmit accurate corrections. Please refer to [Surveying In Base Position](#surveying-in-base-position) if the base station location is unknown.
-6. Click Apply, and reset the IMX. The unit will now start up in Base Station mode. Verify the base station is working by looking in the section labeled "Status". It will display the serial port of the radio and the message type. 
-   e.g. "SER1:UBX"
-7. Navigate to Data Sets > `DID_EVB_FLASH_CFG`
-   - Change `cbPreset` - This should be set to `0x3` to enable the Digi Xbee Pro SX module. 
-   - Change `radioPID`- Radio Preamble ID. Should be the same number used as the Rover radio. (`0x0 to 0x9`)
-   - Change `radioNID`- Radio Network ID. Should be the same number used as the Rover radio. (`0x0 to 0x7FFF`)
-   - Change `radioPowerLevel`- Used to adjust the radio output power level. (0 = 20dbm, 1 = 27dbm, and 2 = 30dbm)
-8. Reset the EVB2 and Base radio setup is complete.
+1. Open the COM port for the IMX under **Settings > Serial Ports**.
+2. Navigate to **Settings > RTK > Base Mode**.
+3. Under **Correction Output**, find the fields for serial port 0, serial port 1, and USB. Select the serial port that transmits the corrections; this port must be connected to the radio. Choose one of the options below, and leave the unused serial ports off.
+    - **GPS1 - RTCM3**: Output standard RTCM3 messages.
+    - **GPS1 - uBlox**: Output u-blox messages. These provide more accuracy but require significantly more bandwidth.
+4. Set the **Data Rate (ms)** field, the time in milliseconds between message outputs (for example, 1000 ms means one message per second). It is usually best to match `DID_FLASH_CONFIG.startupGnssDtMs`.
+5. Enter the base station position in the **Position** section so that the base transmits accurate corrections. If the base station location is unknown, see [Surveying In Base Position](#surveying-in-base-position).
+6. Click **Apply** and reset the IMX. The unit starts up in base station mode. Verify that the base station is working in the **Status** section, which shows the radio serial port and the message type, for example `SER1:UBX`.
+7. Navigate to **Data Sets > `DID_EVB_FLASH_CFG`** and set:
+    - `cbPreset` - Set to `0x3` to enable the Digi XBee Pro SX module.
+    - `radioPID` - Radio preamble ID. Must match the rover radio (`0x0` to `0x9`).
+    - `radioNID` - Radio network ID. Must match the rover radio (`0x0` to `0x7FFF`).
+    - `radioPowerLevel` - Radio output power level (0 = 20 dBm, 1 = 27 dBm, 2 = 30 dBm).
+8. Reset the EVB-2. The base radio setup is complete.
 
-For more information on `DID_EVB_FLASH_CFG` see [DID-descriptions](../com-protocol/DID-descriptions.md).
+For more information on `DID_EVB_FLASH_CFG`, see [DID Descriptions](../com-protocol/DID-descriptions.md).
 
 #### [CLTool](../software/cltool.md)
 
-The RTK config bit must be set manually when using the CLTool. Use the following command line arguments when executing the CLTool from a prompt/terminal. 
+The RTK configuration bits must be set manually when using the CLTool. Use the following command line arguments when running the CLTool from a terminal.
 
-- `-c #`
-  Open the COM port of the IMX. Windows users will use the name of the COM port, e.g. COM7. Linux users must enter the path to the correct COM port, e.g. /dev/ttyUSB0.
-- `-baud=#`
-  Set the baud rate for communications output (Replace # with baud rate number). This number will vary depending on setup. For lower quality radios it may be necessary to use a lower baud rate (ex: 57600).
-- `-flashConfig=rtkCfgBits=0x00`
-  Configure the unit to cast Base corrections. For more configuration options see [eRTKConfigBits](../com-protocol/DID-descriptions.md#rtk-configuration)
+- `-c #` - Open the COM port of the IMX. On Windows, use the COM port name, e.g. `COM7`. On Linux, use the device path, e.g. `/dev/ttyUSB0`.
+- `-baud=#` - Set the baud rate for communications output. The value depends on the setup; lower-quality radios may need a lower baud rate (e.g. 57600).
+- `-imxFlashCfg=RTKCfgBits=#` - Configure the unit to output base corrections. For the available options, see [eRTKConfigBits](../com-protocol/DID-descriptions.md#rtk-configuration).
 
 Example:
 
-```
-cltool.exe -c COM29 -baud=57600 -flashConfig=rtkCfgBits=0x80
+```bash
+cltool.exe -c COM29 -baud=57600 -imxFlashCfg=RTKCfgBits=0x80
 ```
 
 !!! warning
-    If the Base Station is not communicating properly, it may be necessary to verify that the baud rate is set to match that of the radios used. This rate varies depending on radio type.
+    If the base station is not communicating properly, verify that the baud rate matches that of the radios. The rate depends on the radio type.
 
-### **TCP/IP Setup**
+### TCP/IP
 
-#### **[CLTool](../software/cltool.md)**
+#### [CLTool](../software/cltool.md)
 
-It is required to manually set the RTK config bits in the CLTool. Pass these to the CLTool when run from the command prompt/terminal. 
+The RTK configuration bits must be set manually when using the CLTool. Pass the following arguments to the CLTool when running it from a terminal.
 
-- `-c #`
-  Open the COM port of the IMX. Windows users will use the name of the COM port, e.g. COM7. Linux users must enter the path to the correct COM port, e.g. /dev/ttyUSB0.
-- `-baud=#`
-  Set the baud rate for communications output (Replace # with baud rate number).
-- ``-flashConfig=rtkCfgBits=0x00`
-  Configure the unit to cast Base corrections. For more configuration options see [eRTKConfigBits](../com-protocol/DID-descriptions.md#rtk-configuration)
-- `-base=:#`
-  Create the port over which corrections will be transmitted. Choose any unused port number.
+- `-c #` - Open the COM port of the IMX. On Windows, use the COM port name, e.g. `COM7`. On Linux, use the device path, e.g. `/dev/ttyUSB0`.
+- `-baud=#` - Set the baud rate for communications output.
+- `-imxFlashCfg=RTKCfgBits=#` - Configure the unit to output base corrections. For the available options, see [eRTKConfigBits](../com-protocol/DID-descriptions.md#rtk-configuration).
+- `-base=tcp://:#` - Open the TCP port over which corrections are transmitted. Choose any unused port number. An IP address may be given before the colon.
 
 Example:
 
-```
-cltool.exe -c COM29 -baud=921600 -flashConfig=rtkCfgBits=0x10 -base=:7777
+```bash
+cltool.exe -c COM29 -baud=921600 -imxFlashCfg=RTKCfgBits=0x10 -base=tcp://:7777
 ```
 
-!!! Important
-    If the console displays the error <b>"Failed to open port at COMx"</b>, reset the device immediately after attempting to change the baud rate in the CLTool.
-
+!!! important
+    If the console displays the error **"Failed to open port at COMx"**, reset the device immediately after attempting to change the baud rate in the CLTool.

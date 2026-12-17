@@ -1,22 +1,21 @@
-Networked Transport of RTCM via internet protocol, or NTRIP, is an open standard protocol for
-streaming differential data over the internet in accordance with specifications published by RTCM.
-There are three major parts to the NTRIP system: The NTRIP client, the NTRIP server, and the NTRIP
-caster:
+# NTRIP
 
-1. The NTRIP server is a PC or on-board computer running NTRIP server software communicating directly with a GNSS reference station. 
-2. The NTRIP caster is an HTTP server which receives streaming RTCM data from one or more NTRIP servers and in turn streams the RTCM data to one or more NTRIP clients via the internet.
-3. The NTRIP client receives streaming RTCM data from the NTRIP caster to apply as real-time corrections to a GNSS receiver. 
+Networked Transport of RTCM via Internet Protocol (NTRIP) is an open standard protocol for streaming differential data over the internet, following specifications published by RTCM. An NTRIP system has three major parts: the NTRIP server, the NTRIP caster, and the NTRIP client.
 
-![](./images/ntrip.png)
+1. The NTRIP server is a PC or onboard computer running NTRIP server software that communicates directly with a GNSS reference station.
+2. The NTRIP caster is an HTTP server that receives streaming RTCM data from one or more NTRIP servers and streams it to one or more NTRIP clients over the internet.
+3. The NTRIP client receives streaming RTCM data from the NTRIP caster and applies it as real-time corrections to a GNSS receiver.
 
-The EvalTool/CLTool software applications provide NTRIP client functionality to be used with the IMX RTK rover.  Typically an EvalTool NTRIP client connects over the internet to an NTRIP service provider. The EvalTool/CLTool NTRIP client then provides the RTCM 3.3 corrections to the IMX and ZED-F9P rover connected over USB or serial.  Virtual reference service (VRS) is also supported by the EvalTool/CLTool NTRIP client.
+![NTRIP system](./images/ntrip.png)
+
+The EvalTool and CLTool provide NTRIP client functionality for use with the IMX RTK rover. Typically, the NTRIP client connects over the internet to an NTRIP service provider and passes the RTCM 3.3 corrections to the IMX and ZED-F9P rover connected over USB or serial. The EvalTool and CLTool NTRIP client also supports virtual reference stations (VRS).
 
 !!! important
-    If using a **virtual reference service** (**VRS**), the rover must output the **NMEA GGA** message to return to the NTRIP caster.  Without this, the NTRIP caster will not provide correction information.
+    When using a **virtual reference station** (**VRS**), the rover must output the **NMEA GGA** message, which is returned to the NTRIP caster. Without it, the NTRIP caster does not provide corrections.
 
 ## NTRIP RTCM3 Messages
 
-The NTRIP server must provide the necessary subset of [RTCM3 messages](../imx/gnss-aiding/imx_gnss_ublox.md#zed-rover-messages) supported by the IMX-RTK.  The following is an example of compatible RTCM3 base output messages provided from a Trimble NTRIP RTK base station.
+The NTRIP server must provide the necessary subset of the [RTCM3 messages](../imx/gnss-aiding/imx_gnss_ublox.md#zed-rover-messages) supported by the IMX RTK rover. The following example lists compatible RTCM3 base output messages from a Trimble NTRIP RTK base station.
 
 ### Required RTCM Messages for RTK Positioning
 

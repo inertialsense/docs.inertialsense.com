@@ -1,7 +1,6 @@
 # Binary Communications Example Project
 
-This [ISCommExample](https://github.com/inertialsense/inertial-sense-sdk/tree/main/ExampleProjects/ISComm) project demonstrates binary communications with the<br>
-<a href="https://inertialsense.com/products">Inertial Sense Products</a> (IMX) using the Inertial Sense SDK.
+This [ISCommExample](https://github.com/inertialsense/inertial-sense-sdk/tree/main/ExampleProjects/ISComm) project demonstrates binary communication with Inertial Sense products (IMX) using the Inertial Sense SDK.
 
 ## Files
 
@@ -25,7 +24,7 @@ This [ISCommExample](https://github.com/inertialsense/inertial-sense-sdk/tree/ma
 
 ### Step 1: Add Includes
 
-```C++
+```c++
 // Change these include paths to the correct paths for your project
 #include "ISComm.h"
 #include "ISPose.h"
@@ -36,7 +35,7 @@ This [ISCommExample](https://github.com/inertialsense/inertial-sense-sdk/tree/ma
 
 ### Step 2: Initialize and open serial port
 
-```C++
+```c++
 	// Initialize the serial port (Windows, MAC or Linux) - if using an embedded system like Arduino,
 	//  you will need to handle the serial port creation, open and reads yourself.
 
@@ -64,14 +63,14 @@ This [ISCommExample](https://github.com/inertialsense/inertial-sense-sdk/tree/ma
 
 ### Step 4: Bind callbacks to the port
 
-```C++
+```c++
 	// Any ISB protocol messages will call into this handler (defined above).
 	is_comm_register_port_isb_handler(port, isbDataHandler);
 ```
 
 The handler receives a `p_data_t*` for every successfully parsed message; `data->hdr.id` identifies the DID and `data->ptr` points at the payload struct:
 
-```C++
+```c++
 int isbDataHandler(void* ctx, p_data_t* data, port_handle_t port) {
 	switch (data->hdr.id)
 	{
@@ -100,7 +99,7 @@ int isbDataHandler(void* ctx, p_data_t* data, port_handle_t port) {
 
 ### Step 5: Set configuration (optional)
 
-```C++
+```c++
 	// Set INS output Euler rotation in radians to 90 degrees roll for mounting
 	float rotation[3] = { 90.0f*C_DEG2RAD_F, 0.0f, 0.0f };
 	is_comm_set_data(port, DID_FLASH_CONFIG, sizeof(float) * 3, offsetof(nvm_flash_cfg_t, insRotation), rotation);
@@ -108,7 +107,7 @@ int isbDataHandler(void* ctx, p_data_t* data, port_handle_t port) {
 
 ### Step 6: Enable message broadcasting
 
-```C++
+```c++
 	// Ask for INS message w/ update 40ms period (4ms source period x 10).  Set data rate to zero to disable broadcast and pull a single packet.
 	is_comm_get_data(port, DID_INS_1, 0, 0, 10);
 
@@ -121,7 +120,7 @@ int isbDataHandler(void* ctx, p_data_t* data, port_handle_t port) {
 
 ### Step 7: Save Persistent Messages
 
-(OPTIONAL) Save currently enabled streams as persistent messages enabled after reboot.
+(Optional) Save the enabled streams as persistent messages that start after a reboot.
 
 ```c++
 	system_command_t cfg;
@@ -133,7 +132,7 @@ int isbDataHandler(void* ctx, p_data_t* data, port_handle_t port) {
 
 ### Step 8: Process and parse messages from the port
 
-```C++
+```c++
 	// This should run a fairly fast rate, (1ms is typical) to avoid data from filling
 	// the COMM buffer, which could lead to data drop.
 	while (portIsOpened(port)) {
@@ -144,53 +143,52 @@ int isbDataHandler(void* ctx, p_data_t* data, port_handle_t port) {
 
 ## Compile & Run (Linux/Mac)
 
-1. Create build directory
-   ``` bash
+1. Create the build directory:
+   ```bash
    cd InertialSenseSDK/ExampleProjects/ISComm
    mkdir build
    ```
-2. Run cmake from within build directory
-   ``` bash
+2. Run CMake from the build directory:
+   ```bash
    cd build
    cmake ..
    ```
-3. Compile using make
-   ``` bash
+3. Compile using make:
+   ```bash
    make
    ```
-4. If necessary, add current user to the "dialout" group in order to read and write to the USB serial communication ports:
+4. If necessary, add the current user to the `dialout` and `plugdev` groups to read and write the USB serial ports, then reboot the computer:
    ```bash
    sudo usermod -a -G dialout $USER
    sudo usermod -a -G plugdev $USER
-   (reboot computer)
    ```
-5. Run executable
-   ``` bash
+5. Run the executable:
+   ```bash
    ./ISCommExample /dev/ttyUSB0
    ```
 ## Compile & Run (Windows Powershell)
-*Note - Install CMake for Windows natively, or install the CMake for Windows extension for Visual Studio
-
-1. Create build directory
-   ``` bash
+!!! note
+    Install CMake for Windows natively, or install the CMake extension for Visual Studio.
+1. Create the build directory:
+   ```bash
    cd InertialSenseSDK/ExampleProjects/ISComm
    mkdir build
    ```
-2. Run cmake from within build directory
-   ``` bash
+2. Run CMake from the build directory:
+   ```bash
    cd build
    cmake ..
    ```
-3. Compile using make
-   ``` bash
+3. Compile:
+   ```bash
    cmake --build .
    ```
 
-4. Run executable
-   ``` bash
+4. Run the executable:
+   ```bash
    C:\InertialSenseSDK\ExampleProjects\ISComm\build\Release\ISCommExample.exe COM3
    ```
 
 ## Summary
 
-This section has covered  the basic functionality you need to set up and communicate with <a href="https://inertialsense.com">Inertial Sense</a> products.  If this doesn't cover everything you need, feel free to reach out to us on the <a href="https://github.com/inertialsense/InertialSenseSDK">Inertial Sense SDK</a> GitHub repository, and we will be happy to help.
+This section covered the basic functionality needed to set up and communicate with Inertial Sense products. For further help, contact us through the [Inertial Sense SDK](https://github.com/inertialsense/inertial-sense-sdk) GitHub repository.

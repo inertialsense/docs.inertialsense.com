@@ -1,60 +1,60 @@
 # IMX Dead Reckoning Examples
 
-Dead Reckoning is the process of calculating the current position of a moving object by using a previously determined position, or fix, and then incorporating estimations of speed, heading direction, and course over elapsed time. Knowledge about the vehicle's kinematic constraints (i.e. wheels on the ground) is applied to reduce drift and improve position estimation. 
+Dead reckoning calculates the current position of a moving object from a previously determined position (fix) and estimates of speed, heading, and course over the elapsed time. Knowledge of the vehicle's kinematic constraints (for example, wheels on the ground) is applied to reduce drift and improve the position estimate.
 
-Inertial Sense has added dead reckoning capability to IMX to estimate position for extended periods of time during GNSS outages. In this report RTK-GNSS is used.
+The IMX dead reckoning capability estimates position for extended periods during GNSS outages. RTK GNSS is used in these examples.
 
-The following are examples dead reckoning of a car test vehicle.  No wheel sensors were used in these examples.  The dead reckoning position is shown in the yellow "INS" line and GNSS position in the red "GNSS" line. 
+The following examples show dead reckoning on a test car, without wheel sensors. The dead reckoning position is the yellow "INS" line and the GNSS position is the red "GNSS" line.
 
 ------
 
 ## Parking Lot Simulated GNSS Outage
 
-In this example GNSS outage was simulated by disabling GNSS fusion into the INS Kalman filter (EKF).  This was done by setting the `Disable Fusion - GPS1` option found in the General settings of the EvalTool app.   By disabling GPS fusion and keeping fix, we can use the GNSS position as truth and compare it to the dead reckoning solution.
+In this example, a GNSS outage was simulated by disabling GNSS fusion into the INS Kalman filter (EKF) with the **Disable Fusion - GPS1** option in the EvalTool General settings. Because the GNSS receiver kept its fix, the GNSS position serves as truth for comparison with the dead reckoning solution.
 
 Dead reckoning duration:  **30 seconds**, **605 meters**
 
 Max position error:  **2.5 meters**, **0.4% drift**
 
-![](images/dead_reckoning_sim_outage.svg)
+![Simulated GNSS outage](images/dead_reckoning_sim_outage.svg)
 
-In the drive the car starts and ends the drive at the bottom right corner of the image.  The numbered path segments show the order of travel.  GPS fusion was disabled in the middle of path segment 5.  
+The car starts and ends the drive at the bottom right corner of the image. The numbered path segments show the order of travel. GPS fusion was disabled in the middle of path segment 5.
 
-![](images/dead_reckoning_sim_outage_zoom.svg)
+![Simulated GNSS outage, detail](images/dead_reckoning_sim_outage_zoom.svg)
 
-When GNSS fusion is re-enabled, error in the INS solution is removed and the INS position estimate jumps back onto the GNSS position.  There is 2.5m of error between the dead reckoning position and the GNSS position. 
+When GNSS fusion is re-enabled, the INS position error is corrected and the INS position jumps back onto the GNSS position. The error between the dead reckoning position and the GNSS position was 2.5 m.
 
 ------
 
 ## Multi-Level Parking Garage
 
-In this example our test vehicle drove in and out of a parking garage.  The drive consisted of starting outside with GNSS fix, entering the garage (losing GNSS fix), driving up one level, parking, and then following the path back down and out of the garage where GNSS fix was regained.   
+In this example, the test vehicle drove in and out of a parking garage. It started outside with GNSS fix, entered the garage (losing GNSS fix), drove up one level, parked, and then drove back down and out of the garage, where GNSS fix was regained.
 
 Dead reckoning duration:  **105 seconds**, **349 meters**
 
 Exit position error:  **~2 meters**, **0.6% drift**
 
-![](images/dead_reckoning_garage_iso.svg)
+![Parking garage, isometric view](images/dead_reckoning_garage_iso.svg)
 
-Here we see outside parking lot where the test vehicle started and ended.  GNSS fix was lost upon entry of the garage and regained several seconds after exiting the garage.
+The outside parking lot, where the test vehicle started and ended, is shown above. GNSS fix was lost on entering the garage and regained several seconds after exiting.
 
-![](images/dead_reckoning_garage.svg)
+![Parking garage, top view](images/dead_reckoning_garage.svg)
 
-Above is the top view of the parking garage.  When inside the garage, the GNSS fix is lost shown by the red line erratic deviation.  The dead reckoning (INS) position shown by the yellow line matches the actual driven path.
+In the top view of the parking garage above, the loss of GNSS fix inside the garage appears as erratic deviation of the red line. The dead reckoning (INS) position, the yellow line, matches the driven path.
 
-![](images/dead_reckoning_garage_zoom.svg)
+![Parking garage exit, detail](images/dead_reckoning_garage_zoom.svg)
 
-GNSS fix was not regained until about 20 meters after exiting the garage, just prior to parking at the top right corner of the outside parking lot.  The actual position is shown by the orange truth dotted line.  GNSS position is shown by the red line and dead reckoning by the yellow INS line.  GNSS fix occurs when the red GNSS line jumps and joins the orange truth dotted line.  When exiting the garage, the position error was approximately 2 meters following 105 seconds of dead reckoning from GNSS outage.  
+GNSS fix was regained about 20 meters after exiting the garage, just before parking at the top right corner of the outside lot. The orange dotted line is the true position, the red line is the GNSS position, and the yellow line is the dead reckoning (INS) position. GNSS fix occurs where the red GNSS line jumps onto the orange truth line. On exiting the garage, the position error was approximately 2 meters after 105 seconds of dead reckoning.
 
 ------
 
 ## Conclusion
 
-The IMX with dead reckoning and without wheel sensor can estimate position to within ~3m over 100 seconds of typical automotive parking lot driving.  
+Without wheel sensors, IMX dead reckoning estimated position to within ~3 m over 100 seconds of typical parking lot driving.
 
 <a href="https://inertialsense.com/"><center>
 
-![Logo](../../images/IS_LOGO_BLACK_F03.svg)
+![Inertial Sense logo](../../images/IS_LOGO_BLACK_F03.svg)
 
 </center></a>
 

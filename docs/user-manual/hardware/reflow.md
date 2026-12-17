@@ -1,46 +1,45 @@
 # Reflow Soldering
 
-Use of "No Clean" soldering paste is recommended as it does not require cleaning after the soldering process. The following examples of paste meet these criteria.
-</br>
-</br>
+"No clean" solder paste is recommended because it does not require cleaning after soldering. The following paste meets these criteria.
+
 <center>
 
 | Solder                | Details                                                               |
 | ----------------------| ---------------------------------------------                         |
 |Soldering Paste        | OM338 SAC405 / Nr.143714 (Cookson Electronics)                        |
-|Allow Specification    | Sn 95.5/ Ag 4/ Cu 0.5 (95.5% Tin/ 4% Silver/ 0.5% Copper)             |
-|Melting temperatures   | 217 °C                                                                |
+|Alloy specification    | Sn 95.5/ Ag 4/ Cu 0.5 (95.5% Tin/ 4% Silver/ 0.5% Copper)             |
+|Melting temperature    | 217 °C                                                                |
 
 </center>
 
-## The following reflow profile is recommended for soldering:
+## Recommended Reflow Profile
 
 <center>
 
-![Reflow_plot](../images/Reflow.png)
+![Reflow profile](../images/Reflow.png)
 
 | Phase     | Name                  | Recommended   | Details                                               |
 | ------    |-----------------------|---------------|-------------------------------------------------------|
-<b>Preheat  |                       |               |                                                       |
-<b>         |dT/dt                  | 3°C/sec       | Preheat Temperature Rise Rate                         |
-|           |T<sub>s</sub>MIN       | 150°C         | Preheat Minimum Temperature                           |  
-|           |T<sub>s</sub>MAX       | 200°C         | Preheat Maximum Temperature                           |
-|           |t<sub>s</sub>Preheat   | 60 - 120 sec  | Time Spent Between Preheat MIN and Max temperatures   | 
-<b>Reflow   |                       |               |                                                       |
-|           |T<sub>L</sub>          | 217°C         | Reflow Liquidus temperatures                          |
-|           |T<sub>P</sub>          | 245°C         | Reflow Peak temperatures                              |
-|           |t<sub>L</sub>          | 40-60 sec     | Time Spent above Reflow Liquidus temperatures         |
-<b> Cooling |                       |               |                                                       |
-|           |dT/dt                  | 4°C/sec| Maximum Cooling Temperature Fall Rate|
+| **Preheat** |                       |               |                                                       |
+|           |dT/dt                  | 3 °C/sec      | Preheat temperature rise rate                         |
+|           |T<sub>s</sub>MIN       | 150 °C         | Preheat minimum temperature                           |  
+|           |T<sub>s</sub>MAX       | 200 °C         | Preheat maximum temperature                           |
+|           |t<sub>s</sub>Preheat   | 60 - 120 sec  | Time between preheat minimum and maximum temperatures   | 
+| **Reflow** |                       |               |                                                       |
+|           |T<sub>L</sub>          | 217 °C        | Liquidus temperature                          |
+|           |T<sub>P</sub>          | 245 °C        | Peak temperature                              |
+|           |t<sub>L</sub>          | 40-60 sec     | Time above liquidus temperature         |
+| **Cooling** |                       |               |                                                       |
+|           |dT/dt                  | 4 °C/sec      | Maximum cooling rate                                  |
 
 </center>
 
 !!! important
-    A convection soldering oven is highly recommended over an infrared type radiation oven as it allows precision control of the temperature and all parts will be heated evenly.
+    A convection soldering oven is strongly recommended over an infrared radiation oven because it allows precise temperature control and heats all parts evenly.
 
 !!! warning
-    The IMX should be located on the topside of a PCB during reflow to avoid falling off.
-    
-    Care should be taken to not disturb the components on the IMX during reflow as the solder on the IMX will also reflow.
-    
+    Place the IMX on the top side of the PCB during reflow so that it cannot fall off.
+
+    Take care not to disturb the components on the IMX during reflow, because the solder on the IMX also reflows.
+
     The part must not be soldered with a damp heat process.

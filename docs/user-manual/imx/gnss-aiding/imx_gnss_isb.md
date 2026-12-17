@@ -1,37 +1,37 @@
 # Inertial Sense Binary (ISB) Aiding IMX
 
-The IMX INS/EKF can be aided directly with GNSS position and velocity data supplied as Inertial Sense Binary (ISB) messages from an external device, such as another Inertial Sense product, a companion computer, or a custom host generating GNSS solutions.  Because the data arrives already formatted as native IMX Data Identifiers (DIDs), the IMX does not need to parse a third-party GNSS receiver protocol (uBlox, NMEA, Septentrio, etc.) — it simply accepts and fuses the incoming DID messages into the EKF.
+The IMX INS/EKF can be aided directly with GNSS position and velocity data supplied as Inertial Sense Binary (ISB) messages from an external device, such as another Inertial Sense product, a companion computer, or a custom host generating GNSS solutions.  Because the data arrives already formatted as native IMX Data Identifiers (DIDs), the IMX does not need to parse a third-party GNSS receiver protocol (u-blox, NMEA, Septentrio, etc.). It fuses the incoming DID messages directly into the EKF.
 
-ISB GNSS aiding data can be supplied over any of the IMX serial ports (Serial 0, Serial 1, or Serial 2).  The `DID_FLASH_CONFIG.ioConfig` GNSS1 and/or GNSS2 source fields must be set to the corresponding serial port so the IMX knows which port to use for GNSS1 and GNSS2.
+ISB GNSS aiding data can be supplied over any IMX serial port (Serial 0, Serial 1, or Serial 2). Set the GNSS1 and GNSS2 source fields of `DID_FLASH_CONFIG.ioConfig` to the serial ports that carry each source.
 
-This is the same mechanism the [GPX-1](../../hardware/module_gpx1.md) uses internally to supply GNSS1 and GNSS2 data to the IMX-5.  When `DID_FLASH_CONFIG.ioConfig` GNSS type is set to **GPX**, the IMX-5 requests this exact set of GNSS DID messages from the GPX-1 over ISB.  Setting the GNSS type to **ISB** allows any external source capable of generating these same DID messages to aid the INS in the same way.
+This is the same mechanism the [GPX-1](../../hardware/module_gpx1.md) uses internally to supply GNSS1 and GNSS2 data to the IMX-5. When the `DID_FLASH_CONFIG.ioConfig` GNSS type is **GPX**, the IMX-5 requests this set of GNSS DID messages from the GPX-1 over ISB. Setting the GNSS type to **ISB** lets any external source that generates the same DID messages aid the INS in the same way.
 
 ## Configure the IMX for ISB GNSS Input
 
-1. Connect the external ISB GNSS source to Serial 0, Serial 1, or Serial 2 (3.3V TTL UART) on the IMX.  See the [PCB Module](../../hardware/module_imx5.md) hardware page for pinout.
-2. Set the serial port baudrate to match `DID_FLASH_CONFIG.serXBaudRate` for the port used.
-3. Configure GNSS1 (and GNSS2, if using dual antenna heading) using the EvalTool GPS Setting tab or `DID_FLASH_CONFIG.ioConfig`:
+1. Connect the external ISB GNSS source to Serial 0, Serial 1, or Serial 2 (3.3 V TTL UART) on the IMX. See the [PCB Module](../../hardware/module_imx5.md) hardware page for the pinout.
+2. Set `DID_FLASH_CONFIG.serXBaudRate` for the port used to match the external device baud rate.
+3. Configure GNSS1 (and GNSS2, if using dual-antenna heading) using the EvalTool GPS Settings tab or `DID_FLASH_CONFIG.ioConfig`:
 
-   | DID_FLASH_CONFIG | Value                                   |
-   | ----------------- | --------------------------------------- |
-   | GNSS1 Source       | Serial 0, Serial 1, or Serial 2         |
-   | GNSS1 Type         | **ISB** (Inertial Sense Binary)         |
-   | GNSS2 Source       | Serial 0, Serial 1, or Serial 2 (optional, for dual antenna heading) |
-   | GNSS2 Type         | **ISB** (Inertial Sense Binary)         |
+   | Setting      | Value                                                                |
+   | ------------ | -------------------------------------------------------------------- |
+   | GNSS1 Source | Serial 0, Serial 1, or Serial 2                                      |
+   | GNSS1 Type   | **ISB** (Inertial Sense Binary)                                      |
+   | GNSS2 Source | Serial 0, Serial 1, or Serial 2 (optional, for dual-antenna heading) |
+   | GNSS2 Type   | **ISB** (Inertial Sense Binary)                                      |
 
-4. Stream the required DID messages (below) from the external device to the IMX at the desired GNSS update rate.  A 200ms (5Hz) period is typical and matches `DID_FLASH_CONFIG.startupGnssDtMs`.
-5. Ensure the `status` field of each `DID_GNSS1_POS`/`DID_GNSS1_VEL`/`DID_GNSS2_POS`/`DID_GNSS2_VEL` message accurately reports fix type, satellites used, and accuracy (see `eGnssStatus`).  The EKF uses these status flags to determine whether the data is trustworthy enough to fuse.
+4. Stream the required DID messages (below) from the external device to the IMX at the desired GNSS update rate. A 200 ms (5 Hz) period is typical and matches `DID_FLASH_CONFIG.startupGnssDtMs`.
+5. Make sure the `status` field of each `DID_GNSS1_POS`/`DID_GNSS1_VEL`/`DID_GNSS2_POS`/`DID_GNSS2_VEL` message accurately reports fix type, satellites used, and accuracy (see `eGnssStatus`). The EKF uses these status flags to decide whether to fuse the data.
 
 ## Required GNSS DID Messages
 
-The following DID messages are needed to properly aid the INS, matching the same set the GPX-1 provides to the IMX-5.  Full field definitions for each DID are available in the [DID Descriptions](../../com-protocol/DID-descriptions.md) reference.
+The following DID messages are needed to aid the INS. They are the same set the GPX-1 provides to the IMX-5. Full field definitions for each DID are available in the [DID Descriptions](../../com-protocol/DID-descriptions.md) reference.
 
 ### GNSS1 (required)
 
 | DID | Description |
 | --- | ----------- |
-| `DID_GNSS1_POS` | GPS 1 position data.  Used directly by the EKF for INS position aiding. |
-| `DID_GNSS1_VEL` | GPS 1 velocity data.  Used directly by the EKF for INS velocity aiding. |
+| `DID_GNSS1_POS` | GPS 1 position data. Used directly by the EKF for INS position aiding. |
+| `DID_GNSS1_VEL` | GPS 1 velocity data. Used directly by the EKF for INS velocity aiding. |
 
 ### GNSS2 (required only if using a second antenna for heading/RTK compassing)
 
@@ -39,11 +39,11 @@ The following DID messages are needed to properly aid the INS, matching the same
 | --- | ----------- |
 | `DID_GNSS2_POS` | GPS 2 position data. |
 | `DID_GNSS2_VEL` | GPS 2 velocity data. |
-| `DID_GNSS2_RTK_CMP_REL` | Dual GNSS RTK compassing relative info (baseline vector/heading between GNSS1 and GNSS2 antennas).  Used by the EKF to aid INS heading. |
+| `DID_GNSS2_RTK_CMP_REL` | Dual GNSS RTK compassing relative info (baseline vector/heading between GNSS1 and GNSS2 antennas). Used by the EKF to aid INS heading. |
 
 ### Supplementary (optional, recommended for full parity with the GPX-1)
 
-These messages are not required for basic position/velocity/heading aiding, but provide status, diagnostic, and accuracy information used by the EvalTool and logging tools.
+These messages are not required for basic position, velocity, and heading aiding. They provide status, diagnostic, and accuracy information used by the EvalTool and logging tools.
 
 | DID | Description |
 | --- | ----------- |
@@ -55,4 +55,4 @@ These messages are not required for basic position/velocity/heading aiding, but 
 
 ## Electrical Interface
 
-The external ISB GNSS source can be connected to Serial 0, Serial 1, and Serial 2 (3.3V TTL UART) on the IMX.  
+The external ISB GNSS source can be connected to Serial 0, Serial 1, or Serial 2 (3.3 V TTL UART) on the IMX.

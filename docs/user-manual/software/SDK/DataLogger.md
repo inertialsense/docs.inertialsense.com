@@ -1,6 +1,6 @@
 # Data Logging Example Project
 
-This [ISLoggerExample](https://github.com/inertialsense/inertial-sense-sdk/tree/main/ExampleProjects/InertialSense_logger) project demonstrates data logging with the <a href="https://inertialsense.com">InertialSense</a> products (IMX) using the Inertial Sense SDK.
+This [ISLoggerExample](https://github.com/inertialsense/inertial-sense-sdk/tree/main/ExampleProjects/InertialSense_logger) project demonstrates data logging with Inertial Sense products (IMX) using the Inertial Sense SDK.
 
 ## Files
 
@@ -17,14 +17,14 @@ This [ISLoggerExample](https://github.com/inertialsense/inertial-sense-sdk/tree/
 
 ### Step 1: Add Includes
 
-```C++
+```c++
 // Change these include paths to the correct paths for your project
 #include "../../src/InertialSense.h"
 ```
 
 ### Step 2: Instantiate InertialSense class
 
-```C++
+```c++
 	// InertialSense class wraps communications and logging in a convenient, easy to use class
 	InertialSense inertialSense(dataCallback);
 	if (!inertialSense.Open(argv[1]))
@@ -35,7 +35,7 @@ This [ISLoggerExample](https://github.com/inertialsense/inertial-sense-sdk/tree/
 
 ### Step 3: Enable data logger
 
-```C++
+```c++
 	// get log type from command line
 	cISLogger::sSaveOptions options;
 	options.logType = (argc < 3 ? cISLogger::LOGTYPE_DAT : cISLogger::ParseLogType(argv[2]));
@@ -44,7 +44,7 @@ This [ISLoggerExample](https://github.com/inertialsense/inertial-sense-sdk/tree/
 
 ### Step 4: Enable data broadcasting
 
-```C++
+```c++
 	// broadcast the standard set of post processing messages (ins, imu, etc.)
 	inertialSense.BroadcastBinaryDataRmcPreset();
 
@@ -52,61 +52,60 @@ This [ISLoggerExample](https://github.com/inertialsense/inertial-sense-sdk/tree/
 	// inertialSense.BroadcastBinaryData(DID_IMU, 6); // (startupNavDtMs default)
 ```
 
-By default, data logs will be stored in the "IS_logs" directory in the current directory.
+By default, data logs are stored in the `IS_logs` folder in the current directory.
 
-``` bash
+```bash
 build/IS_logs/LOG_SN30664_20180323_112822_0001.dat
 ```
 
 ## Compile & Run (Linux/Mac)
 
-1. Create build directory
-   ``` bash
+1. Create the build directory:
+   ```bash
    cd InertialSenseSDK/ExampleProjects/InertialSense_logger
    mkdir build
    ```
-2. Run cmake from within build directory
-   ``` bash
+2. Run CMake from the build directory:
+   ```bash
    cd build
    cmake ..
    ```
-3. Compile using make
-   ``` bash
+3. Compile using make:
+   ```bash
    make
    ```
-4. If necessary, add current user to the "dialout" group in order to read and write to the USB serial communication ports:
+4. If necessary, add the current user to the `dialout` and `plugdev` groups to read and write the USB serial ports, then reboot the computer:
    ```bash
    sudo usermod -a -G dialout $USER
    sudo usermod -a -G plugdev $USER
-   (reboot computer)
    ```
-5. Run executable
-   ``` bash
+5. Run the executable:
+   ```bash
    ./ISLoggerExample /dev/ttyUSB0
    ```
 ## Compile & Run (Windows Powershell)
-*Note - Install CMake for Windows natively, or install the CMake for Windows extension for Visual Studio
-
-1. Create build directory
-   ``` bash
+!!! note
+    Install CMake for Windows natively, or install the CMake extension for Visual Studio.
+1. Create the build directory:
+   ```bash
    cd InertialSenseSDK/ExampleProjects/InertialSense_logger
    mkdir build
    ```
-2. Run cmake from within build directory
-   ``` bash
+2. Run CMake from the build directory:
+   ```bash
    cd build
    cmake ..
    ```
-3. Compile using make
-   ``` bash
+3. Compile:
+   ```bash
    cmake --build .
    ```
 
-4. Run executable
-   ``` bash
-   C:\InertialSenseSDK\ExampleProjects\Logger\build\Release\ISLoggerExample.exe COM3
+4. Run the executable:
+   ```bash
+   C:\InertialSenseSDK\ExampleProjects\InertialSense_logger\build\Release\ISLoggerExample.exe COM3
    ```
 
 ## Summary
 
-This section has covered the basic functionality you need to set up and communicate with <a href="https://inertialsense.com">Inertial Sense</a> products.  If this doesn't cover everything you need, feel free to reach out to us on the <a href="https://github.com/inertialsense/InertialSenseSDK">Inertial Sense SDK</a> GitHub repository, and we will be happy to help.
+This section covered the basic functionality needed to set up and communicate with Inertial Sense products. For further help, contact us through the [Inertial Sense SDK](https://github.com/inertialsense/InertialSenseSDK) GitHub repository.

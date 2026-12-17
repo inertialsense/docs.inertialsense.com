@@ -1,55 +1,51 @@
 # Log Inspector
 
 ## Overview
-Log Inspector is an open source python utility for viewing and scrubbing InertialSense data log (.dat) files.
+
+Log Inspector is an open source Python utility for viewing and scrubbing Inertial Sense data log (.dat) files.
 
 ## Getting Started
-Log Inspector can open and plot [.dat PPD log files](../../logging-plotting/data_logging.md#logging-ppd-in-evaltool). The lower left hand corner file browser allows you to enter a "working directory" in the directory field. The whole directory containing the desired is selected from the directory tree.
-Once the log is opened, the buttons in the upper left hand corner are used to graph various data sets.
 
+Log Inspector opens and plots [.dat PPD log files](../../logging-plotting/data_logging.md#logging-ppd-in-evaltool). Enter a working directory in the directory field of the file browser in the lower left corner, then select the folder containing the log in the directory tree. Once the log is open, use the buttons in the upper left corner to plot data sets.
 
 ![NED Map](../../images/loginspector_nedmap.png "NED Map")
 
-## Standard data sets
+## Standard Data Sets
 
-* POS NED Map - Used to plot INS position data in NED frame.
-
-* POS NED - INS position in NED frame.
-
-* POS LLA - INS and GNSS position in LLA.
-
-* GPS LLA - GNSS LLA position.
-
-* Vel NED - Velocity in NED frame.
-
-* Vel UVW - Velocity in body frame.
-
-* Attitude - Euler angle attitude in degrees.
-
-* Heading - Heading data from magnetometer, INS, and RTK.
-
-* INS Status - Plots of status flags vs time.
-
-* HDW Status - plots of hardware status flags vs time.
+* **POS NED Map**: INS position in the NED frame, as a map.
+* **POS NED**: INS position in the NED frame.
+* **POS LLA**: INS and GNSS position in LLA.
+* **GPS LLA**: GNSS LLA position.
+* **Vel NED**: velocity in the NED frame.
+* **Vel UVW**: velocity in the body frame.
+* **Attitude**: Euler angle attitude in degrees.
+* **Heading**: heading from the magnetometer, INS, and RTK.
+* **INS Status**: INS status flags vs. time.
+* **HDW Status**: hardware status flags vs. time.
 
 ## Building
 
-**Note** - logInspector requires Python 3.
+!!! note
+    Log Inspector requires Python 3.
 
-### Navigate to the Inertial Sense SDK directory
+### Install the Python Package
 
-``` bash
+From the Inertial Sense SDK directory, run:
+
+```bash
 cd python
 pip3 install .
 ```
 
-### Create a config file.
+### Create a Config File
+
+Create the following file:
 
 ```
 C:\Users\[USER]\Documents\Inertial_Sense\log_inspector.yaml
 ```
 
-### Add the following or similar contents to this file.
+Add contents similar to the following:
 
 ```
 directory: C:\Users\<username>\Documents\Inertial_Sense\Logs\20181116_SKI\morning_run_1\back\20181116_175352
@@ -60,19 +56,24 @@ serials: ["ALL"]
 
 ## Running
 
-### To run logInspector open a shell and navigate to the logInspector directory and enter the following commands:
-``` bash
+To run Log Inspector, open a shell in the logInspector directory and enter:
+
+```bash
 python3 logInspector.py
 ```
 
 ## Other Directory Contents
-The *logInspector* also contains some example implementations for dealing with log files directly in python.
+
+The *logInspector* directory also contains example implementations for working with log files directly in Python.
 
 ### logReader
-This python module is responsible for loading the log file through a pybind11 interface.   All the data in the log is eventually put in the `log.data` array.
+
+This Python module loads the log file through a pybind11 interface. All data in the log is put in the `log.data` array.
 
 ### logPlotter
-This python module is responsible for creating plots.  Adding new plots is easy, data is directly accessed using the member `logReader` object.
+
+This Python module creates plots. To add a plot, access the data directly through the member `logReader` object.
 
 ### logInspector
-A pyqt5 GUI which uses logPlotter to generate plots.
+
+A PyQt5 GUI that uses logPlotter to generate plots.

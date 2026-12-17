@@ -10,12 +10,12 @@ To enable SPI, hold pin G9 (nSPI_EN) low at startup.
 
 ## Hardware
 
-The Inertial Sense SPI interface uses 5 lines:
+The Inertial Sense SPI interface uses five lines:
 
 | Line | Function                      |
 | ---- | ----------------------------- |
 | CS   | Chip Select                   |
-| SCLK | Clock Synchronization         |
+| SCLK | Serial Clock                  |
 | MISO | Master In Slave Out           |
 | MOSI | Master Out Slave In           |
 | DR   | Data Ready (optional)         |
@@ -34,7 +34,7 @@ The IMX and GPX modules operate as an SPI slave device using **SPI Mode 3**:
 
 ### Data Transfer
 
-To ensure correct behavior in SPI slave mode, the master must provide a minimum delay of one t<sub>bit</sub> between each byte transmission, where t<sub>bit</sub> is the nominal time to transmit one bit. The module does not require a falling edge on CS to begin receiving — only a sustained low level. However, CS must be asserted at least one t<sub>bit</sub> before the first clock cycle corresponding to the MSB. <sup>(1)</sup>
+To ensure correct behavior in SPI slave mode, the master must provide a minimum delay of one t<sub>bit</sub> between each byte transmission, where t<sub>bit</sub> is the nominal time to transmit one bit. The module does not require a falling edge on CS to begin receiving — only a sustained low level. However, CS must be asserted at least one t<sub>bit</sub> before the first clock cycle corresponding to the MSB.
 
 ![SPI_Data_Transfer](../images/SPI_Data_Transfer.png)
 

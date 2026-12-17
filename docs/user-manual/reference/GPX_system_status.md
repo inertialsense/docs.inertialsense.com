@@ -1,11 +1,11 @@
 # GPX System Status
 
-Up-to-date information about GPX System Status can be found in the current version of the Inertial Sense SDK in `data_sets.h`. This information is output in the DID `DID_GPX_STATUS` and transmitted as a `gpx_status_t`.
+The current definitions of the GPX system status are in `data_sets.h` in the Inertial Sense SDK. The status is output in `DID_GPX_STATUS` as a `gpx_status_t` structure.
 
 ## Status
 
-Status info can be found in the `gpx_status_t` in the field `status`. Please see `eGpxStatus` for more in-depth information.
+The `status` field of `gpx_status_t` holds the system status. See `eGpxStatus` for the flag definitions.
 
 ## Hardware Status
 
-Status info can be found in the `gpx_status_t` in the field `hdwStatus`. Please see `eGPXHdwStatusFlags` for more in-depth information.
+The `hdwStatus` field of `gpx_status_t` holds the hardware status. See `eGPXHdwStatusFlags` for the flag definitions.

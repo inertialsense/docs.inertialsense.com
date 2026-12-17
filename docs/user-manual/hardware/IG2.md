@@ -1,7 +1,7 @@
 # Hardware Integration: IG-2 (IMX5 + GPX1)
 
 !!! warning
-    The IMX-5 series of products is approaching its End of Life. [Full Notification](http://docs.inertialsense.com/datasheets/IMX-5_EOL_Notice_v3_1.pdf).
+    The IMX-5 product series is approaching end of life. See the [end-of-life notice](http://docs.inertialsense.com/datasheets/IMX-5_EOL_Notice_v3_1.pdf).
 
 <center>
 
@@ -11,13 +11,13 @@
 
 The Inertial Sense IG-2 is a PCB module with IMX-5 and GPX-1 multi-frequency GNSS receiver.
 
-- Surface mount reflowable. 
-- Onboard dual GNSS for simultaneous RTK positioning and GPS compassing. 
-- Micro USB and 14 pin I/O header for convenient evaluation.
+- Surface mount, reflowable.
+- Onboard dual GNSS for simultaneous RTK positioning and GPS compassing.
+- Micro USB and 14-pin I/O header for convenient evaluation.
 
 ## Connecting Your Unit
 
-For the purposes of basic evaluation, the easiest interface available on the IG-2 is by using a micro-USB cable. A cable included in the evaluation kit. The cable provides power and communications with the installed module via USB virtual communications port.
+For basic evaluation, the easiest way to connect to the IG-2 is with a micro-USB cable, which is included in the evaluation kit. The cable provides power and communication with the installed module through a USB virtual COM port.
 
 ## Pinout
 
@@ -29,14 +29,14 @@ For the purposes of basic evaluation, the easiest interface available on the IG-
 
 ![IG2 H1 Pinout](images/ig-1.1_h1_pinout.png)
 
-The IG-2 module and IG-2 header H1 have the same pinout assignment for pins 1-14.  Because H1 only has 14 pins, pins 15 and above listed in the following table are only on the IG-2 module.
+The IG-2 module and header H1 have the same pinout for pins 1-14. Because H1 has only 14 pins, pins 15 and above in the following table are only on the IG-2 module.
 
 | IG-2 Module<br/>& IG-2 H1 Pin      | Name                                       | I/O  | Description                                                  |
 | ---------------------------------- | :----------------------------------------- | ---- | ------------------------------------------------------------ |
 | ![](../images/square-black.png)1   | GND                                        | PWR  | -                                                            |
 | ![](../images/square-black.png)2   | VIN                                        | PWR  | 4V-20V supply voltage input                                  |
-| ![](../images/square-red.png)3     | +3.3V                                      | PWR  | Regulated 3.3V supply input/output.                          |
-| ![](../images/square-red.png)4     | Reserved                                   |      | Not Connected                                                |
+| ![](../images/square-red.png)3     | +3.3V                                      | PWR  | Regulated 3.3 V supply input/output.                          |
+| ![](../images/square-red.png)4     | Reserved                                   |      | Not connected                                                |
 | ![](../images/square-brown.png)5   | G1/Rx2/RxCAN/SCL                           | I/O  | IMX GPIO1 <br />Serial 2 input (TTL) <br />Serial input pin from CAN transceiver<sup>\*</sup> <br />I2C SCL line6 |
 | ![](../images/square-orange.png)6  | G2/Tx2/TxCAN/SDA/STROBE                    | I/O  | IMX GPIO2 <br />Serial 2 output (TTL)<br /> Serial output pin to CAN transceiver<sup>\*</sup><br /> I2C SDA line<br />Strobe time sync input |
 | ![](../images/square-yellow.png)7  | G3/Tx0                                     | I/O  | IMX GPIO3<br /> Serial 0 output (TTL)                        |
@@ -48,8 +48,8 @@ The IG-2 module and IG-2 header H1 have the same pinout assignment for pins 1-14
 | ![](../images/square-brown.png)13  | G9/nSPI_EN/STROBE<br/>/STROBE_OUT/SPI_DRDY | I/O  | IMX GPIO9<br /> SPI Enable: Hold LOW during bootup to enable SPI on G5-G8<br /> Strobe time sync input or output. SPI data ready alternate location. |
 | ![](../images/square-orange.png)14 | GPS.TIMEPULSE                              | O    | GPS PPS UTC time synchronization signal.                     |
 | 15                                 | GND                                        | PWR  | -                                                            |
-| 16                                 | VBAT                                       | I/O  | GPS backup supply voltage. (1.4V to 3.6V) enables GPS hardware backup mode for hot or warm startup (faster GPS lock acquisition). MUST connect GPS_VBAT to VCC if no backup battery is used. |
-| 17                                 | G10/BOOT_MODE                              | I/O  | Leave unconnected. IMX BOOT MODE used in manufacturing. !!! WARNING !!! Asserting a logic high (+3.3V) will cause the IMX to reboot into ROM bootloader (DFU) mode. |
+| 16                                 | VBAT                                       | I/O  | GPS backup supply voltage (1.4 V to 3.6 V). Enables GPS hardware backup mode for hot or warm starts (faster GPS lock). Connect to VCC if no backup battery is used. |
+| 17                                 | G10/BOOT_MODE                              | I/O  | Leave unconnected. IMX BOOT MODE used in manufacturing. **Warning:** asserting a logic high (+3.3V) causes the IMX to reboot into ROM bootloader (DFU) mode. |
 | 18                                 | G11                                        | I/O  | IMX GPIO11                                                   |
 | 19                                 | G12                                        | I/O  | IMX GPIO12<br/>GPS reset                                     |
 | 20                                 | G13/DRDY                                   | I/O  | IMX GPIO13<br/>SPI data ready                                |
@@ -62,7 +62,7 @@ The IG-2 module and IG-2 header H1 have the same pinout assignment for pins 1-14
 | 27                                 | GPX_G17/QDEC0B                             | I/O  | GPX GPIO17                                                   |
 | 28                                 | GPX_G18/QDEC1A                             | I/O  | GPX GPIO18                                                   |
 | 29                                 | GPX_G19/QDEC1B                             | I/O  | GPX GPIO19                                                   |
-| 30                                 | +3.3V                                      | PWR  | Regulated 3.3V supply input/output.                          |
+| 30                                 | +3.3V                                      | PWR  | Regulated 3.3 V supply input/output.                          |
 | 31                                 | GPX_G10_BOOT                               | I/O  | GPX GPIO10                                                   |
 | 32                                 | GPX_G5/SCLK                                | I/O  | GPX GPIO5<br/>GPX SPI clock                                  |
 | 33                                 | GPX_G6/Rx1/MOSI                            | I/O  | GPX GPIO6<br/>GPX Serial 1 input (TTL)<br/>GPX SPI MOSI      |
@@ -83,7 +83,7 @@ The IG-2 module and IG-2 header H1 have the same pinout assignment for pins 1-14
 
 ### Recommended PCB Footprint and Layout
 
-The default forward direction is indicated in the PCB footprint figure and on the silkscreen as the X axis. The forward direction is reconfigurable in software as necessary.
+The default forward direction (X axis) is indicated in the PCB footprint figure and on the silkscreen. The forward direction can be reconfigured in software.
 
 [Download PDF](https://docs.inertialsense.com/mechanical/IS-IG-2.0_Dimensions_and_Pinout.pdf)
 
@@ -93,23 +93,23 @@ The default forward direction is indicated in the PCB footprint figure and on th
 
 ## Soldering
 
-The IMX-5 can be reflow soldered. Reflow information can be found in the [Reflow Information](reflow.md) section of this manual.
+The IMX-5 can be reflow soldered. See the [Reflow Information](reflow.md) page for details.
 
 ## Design Files
 
 <img src="https://www.oshwa.org/wp-content/uploads/2014/03/oshw-logo.svg" width="100" align="right" />
 
-Open source hardware design files, libraries, and example projects for the IMX module are found at the [Inertial Sense Hardware Design repository](https://github.com/inertialsense/IS-hdw) hosted on GitHub.  These include schematic and layout files for printed circuit board designs, and 3D step models of the InertialSense products usable for CAD and circuit board designs.
+Open source hardware design files, libraries, and example projects for the IMX module are in the [Inertial Sense Hardware Design repository](https://github.com/inertialsense/IS-hdw) on GitHub. They include schematic and layout files for printed circuit board designs, and 3D STEP models of Inertial Sense products for CAD and circuit board design.
 
 ### Reference Design Projects
 
-The EVB-2, IG-1, and IG-2 circuit board projects serve as reference designs that illustrate implementation of the IMX PCB module.
+The EVB-2, IG-1, and IG-2 circuit board projects are reference designs that show how to implement the IMX PCB module.
 
-[EVB-2 evaluation board](https://github.com/inertialsense/IS-hdw/tree/main/Products/EVB-2)
+- [EVB-2 evaluation board](https://github.com/inertialsense/IS-hdw/tree/main/Products/EVB-2)
 
-[IG-1 module](https://github.com/inertialsense/IS-hdw/tree/main/Products/IG-1)
+- [IG-1 module](https://github.com/inertialsense/IS-hdw/tree/main/Products/IG-1)
 
-[IG-2 module](https://github.com/inertialsense/IS-hdw/tree/main/Products/IG-2)
+- [IG-2 module](https://github.com/inertialsense/IS-hdw/tree/main/Products/IG-2)
 
 ## Related Parts
 

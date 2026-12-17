@@ -81,6 +81,11 @@ markdown_extensions:
   - codehilite:
   - mdx_truly_sane_lists:
       # linenums: True
+# Published but intentionally left out of the navigation: the SDK README mirrors the SDK repository's
+# front page and duplicates the SDK Overview page.
+not_in_nav: |
+  user-manual/software/SDK/README.md
+
 nav:
   - Overview: index.md
   - Datasheets: datasheets/datasheets.md
@@ -101,6 +106,11 @@ nav:
     - IK-1: user-manual/hardware/IK1.md
     - Design Files: user-manual/hardware/hardware_design.md
     - Reflow Soldering: user-manual/hardware/reflow.md
+    - Legacy Products:
+      - EVB-2: user-manual/hardware/EVB2.md
+      - EVB-1: user-manual/hardware/EVB1.md
+      - Rugged-2: user-manual/hardware/rugged2.md
+      - Rugged-1: user-manual/hardware/rugged1.md
   - Software / SDK:
     - EvalTool: user-manual/software/evaltool.md
     - CLTool: user-manual/software/cltool.md

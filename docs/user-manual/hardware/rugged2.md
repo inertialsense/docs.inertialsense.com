@@ -2,7 +2,7 @@
 
 <center>
 
-![uINS_rugged_thumb](../images/rugged2.png)
+![Rugged unit](../images/rugged2.png)
 
 </center>
 
@@ -23,16 +23,16 @@ If using GPS with the module, connect an appropriate antenna to MMCX port ***1**
 ## Pinout
 
 !!! warning
-    The pin numbering of the Rugged main connector does not match that of the connector manufacturer.  Please refer to the drawings in the Dimensions and Pinouts page for the correct pin numbering.
+    The pin numbering of the Rugged main connector does not match the connector manufacturer's numbering. See the drawings on the Dimensions and Pinouts page for the correct pin numbering.
 
 | Pin  | Name                                       | I/O  | Description                                                  |
 | ---- | :----------------------------------------- | ---- | ------------------------------------------------------------ |
 | 1    | GND                                        | PWR  | -                                                            |
 | 2    | G5/STROBE                                  | I/O  | Strobe time sync input.  (Includes 390 ohm series resistor)  |
 | 3    | VIN                                        | PWR  | 4V-20V supply voltage input                                  |
-| 4    | USB.D+                                     | I/O  | USB Data Positive Line                                       |
+| 4    | USB.D+                                     | I/O  | USB data positive line                                       |
 | 5    | GPS_PPS                                    | O    | GPS PPS time synchronization output pulse (1Hz, 10% duty cycle) |
-| 6    | USB.D-                                     | I/O  | USB Data Negative Line                                       |
+| 6    | USB.D-                                     | I/O  | USB data negative line                                       |
 | 7    | G3/Tx0/485Tx2-                             | I/O  | Serial 0 output (TTL or RS232)<br/>Serial 2 output- (RS485/RS422) |
 | 8    | G2/Tx2/485Tx2+                             | I/O  | Serial 2 output (TTL or RS232)<br/>Serial 2 output+ (RS485/RS422) |
 | 9    | G4/Rx0/485Rx2-                             | I/O  | Serial 0 input (TTL or RS232)<br/>Serial 2 input- (RS485/RS422) |
@@ -112,4 +112,4 @@ See the [Multi-Band GNSS page](../imx/gnss-aiding/imx_gnss_ublox.md#multi-band-g
 
 ## Using with Inertial Sense Software
 
-Please return to the [getting started](../../getting-started/Overview.md) page to get started programming, updating firmware, viewing data, and logging. 
+Return to the [Getting Started](../../getting-started/Overview.md) page for programming, firmware updates, viewing data, and logging. 
