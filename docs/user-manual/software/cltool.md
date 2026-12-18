@@ -19,6 +19,9 @@ EXAMPLES
     cltool -c /dev/ttyS2 -baud=115200 -did 5 13=10  # stream at 115200 bps, GNSS streamed at 10x startupGnssDtMs
     cltool -c * -baud=921600                        # 921600 bps baudrate on all serial ports
     cltool -c COM2,COM4,COM5 -did DID_INS_1              # connect to multiple ports (comma-separated)
+    cltool -c spi:///dev/spi0.0 -did DID_INS_1               # SPI device, mode 3 default
+    cltool -c spi:///dev/spi0.0[b2000000,d18] -did DID_INS_1  # SPI: 2 MHz, data-ready on GPIO 18
+    cltool -c /dev/spi0.0[b2000000,d18] -did DID_INS_1        # SPI: bare device path with opts
     cltool -rp logs/20170117_222549                 # replay log files from a folder
     cltool -rp logs/20170117_222549 -get 12         # show first DID_FLASH_CONFIG value from a log
     cltool -rp logs/20170117_222549 -list-dids      # list all DIDs found in log files
@@ -41,6 +44,10 @@ OPTIONS (General)
     -baud=BAUDRATE  Set serial port baudrate.  Options: 115200, 230400, 460800, 921600 (default)
     -c DEVICE_PORT  Select port(s): serial port (e.g., /dev/ttyUSB0 or COM5), tcp://IP:port, or a comma-separated list of these.
                     Set DEVICE_PORT to "*" for all ports or "*4" for only first four.
+    -c spi:///DEVICE_PATH[OPTS]  Select SPI device (e.g., spi:///dev/spi0.0). Optional comma-separated OPTS in brackets:
+           b<HZ>     SPI clock speed in Hz (default: 1000000 Hz = 1 MHz).
+           d<GPIO>   GPIO number for data-ready input (omit to disable).
+           m<MODE>   SPI clock/phase mode 0-3 (default: 3).
     -sn DEVICE_ID   Discover all devices and connect to the one matching the given identifier. Accepts: 129495, SN129495, or IMX-5.0:SN129495. Alternative to -c.
     -device TYPE    Discover all devices and open only those matching TYPE. Options: imx, imx5, imx6, gpx. Implies -c * if no -c port is given.
     -dboc           Send stop-broadcast command `$STPC` on close.
@@ -115,7 +122,7 @@ OPTIONS (Messages)
                                                        -cbor-get "{CONFIG_PORTS: {Port}}" -cbor-dst=GPX
     -cbor-set "{<DOMAIN>: {<FIELD1>: <VALUE>, ...}}" As -set, over CBOR. Numeric keys (incl. MSG_* keys) are sent as given.
                                              Examples: -cbor-set "{CONFIG_INS: {rotation[2]: 1.2}}"
-                                                       -cbor-set "{RMC_STORED: {0: {RMC_PRESET: INS}}}"
+                                                       -cbor-set "{RMC_STORED: [{SUB_PORTS: [USB], RMC_PRESET: INS}]}"
     -cbor-dst=<FILTER>    Device(s) a -cbor-get/-cbor-set addresses: TYPE[-MAJOR[.MINOR]][::SN], parts left out match any
                           (GPX, GPX-1.0, IMX-5.0::SN62797), or all.
                           Without it, the device at the other end of the link answers. A wildcard collects every reply.
@@ -179,7 +186,6 @@ OPTIONS (RTK Rover / Base)
     -base=tcp://[IP]:[port]   As a Base (server), send RTK corrections.  Examples:
             -base=tcp://:7777                           (IP is optional)
             -base=tcp://192.168.1.43:7777
-            -base=tcp://[::1]:7777                      (IPv6 host in brackets)
 ```
 
 ## Compile & Run (Linux/Mac)
