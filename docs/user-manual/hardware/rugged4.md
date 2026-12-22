@@ -128,10 +128,12 @@ See the [Multi-Band GNSS page](../imx/gnss-aiding/imx_gnss_gpx.md#multi-band-gns
 
 3D STEP (`.step`) CAD models of the Rugged-4 for mechanical design are in the [Inertial Sense Hardware Design repository](https://github.com/inertialsense/IS-hdw) on GitHub. Each model is a `.step` file inside a zip archive.
 
+The product [datasheets](../../datasheets/datasheets.md) and [mechanical drawings](../../mechanical/mechanical_drawings.md) (dimensions and pinouts) are also available on this site.
+
 | Product | STEP model |
 |---|---|
-| RUG-4-G0 (no GNSS) | [RUG-3.0-G0.zip](https://github.com/inertialsense/IS-hdw/blob/main/Products/RUG-4/RUG-4-0-G0/3D_Model/RUG-3.0-G0.zip) |
-| RUG-4-GPX, RUG-4-X20, RUG-4-G5P3, RUG-4-G5P8 (GNSS) | [RUG-3.0-G2.zip](https://github.com/inertialsense/IS-hdw/blob/main/Products/RUG-4/RUG-4-0-G2/3D_Model/RUG-3.0-G2.zip) |
+| RUG-4-G0 (no GNSS) | [RUG-4.0-G0.zip](https://github.com/inertialsense/IS-hdw/blob/main/Products/RUG-4/RUG-4-0-G0/3D_Model/RUG-4.0-G0.zip) |
+| RUG-4-GPX, RUG-4-X20, RUG-4-G5P3, RUG-4-G5P8 (GNSS) | [RUG-4.0-G2.zip](https://github.com/inertialsense/IS-hdw/blob/main/Products/RUG-4/RUG-4-0-G2/3D_Model/RUG-4.0-G2.zip) |
 
 ## Using with Inertial Sense Software
 
