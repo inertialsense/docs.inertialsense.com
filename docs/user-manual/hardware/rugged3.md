@@ -142,6 +142,15 @@ See the [Multi-Band GNSS page](../imx/gnss-aiding/imx_gnss_ublox.md#multi-band-g
 
 See the [Multi-Band GNSS page](../imx/gnss-aiding/imx_gnss_gpx.md#multi-band-gnss-components) for GNSS antenna options for an L1/L5 receiver (GPX-1).
 
+## Design Files
+
+3D STEP (`.step`) CAD models of the Rugged-3 for mechanical design are in the [Inertial Sense Hardware Design repository](https://github.com/inertialsense/IS-hdw) on GitHub. Each model is a `.step` file inside a zip archive.
+
+| Product | STEP model |
+|---|---|
+| RUG-3-IMX-5-RTK | [RUG-3.0-G0.zip](https://github.com/inertialsense/IS-hdw/blob/main/Products/RUG-3/RUG-3-0-G0/3D_Model/RUG-3.0-G0.zip) |
+| RUG-3-IMX-5-Dual | [RUG-3.0-G2.zip](https://github.com/inertialsense/IS-hdw/blob/main/Products/RUG-3/RUG-3-0-G2/3D_Model/RUG-3.0-G2.zip) |
+
 ## Using with Inertial Sense Software
 
 Return to the [Getting Started](../../getting-started/Overview.md) page for programming, firmware updates, viewing data, and logging. 
