@@ -359,6 +359,7 @@ Keys at the root of a message (the envelope), beside the domain keys. `MSG_STATU
 | `DATA` | 1 |
 | `GET` | 2 |
 | `SUBSCRIBE` | 3 |
+| `GET_DEFAULTS` | 4 |
 
 ### msg_type_flag
 
