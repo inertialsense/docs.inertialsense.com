@@ -56,7 +56,7 @@ wire each is its number. What a key means depends on its range:
 
 | Key | Name | Meaning | When absent |
 |---|---|---|---|
-| `0xC000` | `MSG_TYPE` | The operation (`DATA` 1, `GET` 2), plus `0x80` (`REPLY`) on a reply | A message with values is `DATA`; one with keys only is `GET` |
+| `0xC000` | `MSG_TYPE` | The operation (`DATA` 1, `GET` 2, `SUBSCRIBE` 3, `GET_DEFAULTS` 4), plus `0x80` (`REPLY`) on a reply | A message with values is `DATA`; one with keys only is `GET` |
 | `0xC001` | `MSG_SRC_DEV_ID` | [Unique ID](#addressing) of the sender | The sender is a host. Devices always send it |
 | `0xC002` | `MSG_DST_DEV_FILTER` | [Device filter](#addressing) of the destination | The device at the other end of the link, not forwarded |
 | `0xC003` | `MSG_REQ_ID` | A number chosen by the requester, echoed in every reply | No reply is matched to it |
@@ -103,6 +103,25 @@ reply    a5                      map, 5 entries
 A key path (an array of keys) selects one entry of a nested map: `CONFIG_PORTS: [[1, 2, 0]]` reads `Port`'s `SER2`
 entry's `baudRate`. In names, the same path is `{ CONFIG_PORTS: { Port: { SER2: { baudRate } } } }`. In `RMC` and
 `RMC_STORED` a path names a port and then a DID: `RMC_STORED: [[3, 13]]` reads the `GNSS1_POS` (13) stream of port 3.
+
+## Reading the defaults: GET_DEFAULTS
+
+A `GET_DEFAULTS` is a `GET` that is answered with the values the firmware would use had nothing been configured,
+including the ones it computes for the device (such as the navigation reference position or the pin functions of the
+carrier board). Compare them with a `GET` to see what has been changed, and write them back to restore a field.
+
+```
+request  { MSG_TYPE: GET_DEFAULTS, MSG_REQ_ID: 7, CONFIG_PORTS: [] }
+reply    { MSG_TYPE: REPLY|GET_DEFAULTS, MSG_REQ_ID: 7, …, CONFIG_PORTS: { Port: { SER0: { baudRate: 921600 }, … } } }
+```
+
+Fields are selected as in a `GET`. Configuration and state domains have defaults; other domains answer `UNSUPPORTED`.
+`ERROR` means the device cannot compute them at that moment, so ask again. Firmware that does not know the message type
+answers `UNSUPPORTED` for the whole message.
+
+```
+cltool -c <port> -cbor-get "{MSG_TYPE: GET_DEFAULTS, CONFIG_PORTS:}"
+```
 
 ## Writing: DATA
 
