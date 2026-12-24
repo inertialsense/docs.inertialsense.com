@@ -33,8 +33,8 @@ Key `0x0102` (258). Served by IMX-5, IMX-6, GPX-1; read, write; stored in flash.
 
 | Key | Name | Type | Default | Stored on | Description |
 |---|---|---|---|---|---|
-| `0` | `navPeriodMs` | uint32 | set by the firmware | IMX-5, IMX-6 | (ms) Navigation output period at startup. |
-| `1` | `imuOdr` | uint32 | `1` | IMX-5, IMX-6 | IMU output data rate at startup (eImuOdr). Raised if its period would exceed navPeriodMs; IMU_ODR_DISABLED stops IMU sampling. |
+| `0` | `navPeriodMs` | uint32 | set by the firmware | IMX-5, IMX-6 | (ms) Nav filter (system output data) update period set on startup. 1ms min (1KHz max). |
+| `1` | `imuOdr` | uint32 | `1` | IMX-5, IMX-6 | IMU output data rate set on startup (see eImuOdr): 1=2kHz, 2=1kHz, 3=500Hz, 4=250Hz, 5=125Hz, 6=62.5Hz, 7=31.25Hz, 8=15.625Hz, 9=4kHz, 10=8kHz. 0 disables sensor/IMU sampling. |
 | `2` | `ledsEnabled` | bool | `true` | IMX-5, IMX-6 | Drive the status LEDs. |
 | `3` | `brownOutLevel` | uint8 | `0` | IMX-5, IMX-6, GPX-1 | MCU brown-out reset threshold level. |
 | `4` | `bitOnStartup` | bool | `true` | IMX-5, IMX-6 | Run the built-in test (BIT) automatically at startup. |
@@ -50,13 +50,13 @@ Key `0x0103` (259). Served by IMX-5, IMX-6; read, write; stored in flash. Its ke
 
 | Key | Name | Type | Default | Stored on | Description |
 |---|---|---|---|---|---|
-| `0` | `rotation` | float32[3] | `[0, 0, 0]` | IMX-5, IMX-6 | (rad) Rotation about X, Y, Z from the sensor frame to the intermediate output frame, applied Z, Y, X. |
-| `1` | `offset` | float32[3] | `[0, 0, 0]` | IMX-5, IMX-6 | (m) X, Y, Z offset from the intermediate output frame to the INS output frame. |
-| `2` | `nedOrigin` | float64[3] | set by the firmware | IMX-5, IMX-6 | (deg, deg, m) Latitude, longitude and height above the ellipsoid of the origin for north-east-down positions. |
-| `3` | `dynamicModel` | uint8 | `8` | IMX-5, IMX-6 | INS dynamic platform model (eDynamicModel), which balances noise against responsiveness. |
+| `0` | `rotation` | float32[3] | `[0, 0, 0]` | IMX-5, IMX-6 | (rad) rotation from INS Sensor Frame to Intermediate Output Frame.  Order applied: yaw, pitch, roll. |
+| `1` | `offset` | float32[3] | `[0, 0, 0]` | IMX-5, IMX-6 | (m) offset from Intermediate Output Frame to INS Output Frame.  INS rotation is applied before this. |
+| `2` | `nedOrigin` | float64[3] | set by the firmware | IMX-5, IMX-6 | (deg, deg, m) Reference for north east down (NED) calculations |
+| `3` | `dynamicModel` | uint8 | `8` | IMX-5, IMX-6 | 0:port, 2:stationary, 3:walk, 4:ground vehicle, 5:sea, 6:air<1g, 7:air<2g, 8:air<4g, 9:wrist |
 | `4` | `ekfEnabled` | bool | `true` | IMX-5, IMX-6 | Run the INS extended Kalman filter updates. |
-| `5` | `deadReckoningTimeoutS` | uint8 | `30` | IMX-5, IMX-6 | (s) Time without position, velocity or wheel aiding after which the INS drops from NAV to AHRS mode. 0 never times out. |
-| `6` | `lastPositionUpdateDistanceM` | float32 | `1000` | IMX-5, IMX-6 | (m) Distance from the stored last position that triggers an update of STATE.lastPosition. |
+| `5` | `deadReckoningTimeoutS` | uint8 | `30` | IMX-5, IMX-6 | (s) Time without any position, velocity, or wheel/kinematic aiding after which the INS drops from NAV to AHRS mode.  0 = never time out. |
+| `6` | `lastPositionUpdateDistanceM` | float32 | `1000` | IMX-5, IMX-6 | (m) Distance between current and last LLA that triggers an update of lastLLA) |
 | `7` | `referenceImu` | bool | `false` | IMX-5, IMX-6 | Use the reference IMU in the EKF instead of the onboard IMU. |
 | `8` | `stationaryOnStrobe` | bool | `false` | IMX-5, IMX-6 | Treat the reference point as stationary while the strobe input is asserted. |
 | `9` | `fusion` | map | | | Aiding sources fused in the INS. GNSS fusion is per receiver: CONFIG_GNSS Receiver fusionEnabled. |
@@ -64,24 +64,24 @@ Key `0x0103` (259). Served by IMX-5, IMX-6; read, write; stored in flash. Its ke
 | `9.1` | `fusion.baro` | bool | `true` | IMX-5, IMX-6 | Fuse the barometer. |
 | `9.2` | `fusion.wheel` | bool | `true` | IMX-5, IMX-6 | Fuse the wheel encoders. |
 | `10` | `zeroVelocity` | map | | | Zero-velocity and zero-angular-rate updates. |
-| `10.0` | `zeroVelocity.rotation` | float32[3] | `[0, 0, 0]` | IMX-5, IMX-6 | (rad) Euler rotation from the sensor frame to the intermediate zero-velocity frame, applied heading, pitch, roll. |
-| `10.1` | `zeroVelocity.offset` | float32[3] | `[0, 0, 0]` | IMX-5, IMX-6 | (m) X, Y, Z offset from the intermediate zero-velocity frame to the zero-velocity frame. |
+| `10.0` | `zeroVelocity.rotation` | float32[3] | `[0, 0, 0]` | IMX-5, IMX-6 | (rad) Roll, pitch, yaw rotation from INS Sensor Frame to Intermediate Output Frame.  Order applied: heading, pitch, roll. |
+| `10.1` | `zeroVelocity.offset` | float32[3] | `[0, 0, 0]` | IMX-5, IMX-6 | (m) X,Y,Z offset from Intermediate Output Frame to INS Output Frame.  INS rotation is applied before this. |
 | `10.2` | `zeroVelocity.autoZupt` | bool | `true` | IMX-5, IMX-6 | Apply zero-velocity updates (ZUPT) automatically. |
 | `10.3` | `zeroVelocity.autoZaru` | bool | `true` | IMX-5, IMX-6 | Apply zero-angular-rate updates (ZARU) automatically. |
 | `11` | `shock` | map | | | IMU shock detection and rejection. |
 | `11.0` | `shock.enabled` | bool | `false` | IMX-5, IMX-6 | Detect IMU shocks and reject the IMU data during them. |
 | `11.1` | `shock.fastRecovery` | bool | `true` | IMX-5, IMX-6 | Minimise attitude error after a shock that happens during rotation, at the cost of more error during the shock. |
-| `11.2` | `shock.detectLatencyMs` | uint8 | `10` | IMX-5, IMX-6 | (ms) Detection latency, the time the EKF rewinds so a shock does not influence its estimates. |
-| `11.3` | `shock.rejectLatchMs` | uint8 | `5` | IMX-5, IMX-6 | (ms) Time after a shock ends before shock rejection is released. |
-| `11.4` | `shock.deltaAccHigh` | uint8 | `20` | IMX-5, IMX-6 | (m/s^2) Minimum acceleration difference between IMUs that starts a shock. |
-| `11.5` | `shock.deltaAccLow` | uint8 | `3` | IMX-5, IMX-6 | (m/s^2) Maximum acceleration difference between IMUs, within the latch time, that ends a shock. |
-| `11.6` | `shock.deltaGyroHigh` | uint8 | `120` | IMX-5, IMX-6 | (deg/s) Minimum angular rate difference between IMUs that starts a shock. |
-| `11.7` | `shock.deltaGyroLow` | uint8 | `12` | IMX-5, IMX-6 | (deg/s) Maximum angular rate difference between IMUs, within the latch time, that ends a shock. |
+| `11.2` | `shock.detectLatencyMs` | uint8 | `10` | IMX-5, IMX-6 | (ms) IMU shock detection latency.  Time used for EKF rewind to prevent shock from influencing EKF estimates. |
+| `11.3` | `shock.rejectLatchMs` | uint8 | `5` | IMX-5, IMX-6 | (ms) IMU shock rejection latch time.  Time required following detected end of shock to disable shock rejection. |
+| `11.4` | `shock.deltaAccHigh` | uint8 | `20` | IMX-5, IMX-6 | (m/s^2) IMU shock detection. Min acceleration difference between the 3 IMUs to detect start of a shock. |
+| `11.5` | `shock.deltaAccLow` | uint8 | `3` | IMX-5, IMX-6 | (m/s^2) IMU shock detection. Max acceleration difference between the 3 IMUs within the latch time to detect end of a shock. |
+| `11.6` | `shock.deltaGyroHigh` | uint8 | `120` | IMX-5, IMX-6 | (deg/s) IMU shock detection. Min angular rate difference between the 3 IMUs to detect start of a shock. |
+| `11.7` | `shock.deltaGyroLow` | uint8 | `12` | IMX-5, IMX-6 | (deg/s) IMU shock detection. Max angular rate difference between the 3 IMUs within the latch time to detect end of a shock. |
 | `12` | `faultDetect` | map | | | Multiple-IMU fault detection. |
 | `12.0` | `faultDetect.gyr` | bool | `false` | IMX-5, IMX-6 | Detect gyro faults across IMUs. Required by the other gyro fault detection modes. |
 | `12.1` | `faultDetect.acc` | bool | `false` | IMX-5, IMX-6 | Detect accelerometer faults across IMUs. Required by the other accelerometer fault detection modes. |
-| `12.2` | `faultDetect.gyroRejectThreshLow` | uint8 | `2` | IMX-5, IMX-6 | Gyro fault rejection threshold, low. |
-| `12.3` | `faultDetect.gyroRejectThreshHigh` | uint8 | `3` | IMX-5, IMX-6 | Gyro fault rejection threshold, high. |
+| `12.2` | `faultDetect.gyroRejectThreshLow` | uint8 | `2` | IMX-5, IMX-6 | IMU gyro rejection threshold. |
+| `12.3` | `faultDetect.gyroRejectThreshHigh` | uint8 | `3` | IMX-5, IMX-6 | IMU gyro rejection threshold. |
 | `13` | `complementaryFilter` | map | | | Complementary filter gains. 0 disables the correction. |
 | `13.0` | `complementaryFilter.bKpqr` | float32 | set by the firmware | IMX-5, IMX-6 | Gyro bias estimation gain. |
 | `13.1` | `complementaryFilter.bKuvw` | float32 | set by the firmware | IMX-5, IMX-6 | Accelerometer bias estimation gain. |
@@ -99,10 +99,10 @@ Key `0x0104` (260). Served by IMX-5, IMX-6; read, write; stored in flash. Its ke
 | `0` | `continuousCal` | bool | `false` | IMX-5, IMX-6 | Calibrate the magnetometer slowly in the background, in the EKF. |
 | `1` | `autoRecal` | bool | `false` | IMX-5, IMX-6 | Recalibrate the magnetometer automatically. |
 | `2` | `recalMode` | uint8 | `1` | IMX-5, IMX-6 | Magnetometer recalibration mode (eMagCalState): 1 = multi-axis, 2 = single-axis. The mag calibration command also sets it. |
-| `3` | `interferenceThreshold` | float32 | `3` | IMX-5, IMX-6 | Magnetic interference detection sensitivity. Typically 2 to 10; 1000 disables interference detection. |
-| `4` | `calQualityThreshold` | float32 | `10` | IMX-5, IMX-6 | Calibration quality sensitivity. Typically 10 to 20; 1000 disables the check, so the calibration is always treated as good. |
+| `3` | `interferenceThreshold` | float32 | `3` | IMX-5, IMX-6 | Magnetometer interference sensitivity threshold. Typical range is 2-10 (3 default) and 1000 to disable mag interference detection. |
+| `4` | `calQualityThreshold` | float32 | `10` | IMX-5, IMX-6 | Magnetometer calibration quality sensitivity threshold. Typical range is 10-20 (10 default) and 1000 to disable mag calibration quality check, forcing it to be always good. |
 | `5` | `declination` | map | | | Magnetic declination, the heading offset of magnetic north from true north. |
-| `5.0` | `declination.valueRad` | float32 | `0` | IMX-5, IMX-6 | (rad) Declination. |
+| `5.0` | `declination.valueRad` | float32 | `0` | IMX-5, IMX-6 | (rad) Magnetic north declination (heading offset from true north) |
 | `5.1` | `declination.estimate` | bool | `true` | IMX-5, IMX-6 | Estimate the declination in the EKF. |
 | `5.2` | `declination.useWmm` | bool | `false` | IMX-5, IMX-6 | Set the declination from the World Magnetic Model. |
 
@@ -113,12 +113,12 @@ Key `0x0105` (261). Served by IMX-5, IMX-6; read, write; stored in flash. Its ke
 | Key | Name | Type | Default | Stored on | Description |
 |---|---|---|---|---|---|
 | `0` | `transform` | map | | | The transform from the IMU (body) frame to the wheel frame, at the centre of the non-steering axle. |
-| `0.0` | `transform.rotation` | float32[3] | `[0, 0, 0]` | IMX-5, IMX-6 | (rad) Euler angles of the rotation from the body frame to the wheel frame. |
-| `0.1` | `transform.rotationSigma` | float32[3] | `[0.0174532924, 0.0174532924, 0.0174532924]` | IMX-5, IMX-6 | (rad) Standard deviation of the rotation. |
-| `0.2` | `transform.translation` | float32[3] | `[0, 0, 0]` | IMX-5, IMX-6 | (m) Translation from the body frame to the wheel frame origin, in the body frame. |
-| `0.3` | `transform.translationSigma` | float32[3] | `[0.300000012, 0.300000012, 0.300000012]` | IMX-5, IMX-6 | (m) Standard deviation of the translation. |
-| `1` | `trackWidthM` | float32 | `0` | IMX-5, IMX-6 | (m) Distance between the left and right wheels. |
-| `2` | `radiusM` | float32 | `0` | IMX-5, IMX-6 | (m) Wheel radius estimate. |
+| `0.0` | `transform.rotation` | float32[3] | `[0, 0, 0]` | IMX-5, IMX-6 | (rad) Euler angles describing the rotation from imu (body) to the wheel frame (center of the non-steering axle) |
+| `0.1` | `transform.rotationSigma` | float32[3] | `[0.0174532924, 0.0174532924, 0.0174532924]` | IMX-5, IMX-6 | (rad) Standard deviation of Euler angles describing the rotation from imu (body) to the wheel frame (center of the non-steering axle) |
+| `0.2` | `transform.translation` | float32[3] | `[0, 0, 0]` | IMX-5, IMX-6 | (m) Translation from the imu (body) to the wheel frame origin (center of the non-steering axle), expressed in the imu (body) frame |
+| `0.3` | `transform.translationSigma` | float32[3] | `[0.300000012, 0.300000012, 0.300000012]` | IMX-5, IMX-6 | (m) Standard deviation of translation from the imu (body) to the wheel frame origin (center of the non-steering axle), expressed in the imu (body) frame |
+| `1` | `trackWidthM` | float32 | `0` | IMX-5, IMX-6 | (m) Distance between the left and right wheels |
+| `2` | `radiusM` | float32 | `0` | IMX-5, IMX-6 | (m) Wheel radius |
 | `3` | `controlEnabled` | bool | `false` | IMX-5, IMX-6 | Enable wheel-based velocity control. |
 | `4` | `encoder` | map | | | The wheel encoders. |
 | `4.0` | `encoder.enabled` | bool | `false` | IMX-5, IMX-6 | Enable the wheel encoders. Their fusion in the INS is CONFIG_INS.fusion.wheel. |
@@ -174,20 +174,20 @@ Key `0x0109` (265). Served by IMX-5, IMX-6, GPX-1; read, write; stored in flash.
 
 | Key | Name | Type | Default | Stored on | Description |
 |---|---|---|---|---|---|
-| `0` | `periodMs` | uint32 | `200` | IMX-5, IMX-6, GPX-1 | (ms) GNSS measurement period at startup. 200 ms minimum. |
+| `0` | `periodMs` | uint32 | `200` | IMX-5, IMX-6, GPX-1 | (ms) GNSS measurement (system input data) update period in milliseconds set on startup. 200ms minimum (5Hz max). |
 | `1` | `primaryReceiver` | uint8 | `0` | IMX-5, IMX-6 | The receiver (receiver_id) used as the NMEA data source. |
 | `2` | `timeSync` | map | | | Synchronisation to GPS time. |
-| `2.0` | `timeSync.periodMs` | uint32 | `1000` | IMX-5, IMX-6, GPX-1 | (ms) Time between GPS time synchronisation pulses. Takes effect after a reset. |
-| `2.1` | `timeSync.userDelayS` | float32 | `0` | IMX-5, IMX-6, GPX-1 | (s) Delay added to GPS time, for example to account for antenna cable delay. |
+| `2.0` | `timeSync.periodMs` | uint32 | `1000` | IMX-5, IMX-6, GPX-1 | (ms) GNSS time synchronization pulse period. |
+| `2.1` | `timeSync.userDelayS` | float32 | `0` | IMX-5, IMX-6, GPX-1 | (s) User defined delay for GNSS time.  This parameter can be used to account for GNSS antenna cable delay. |
 | `2.2` | `timeSync.ppsOutputEnabled` | bool | `true` | GPX-1 | The GNSS1 and GNSS2 PPS (timepulse) outputs are enabled. When disabled, each PPS pin stays at its idle level and GNSS solutions and serial output are unchanged. A change reinitializes the receivers. |
 | `3` | `externalAiding` | map | | | External aiding observations the device outputs. |
 | `3.0` | `externalAiding.fixedLatency` | bool | `false` | GPX-1 | Timestamp external aiding position and velocity with a fixed latency instead of GNSS time of week, for a consumer that has no GNSS time. |
 | `4` | `Receivers` | map | | | Settings common to every receiver. A receiver's own value, in Receiver, overrides them. |
-| `4.5` | `Receivers.satSignals` | uint16 | `5119` | IMX-5, IMX-6, GPX-1 | Satellite constellations and signals used in the solution (eGnssSatSigConst bits). |
-| `4.6` | `Receivers.minElevation` | float32 | `0.17453292` | IMX-5, IMX-6, GPX-1 | (rad) Minimum elevation above the horizon of a satellite used in the solution. |
-| `4.7` | `Receivers.cn0Min` | uint8 | `30` | IMX-5, IMX-6, GPX-1 | (dBHz) Absolute minimum carrier-to-noise density of a signal used in the RTK solution and in the receiver's own solution (not NovAtel). 0 leaves the receiver's own limit. |
-| `4.8` | `Receivers.cn0DynOffset` | uint8 | `20` | IMX-5, IMX-6, GPX-1 | (dBHz) A signal more than this far below the strongest signal's carrier-to-noise density is not used in the RTK solution. 0 disables the dynamic threshold. |
-| `4.9` | `Receivers.dynamicModel` | uint8 | `8` | GPX-1 | The receiver's dynamic platform model (eDynamicModel). |
+| `4.5` | `Receivers.satSignals` | uint16 | `5119` | IMX-5, IMX-6, GPX-1 | GNSS constellations used. 0x0003=GPS, 0x000C=QZSS, 0x0030=Galileo, 0x00C0=Beidou, 0x0300=GLONASS, 0x1000=SBAS (see eGnssSatSigConst) |
+| `4.6` | `Receivers.minElevation` | float32 | `0.17453292` | IMX-5, IMX-6, GPX-1 | (rad) GNSS minimum elevation of a satellite above the horizon to be used in the solution. |
+| `4.7` | `Receivers.cn0Min` | uint8 | `30` | IMX-5, IMX-6, GPX-1 | (dBHz) GNSS CN0 absolute minimum threshold for signals used in the RTK solution and in the GNSS receivers' own position solutions (not NovAtel). 0 leaves the receivers' own limits. |
+| `4.8` | `Receivers.cn0DynOffset` | uint8 | `20` | IMX-5, IMX-6, GPX-1 | (dBHz) GNSS CN0 dynamic minimum threshold offset below max CN0 across all satellites. Used to filter signals used in the RTK solution only. To disable, set gnssRtkCn0DynMinOffset to zero and increase gnssCn0Minimum. |
+| `4.9` | `Receivers.dynamicModel` | uint8 | `8` | GPX-1 | 0:port, 2:stationary, 3:walk, 4:ground vehicle, 5:sea, 6:air<1g, 7:air<2g, 8:air<4g, 9:wrist |
 | `5` | `Receiver[receiver_id]` | map | | | Settings per receiver, keyed by receiver_id. |
 | `5.*.0` | `Receiver[receiver_id].type` | uint8 | set by the firmware | IMX-5, IMX-6 | Receiver type (IO_CONFIG_GNSS_TYPE_*): none, u-blox, NMEA, GPX, Septentrio or host pass-through. |
 | `5.*.1` | `Receiver[receiver_id].port` | uint8 | set by the firmware | IMX-5, IMX-6 | Port the receiver is connected on (IO_CONFIG_GNSS_SOURCE_*): disabled, or serial port 0, 1 or 2. |
@@ -220,7 +220,7 @@ Key `0x010A` (266). Served by IMX-5, IMX-6; read, write; stored in flash. Its ke
 |---|---|---|---|---|---|
 | `0` | `bitRateKbps` | uint16 | `100` | IMX-5, IMX-6 | (kbps) CAN bus bit rate (can_baudrate_t). |
 | `1` | `fdEnabled` | bool | `false` | IMX-5, IMX-6 | Use CAN FD framing with bit-rate switching for messages over 8 bytes, on hardware that supports it. |
-| `2` | `receiveAddress` | uint32 | `0` | IMX-5, IMX-6 | CAN identifier the device receives on. |
+| `2` | `receiveAddress` | uint32 | `0` | IMX-5, IMX-6 | CAN Receive Address |
 | `3` | `Message[can_message]` | map | | | Broadcast messages, keyed by can_message. With CAN FD enabled the same slots hold the CAN FD messages. |
 | `3.*.0` | `Message[can_message].periodMultiple` | uint16 | `0` | IMX-5, IMX-6 | Broadcast period, as a multiple of the navigation period. 0 disables the message. |
 | `3.*.1` | `Message[can_message].transmitAddress` | uint32 | `0` | IMX-5, IMX-6 | CAN identifier the message is sent with. 0, or a value above 0x1FFFFFFF, takes a default identifier. |
@@ -232,9 +232,9 @@ Key `0x010B` (267). Served by IMX-5, IMX-6; read, write; stored in flash. Its ke
 | Key | Name | Type | Default | Stored on | Description |
 |---|---|---|---|---|---|
 | `0` | `lastPosition` | map | | | The last known position, written by the firmware as the device moves. |
-| `0.0` | `lastPosition.lla` | float64[3] | `[0, 0, 0]` | IMX-5, IMX-6 | (deg, deg, m) Latitude, longitude and height above the ellipsoid. |
-| `0.1` | `lastPosition.timeOfWeekMs` | uint32 | `0` | IMX-5, IMX-6 | (ms) GPS time of week of the position. |
-| `0.2` | `lastPosition.week` | uint32 | `0` | IMX-5, IMX-6 | GPS week of the position. |
+| `0.0` | `lastPosition.lla` | float64[3] | `[0, 0, 0]` | IMX-5, IMX-6 | (deg, deg, m) Last known position (Aids GNSS startup) |
+| `0.1` | `lastPosition.timeOfWeekMs` | uint32 | `0` | IMX-5, IMX-6 | (ms) Last LLA update time since Sunday morning |
+| `0.2` | `lastPosition.week` | uint32 | `0` | IMX-5, IMX-6 | (week) Last LLA update Weeks since Jan 6, 1980 |
 | `1` | `Mag[mag_id]` | map | | | Magnetometer calibration state, keyed by mag_id. |
 | `1.*.0` | `Mag[mag_id].coverage` | map | | | Which directions the magnetometer calibration has sampled: a count per cell of an equal-area grid over the sphere of field directions. |
 | `1.*.0.1` | `Mag[mag_id].coverage.counts` | bytes | `0` | IMX-5, IMX-6 | A 4-bit saturating sample count per cell, two cells per byte, the even-numbered cell in the low nibble. All zero means no map. |
