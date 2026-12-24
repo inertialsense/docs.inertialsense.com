@@ -111,7 +111,9 @@ Place a single 100 nF ceramic decoupling capacitor close to IMX pins 21 and 22 (
 
 <img src="https://www.oshwa.org/wp-content/uploads/2014/03/oshw-logo.svg" width="100" align="right" />
 
-Open source hardware design files, libraries, and example projects for the IMX module are in the [Inertial Sense Hardware Design repository](https://github.com/inertialsense/IS-hdw) on GitHub. They include schematic and layout files for printed circuit board designs, and 3D STEP models of Inertial Sense products for CAD and circuit board design.
+Open source hardware design files, libraries, and example projects for the IMX-6 module are in the [Inertial Sense Hardware Design repository](https://github.com/inertialsense/IS-hdw) on GitHub. These include schematic and layout files for printed circuit board designs, and 3D STEP (`.step`) CAD models of Inertial Sense products for mechanical and circuit board design. The IMX-6 STEP model is [IMX-6.step](https://github.com/inertialsense/IS-hdw/blob/main/Products/IMX-6/IMX-6-1/3D_Model/IMX-6.step).
+
+The product [datasheets](../../datasheets/datasheets.md) and [mechanical drawings](../../mechanical/mechanical_drawings.md) (dimensions and pinouts) are also available on this site.
 
 ### Reference Design Projects
 
