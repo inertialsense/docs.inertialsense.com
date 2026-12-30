@@ -1287,7 +1287,7 @@ sizes the task[] array and is not itself a task ID.
 | status | uint32_t | Frame of measurement, 1=ECEF, 2=NED, 3=Body, plus time interpretation of timeMs (see eExtAidingStatus). Any other frame is discarded. |
 | vel | float[3] | velocity {vx,vy,vz} (m/s) |
 | offset | float[3] | point of measurement relative to IMU origin in IMU/body frame {x,y,z} (m) |
-| var | float[3] | observation variance, per axis, in NED (m^2/s^2).  Must be non-zero or the observation is discarded. |
+| var | float[3] | observation variance, per axis (m^2/s^2), in body axes for frame 3=Body and in NED for 1=ECEF and 2=NED.  Must be non-zero or the observation is discarded. |
 
 
 #### DID_EXT_IMU
