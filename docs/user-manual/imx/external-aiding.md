@@ -52,21 +52,24 @@ typedef struct PACKED
 
 /** (DID_EXT_AIDING_VEL) External aiding velocity observation, supplied by a host or external
  *  sensor as an input to the INS/EKF. Velocity is in the frame selected by status; var is
- *  expected in NED. */
+ *  expected in body axes when that frame is Body, and in NED otherwise. */
 typedef struct PACKED
 {
     uint32_t   timeMs;       // (ms) Time of measurement: GNSS time of week, or latency before reception (see eExtAidingStatus)
     uint32_t   status;       // Status bitfield; set (status & EXT_AIDING_FRAME_MASK) to frame: 1=ECEF, 2=NED, 3=Body (see eExtAidingStatus)
     float      vel[3];       // velocity {vx,vy,vz} (m/s)
     float      offset[3];    // point of measurement relative to IMU origin in IMU/body frame {x,y,z} (m)
-    float      var[3];       // observation variance, per axis, in NED (m^2/s^2). Must be non-zero or the observation is discarded.
+    float      var[3];       // observation variance, per axis (m^2/s^2), in body axes for frame 3=Body and in NED for 1=ECEF and 2=NED. Must be non-zero or the observation is discarded.
 } ext_aiding_vel_t;
 ```
 
 - **`timeMs`**: when the measurement was taken, as GNSS time of week or as latency, selected by the `status` time bits. The EKF uses it to align the observation with its delayed-state history. See [Measurement Time](#measurement-time), which applies to all six fused types.
-- **`status`**: the coordinate frame of the measurement (see `eExtAidingStatus`), plus the time bits. An observation in a frame its type does not support is rejected. `vel` accepts `ECEF`, `NED`, and `BODY`. `pos` accepts `ECEF`, and `NED` relative to the reference LLA (`refLla` in the flash configuration). `var` is always expressed in NED regardless of `status`.
+- **`status`**: the coordinate frame of the measurement (see `eExtAidingStatus`), plus the time bits. An observation in a frame its type does not support is rejected. `vel` accepts `ECEF`, `NED`, and `BODY`. `pos` accepts `ECEF`, and `NED` relative to the reference LLA (`refLla` in the flash configuration). The frame of `var` is given below; it is not always the frame of the measurement.
 - **`offset`**: the lever arm from the IMU origin to the point of measurement (e.g., the antenna phase center of an external GNSS receiver), expressed in the IMU/body frame. Set to `[0,0,0]` if the source measures at the IMU origin.
-- **`var`**: per-axis observation variance in NED. Report the source's actual uncertainty: the EKF weights the observation by it, and its outlier (NIS) gate checks the innovation against it. In dynamic environments, inflate the variance to include the error that timestamp uncertainty causes through vehicle motion, in addition to the sensor noise. For a position observation this error is timestamp uncertainty × speed; for a velocity observation it is timestamp uncertainty × acceleration.
+- **`var`**: per-axis observation variance. For `ECEF` and `NED` observations it is in NED: {north, east, down}. For a `BODY` velocity it is in body axes: {x, y, z}. Report the source's actual uncertainty: the EKF weights the observation by it, and its outlier (NIS) gate checks the innovation against it. In dynamic environments, inflate the variance to include the error that timestamp uncertainty causes through vehicle motion, in addition to the sensor noise. For a position observation this error is timestamp uncertainty × speed; for a velocity observation it is timestamp uncertainty × acceleration.
+
+!!! important
+    Firmware earlier than 3.2 reads `var` in NED for a `BODY` velocity as well. A host that sends body-frame velocity must supply the variance per body axis from firmware 3.2 on. If the three values of `var` are equal, no change is needed.
 
 ## Speed
 
@@ -278,6 +281,7 @@ Behavior:
 - (IMX/EvalTool) SN-8317 — external aiding relay/logging support.
 - (IMX/SDK) SN-8318 — `DID_EXT_AIDING_SPEED`/`DID_EXT_AIDING_DIR_SPEED`/`DID_EXT_AIDING_HEADING`/`DID_EXT_AIDING_ATTITUDE`/`DID_EXT_IMU` added.
 - (IMX/SDK) SN-8565 — `timeMs` can be given as latency instead of GNSS time of week. `timeOfWeekMs` renamed to `timeMs`, and `eExtAidingFrame` to `eExtAidingStatus`.
+- (IMX/SDK) SN-9282 — `DID_EXT_AIDING_VEL.var` is in body axes for a body-frame velocity.
 
 <a href="https://inertialsense.com/"><center>
 
